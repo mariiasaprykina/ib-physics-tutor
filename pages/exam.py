@@ -1,3 +1,5 @@
+from skills.translations import skill_text
+from skills.skills_map import render_skills_map
 import streamlit as st
 from html import escape
 from exam_data import COURSE, ASSESSMENT, SYLLABUS, OBJECTIVES, BRIEF_URL, SOURCE
@@ -33,7 +35,12 @@ for col, value, label in zip(st.columns(3), [course['teaching_hours'], duration(
 
 # Localized assessment descriptions.
 formats = {'paper1':et('paper1_format') + ' (Paper 1A + 1B)', 'paper2':et('paper2_format'), 'ia':et('internal_assessment')}
-a, s, o = st.tabs([et('assessment'), et('syllabus'), et('objectives')])
+a, s, o, skills_tab = st.tabs([
+    et('assessment'),
+    et('syllabus'),
+    et('objectives'),
+    skill_text('Physics Skills')
+])
 with a:
     st.subheader(et('assessment_structure'))
     for item in ASSESSMENT:
@@ -58,3 +65,6 @@ with s:
 with o:
     for item in OBJECTIVES:
         render(f'<div class="ib-card"><h3><span class="ib-code">{escape(item["id"])}</span> {escape(et(item["id"] + "_title"))}</h3><p>{escape(et(item["id"] + "_description"))}</p></div>')
+
+with skills_tab:
+    render_skills_map(level=level)
