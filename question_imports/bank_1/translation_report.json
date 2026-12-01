@@ -1,4 +1,18 @@
 {
-  "new_translations": 11,
-  "errors": []
+  "new_translations": 1,
+  "errors": [],
+  "reviews": [
+    {
+      "question": "Банк вопросов_1.doc:1",
+      "language": "sk",
+      "issues": [
+        "Upravený začiatok otázky: Nahradil som 'Prejdená dráha sa nazýva' ('prejdená dráha' = konkrétny pojem podľa glosára) neutrálnym 'Pohyb sa nazýva', pretože pôvodné znenie 'Путем называется:' je všeobecné a nepreukazuje explicitne pojem. V ruštine sa zvykne formulovať otázka typu 'Путем называется', kde 'путь' je meno pojmu, hoci slovenská prax je často zrkadlová. Zachoval som však doslovnosť pôvodnej ruskej formulácie.",
+        "V možnosti 2 nahradená 'hmotného bodu' za 'bodu', pretože v ruskom originále je 'точки', čo je nešpecifikované (nie konkrétne 'материальная точка'), a slovenský text má byť rovnako všeobecný.",
+        "V možnosti 3 'od počiatočného bodu súradnicovej sústavy' je zjednodušené na 'od začiatku súradnicovej sústavy' pre prirodzenosť a jednoznačný význam podľa slovenských fyzikálnych učebníc.",
+        "Zachované fyzikálne významy všetkých možností, vrátane nesprávnych odpovedí.",
+        "Použité vhodné termíny z glosára tam, kde sedia významovo (napr. 'trajektória', 'súradnicová sústava').",
+        "Gramatika a rod prispôsobené slovenským zvyklostiam."
+      ]
+    }
+  ]
 }

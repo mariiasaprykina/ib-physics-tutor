@@ -1,423 +1,583 @@
 import streamlit as st
 from html import escape
+
 from skills.curriculum import SKILLS_CURRICULUM
+from skills.registry import find_skill_id
+from skills.translations import (
+    skill_text,
+    show_english_terms,
+)
+
+
+ICONS = {
+    "T1": ":material/straighten:",
+    "T2": ":material/devices:",
+    "T3": ":material/calculate:",
+    "I1": ":material/science:",
+    "I2": ":material/monitoring:",
+    "I3": ":material/fact_check:",
+}
 
 
 CSS = """
 <style>
-.sh-skills {
-    color: #202420;
-    font-family: inherit;
-}
 
-.sh-skills-hero {
+.sh-directory-hero {
+    position: relative;
+    overflow: hidden;
     background: #202420;
     color: #FFFFFF;
-    padding: 28px;
+    padding: 32px;
     border-radius: 20px;
-    margin: 12px 0 24px;
+    margin-bottom: 20px;
 }
 
-.sh-skills-hero h2 {
-    color: #FFFFFF !important;
-    font-size: 2rem;
-    margin: 8px 0;
-}
-
-.sh-skills-eyebrow {
+.sh-directory-eyebrow {
     color: #C6F432;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
-.sh-skills-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+.sh-directory-hero h2 {
+    color: #FFFFFF !important;
+    font-size: 34px;
+    margin: 14px 0 8px;
+}
+
+.sh-directory-hero p {
+    color: #DCE1D5;
+    max-width: 600px;
+    font-size: 15px;
+}
+
+.sh-directory-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 42px;
     margin-top: 24px;
 }
 
-.sh-skills-metric {
-    border-top: 1px solid #495146;
-    padding-top: 12px;
-}
-
-.sh-skills-metric strong {
-    color: #C6F432;
-    font-size: 30px;
+.sh-directory-metric strong {
     display: block;
+    font-size: 30px;
+    color: #C6F432;
 }
 
-.sh-skills-metric span {
-    color: #DCE1D5;
-    font-size: 13px;
-}
-
-.sh-skills-section {
+.sh-directory-metric span {
     font-size: 12px;
-    font-weight: 700;
-    color: #687064;
-    letter-spacing: 2px;
-    margin: 26px 0 12px;
+    color: #DCE1D5;
 }
 
-.sh-skills-category {
-    background: #FFFFFF;
-    border: 1px solid #DCE1D5;
-    border-radius: 16px;
-    margin-bottom: 12px;
-    overflow: hidden;
-}
-
-.sh-skills summary {
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-}
-
-.sh-skills summary::-webkit-details-marker {
-    display: none;
-}
-
-.sh-skills-category > summary {
+.sh-card-top {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    padding: 20px;
+    margin-bottom: 18px;
 }
 
-.sh-skills-number {
-    background: #E9F3D5;
-    color: #202420;
-    border-radius: 12px;
-    min-width: 48px;
-    height: 48px;
-    display: flex;
+.sh-card-code {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 17px;
+    background: #E9F3D5;
+    color: #425C24;
+    border-radius: 12px;
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
     font-weight: 700;
 }
 
-.sh-skills-title {
-    flex: 1;
-    min-width: 0;
-}
-
-.sh-skills-title small {
+.sh-card-tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
     color: #687064;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-weight: 600;
 }
 
-.sh-skills-title strong {
-    display: block;
-    font-size: 17px;
-    margin: 4px 0;
+.sh-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #202420;
+    line-height: 1.3;
 }
 
-.sh-skills-count {
+.sh-card-english {
     color: #687064;
     font-size: 12px;
+    margin-top: 5px;
 }
 
-.sh-skills-category > summary::after,
-.sh-skills-module > summary::after {
-    content: "+";
+.sh-card-description {
+    font-size: 13px;
     color: #687064;
-    font-size: 22px;
-    margin-left: auto;
+    line-height: 1.6;
+    margin-top: 12px;
 }
 
-.sh-skills-category[open] > summary::after,
-.sh-skills-module[open] > summary::after {
-    content: "−";
+.sh-card-body {
+    min-height: 130px;
 }
 
-.sh-skills-category[open] > summary {
-    background: #F6F8F0;
-    border-bottom: 1px solid #DCE1D5;
+.sh-card-footer {
+    border-top: 1px solid #E1E5DA;
+    padding-top: 12px;
+    color: #687064;
+    font-size: 12px;
+    margin-top: 16px;
 }
 
-.sh-skills-content {
-    padding: 12px;
+.st-key-skills_directory
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 16px;
 }
 
-.sh-skills-module {
-    background: #F6F7F2;
-    border-radius: 10px;
+.st-key-skills_directory
+.stButton button {
+    border-radius: 9px;
+    min-height: 44px;
+    border-color: #DCE1D5;
+}
+
+.st-key-skills_directory
+.stButton button:hover {
+    background: #E9F3D5;
+    border-color: #9ABF39;
+    color: #202420;
+}
+
+.sh-module-number {
+    font-size: 12px;
+    color: #687064;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.sh-module-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #202420;
     margin: 8px 0;
 }
 
-.sh-skills-module > summary {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px;
+
+.st-key-skills_directory
+[class*="st-key-open_skill_"] button {
+    justify-content: flex-start;
+    text-align: start;
+    font-size: 17px;
     font-weight: 600;
-    font-size: 14px;
+    min-height: 54px;
+    background: #FFFFFF;
+    color: #202420;
+    border: 1px solid transparent;
+    padding: 12px 16px;
+    transition: all 0.18s ease;
 }
 
-.sh-skills-module-number {
-    color: #687064;
-    font-size: 12px;
-}
-
-.sh-skills-list {
-    padding: 0 16px 16px;
-}
-
-.sh-skills-item {
-    padding: 10px 0;
-    border-top: 1px solid #DCE1D5;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.sh-skills-dot {
-    border: 1px solid #84936C;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.sh-skills-soon {
-    color: #687064;
-    font-size: 11px;
-    padding-top: 12px;
-    letter-spacing: 0.5px;
-}
-
-.sh-skills summary:hover {
+.st-key-skills_directory
+[class*="st-key-open_skill_"] button:hover {
     background: #E9F3D5;
+    border-color: #9ABF39;
+    color: #425C24;
 }
 
-.sh-skills summary:focus-visible {
-    outline: 2px solid #84936C;
-    outline-offset: -3px;
-}
-
-.sh-skills-footer {
-    color: #687064;
-    font-size: 12px;
-    line-height: 1.6;
-    margin: 20px 0;
-}
-
-@media(max-width: 600px) {
-    .sh-skills-hero {
-        padding: 20px;
-    }
-
-    .sh-skills-category > summary {
-        padding: 14px;
-        gap: 10px;
-    }
-
-    .sh-skills-title strong {
-        font-size: 15px;
-    }
-
-    .sh-skills-number {
-        min-width: 38px;
-        height: 38px;
-    }
-}
 </style>
 """
-
-
-
-from skills.translations import skill_text, show_english_terms
 
 
 def tr(text):
     return escape(skill_text(text))
 
 
-def bilingual(text):
+def label(text):
+
     translated = skill_text(text)
 
-    result = escape(translated)
+    if (
+        show_english_terms()
+        and translated != text
+    ):
+        return f"{translated} — {text}"
 
-    if show_english_terms() and translated != text:
-        result += (
-            '<div class="sh-english-term" dir="ltr">'
+    return translated
+
+
+def english_term(text):
+
+    if (
+        show_english_terms()
+        and skill_text(text) != text
+    ):
+        return (
+            '<div class="sh-card-english">'
             + escape(text)
             + '</div>'
         )
 
-    return result
+    return ""
 
 
-def render_skills_map(level="SL"):
+def group_total(group):
 
-    lang = st.session_state.get("ui_language", "en")
-    direction = "rtl" if lang == "ar" else "ltr"
+    return sum(
+        len(items)
+        for items in group["modules"].values()
+    )
+
+
+def open_category(category_id):
+
+    st.session_state.skills_category = category_id
+    st.session_state.skills_module = None
+
+
+def open_module(module):
+
+    st.session_state.skills_module = module
+
+
+def back_to_categories():
+
+    st.session_state.skills_category = None
+    st.session_state.skills_module = None
+
+
+def back_to_modules():
+
+    st.session_state.skills_module = None
+
+
+def render_hero():
 
     categories = len(SKILLS_CURRICULUM)
 
-    module_count = sum(
+    modules = sum(
         len(group["modules"])
         for group in SKILLS_CURRICULUM
     )
 
-    skill_count = sum(
-        len(skills)
+    skills = sum(
+        group_total(group)
         for group in SKILLS_CURRICULUM
-        for skills in group["modules"].values()
     )
 
-    extra_css = """
-    <style>
-    .sh-english-term {
-        font-size: 11px;
-        font-weight: 400;
-        color: #687064;
-        margin-top: 4px;
-        line-height: 1.4;
-    }
+    st.html(f"""
+    <div class="sh-directory-hero">
 
-    .sh-skills-item > div {
-        flex: 1;
-    }
-
-    .sh-skills[dir="rtl"] .sh-skills-category > summary::after,
-    .sh-skills[dir="rtl"] .sh-skills-module > summary::after {
-        margin-left: 0;
-        margin-right: auto;
-    }
-    </style>
-    """
-
-    parts = [
-        CSS,
-        extra_css,
-        f'<div class="sh-skills" dir="{direction}">',
-        f"""
-        <div class="sh-skills-hero">
-            <div class="sh-skills-eyebrow">
-                SCIENCEHUB / PHYSICS SKILLS
-            </div>
-
-            <h2>{tr("Physics Skills Map")}</h2>
-
-            <p>
-                {tr("Explore the practical, mathematical and scientific skills used in IB Physics.")}
-            </p>
-
-            <small>IB Physics · SL &amp; HL</small>
-
-            <div class="sh-skills-metrics">
-                <div class="sh-skills-metric">
-                    <strong>{categories}</strong>
-                    <span>{tr("Categories")}</span>
-                </div>
-
-                <div class="sh-skills-metric">
-                    <strong>{module_count}</strong>
-                    <span>{tr("Modules")}</span>
-                </div>
-
-                <div class="sh-skills-metric">
-                    <strong>{skill_count}</strong>
-                    <span>{tr("Skills")}</span>
-                </div>
-            </div>
+        <div class="sh-directory-eyebrow">
+            SCIENCEHUB. / IB PHYSICS
         </div>
-        """
-    ]
 
-    for index, group in enumerate(SKILLS_CURRICULUM):
+        <h2>{tr("Physics Skills Map")}</h2>
 
-        if index == 0:
-            parts.append(
-                '<div class="sh-skills-section">'
-                f'01 / {tr("TOOLS")}</div>'
-            )
+        <p>
+            {tr("Explore the practical, mathematical and scientific skills used in IB Physics.")}
+        </p>
 
-        if index == 3:
-            parts.append(
-                '<div class="sh-skills-section">'
-                f'02 / {tr("INQUIRY PROCESS")}</div>'
-            )
+        <div class="sh-directory-metrics">
 
-        total = sum(
-            len(items)
-            for items in group["modules"].values()
-        )
+            <div class="sh-directory-metric">
+                <strong>{categories}</strong>
+                <span>{tr("Categories")}</span>
+            </div>
 
-        parts.append(f"""
-        <details class="sh-skills-category">
-            <summary>
-                <div class="sh-skills-number">
-                    {escape(group["id"])}
-                </div>
+            <div class="sh-directory-metric">
+                <strong>{modules}</strong>
+                <span>{tr("Modules")}</span>
+            </div>
 
-                <div class="sh-skills-title">
-                    <small>{tr(group["label"])}</small>
-                    <strong>
-                        {bilingual(group["title"])}
-                    </strong>
-                    <div class="sh-skills-count">
-                        {len(group["modules"])} {tr("modules")}
-                        · {total} {tr("skills")}
-                    </div>
-                </div>
-            </summary>
+            <div class="sh-directory-metric">
+                <strong>{skills}</strong>
+                <span>{tr("Skills")}</span>
+            </div>
 
-            <div class="sh-skills-content">
+        </div>
+    </div>
+    """)
+
+
+def render_category_card(group):
+
+    group_id = group["id"]
+
+    section = (
+        "TOOLS"
+        if group_id.startswith("T")
+        else "INQUIRY PROCESS"
+    )
+
+    preview = " · ".join(
+        tr(module)
+        for module in list(group["modules"])[:3]
+    )
+
+    with st.container(border=True):
+
+        st.html(f"""
+        <div class="sh-card-top">
+
+            <div class="sh-card-code">
+                {escape(group_id)}
+            </div>
+
+            <div class="sh-card-tag">
+                {tr(section)}
+            </div>
+
+        </div>
+
+        <div class="sh-card-body">
+
+            <div class="sh-card-title">
+                {tr(group["title"])}
+            </div>
+
+            {english_term(group["title"])}
+
+            <div class="sh-card-description">
+                {preview}
+            </div>
+
+        </div>
+
+        <div class="sh-card-footer">
+            {len(group["modules"])}
+            {tr("modules")}
+            ·
+            {group_total(group)}
+            {tr("skills")}
+        </div>
         """)
 
-        for number, (module, skills) in enumerate(
-            group["modules"].items(), start=1
+        st.button(
+            skill_text("Modules") + " →",
+            icon=ICONS.get(group_id),
+            key=f"category_{group_id}",
+            width="stretch",
+            on_click=open_category,
+            args=(group_id,),
+        )
+
+
+def render_categories():
+
+    options = {
+        "all": skill_text("Categories"),
+        "T": skill_text("TOOLS"),
+        "I": skill_text("INQUIRY PROCESS"),
+    }
+
+    selected = st.segmented_control(
+        skill_text("Categories"),
+        options=list(options),
+        format_func=lambda value: options[value],
+        default="all",
+        key="skills_category_filter",
+        label_visibility="collapsed",
+    )
+
+    selected = selected or "all"
+
+    groups = [
+        group
+        for group in SKILLS_CURRICULUM
+        if selected == "all"
+        or group["id"].startswith(selected)
+    ]
+
+    for start in range(0, len(groups), 2):
+
+        columns = st.columns(2, gap="medium")
+
+        for column, group in zip(
+            columns,
+            groups[start:start + 2]
         ):
 
-            parts.append(f"""
-            <details class="sh-skills-module">
-                <summary>
-                    <span class="sh-skills-module-number">
-                        {number:02d}
-                    </span>
-                    <div style="flex:1">
-                        {bilingual(module)}
-                    </div>
-                </summary>
+            with column:
+                render_category_card(group)
 
-                <div class="sh-skills-list">
-            """)
 
-            for skill in skills:
-                parts.append(f"""
-                <div class="sh-skills-item">
-                    <span class="sh-skills-dot"></span>
-                    <div>{bilingual(skill)}</div>
+def render_modules(group):
+
+    st.button(
+        skill_text("Categories"),
+        icon=":material/arrow_back:",
+        key="back_categories",
+        on_click=back_to_categories,
+    )
+
+    st.caption(group["id"])
+
+    st.subheader(label(group["title"]))
+
+    st.caption(
+        f'{len(group["modules"])} '
+        + skill_text("modules")
+        + " · "
+        + str(group_total(group))
+        + " "
+        + skill_text("skills")
+    )
+
+    for number, (module, skills) in enumerate(
+        group["modules"].items(),
+        start=1
+    ):
+
+        with st.container(border=True):
+
+            left, right = st.columns([4, 1])
+
+            with left:
+
+                st.html(f"""
+                <div class="sh-module-number">
+                    MODULE {number:02d}
+                </div>
+
+                <div class="sh-module-title">
+                    {tr(module)}
+                </div>
+
+                {english_term(module)}
+
+                <div class="sh-card-description">
+                    {len(skills)} {tr("skills")}
                 </div>
                 """)
 
-            parts.append(f"""
-                <div class="sh-skills-soon">
-                    {tr("Learning materials · Coming soon")}
-                </div>
-                </div>
-            </details>
-            """)
+            with right:
 
-        parts.append("</div></details>")
+                st.button(
+                    skill_text("Skills") + " →",
+                    key=f'module_{group["id"]}_{number}',
+                    width="stretch",
+                    on_click=open_module,
+                    args=(module,),
+                )
 
-    parts.append(f"""
-        <div class="sh-skills-footer">
-            {tr("ScienceHub learning framework.")}
-            {tr("Based on the IB Physics Tools and Inquiry categories.")}
-            {tr("Individual modules and skills are a proposed ScienceHub curriculum, not an official IB checklist.")}
-            {tr("Learning materials are under development.")}
-        </div>
-        </div>
-    """)
 
-    st.html("".join(parts))
+def render_skills(group, module):
+
+    st.button(
+        skill_text("Modules"),
+        icon=":material/arrow_back:",
+        key="back_modules",
+        on_click=back_to_modules,
+    )
+
+    st.caption(
+        group["id"]
+        + " / "
+        + skill_text(group["title"])
+    )
+
+    st.subheader(label(module))
+
+    skills = group["modules"][module]
+
+    st.caption(
+        str(len(skills))
+        + " "
+        + skill_text("skills")
+    )
+
+    for skill in skills:
+
+        skill_id = find_skill_id(
+            group["id"],
+            module,
+            skill
+        )
+
+        if not skill_id:
+            st.warning(label(skill))
+            continue
+
+        with st.container(border=True):
+
+            if st.button(
+                label(skill) + "  →",
+                key=f"open_skill_{skill_id}",
+                width="stretch",
+                icon=(
+                    ":material/straighten:"
+                    if skill_id == "T1.01"
+                    else ":material/menu_book:"
+                ),
+            ):
+
+                st.session_state.selected_skill_id = (
+                    skill_id
+                )
+
+                st.switch_page("pages/skill.py")
+
+            if skill_id != "T1.01":
+
+                st.caption(
+                    skill_text(
+                        "Learning materials · Coming soon"
+                    )
+                )
+
+
+def render_skills_map(level="SL"):
+
+    st.html(CSS)
+
+    st.session_state.setdefault(
+        "skills_category",
+        None
+    )
+
+    st.session_state.setdefault(
+        "skills_module",
+        None
+    )
+
+    category_id = st.session_state.skills_category
+
+    module = st.session_state.skills_module
+
+    group = next(
+        (
+            item
+            for item in SKILLS_CURRICULUM
+            if item["id"] == category_id
+        ),
+        None
+    )
+
+    with st.container(key="skills_directory"):
+
+        render_hero()
+
+        if group is None:
+
+            render_categories()
+
+        elif module not in group["modules"]:
+
+            render_modules(group)
+
+        else:
+
+            render_skills(group, module)
+
+    st.divider()
+
+    st.caption(
+        skill_text("ScienceHub learning framework.")
+        + " "
+        + skill_text(
+            "Based on the IB Physics Tools and Inquiry categories."
+        )
+        + " "
+        + skill_text(
+            "Individual modules and skills are a proposed ScienceHub curriculum, not an official IB checklist."
+        )
+    )

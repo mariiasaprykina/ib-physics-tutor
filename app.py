@@ -311,4 +311,15 @@ st.Page(
 # RUN APPLICATION
 # ==========================================
 
+
+pages.append(
+    st.Page(
+        "pages/skill.py",
+        title="Skill",
+        icon=":material/school:",
+        url_path="skill",
+    )
+)
+
 st.navigation(pages).run()
+

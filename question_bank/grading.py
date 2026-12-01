@@ -1,4 +1,3 @@
-
 from auth import get_authenticated_client
 
 
@@ -70,6 +69,46 @@ def submit_answer(
             "p_attempt_id": str(attempt_id),
             "p_question_id": str(question_id),
             "p_selected_answer": selected_answer
+        }
+    ).execute()
+
+    return result.data
+
+
+def get_bank_availability(level, language="en"):
+    client = get_client()
+
+    result = client.rpc(
+        "get_bank_availability",
+        {
+            "p_level": level,
+            "p_language": language
+        }
+    ).execute()
+
+    return result.data or {}
+
+
+def get_test_results(attempt_id):
+    client = get_client()
+
+    result = client.rpc(
+        "get_test_results",
+        {
+            "p_attempt_id": str(attempt_id)
+        }
+    ).execute()
+
+    return result.data
+
+
+def get_attempt_state(attempt_id):
+    client = get_client()
+
+    result = client.rpc(
+        "get_attempt_state",
+        {
+            "p_attempt_id": str(attempt_id)
         }
     ).execute()
 

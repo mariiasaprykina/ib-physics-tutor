@@ -2,21 +2,34 @@
 import argparse, hashlib, json, os, uuid
 from pathlib import Path
 from collections import Counter
-LANGS=set('en sk uk cs de es fr pl hu it ru zh ja pt ar'.split())
+LANGS={'en', 'sk', 'uk', 'ru'}
 def load(folder,name):
     return json.loads((folder/name).read_text(encoding='utf-8'))
 def prepare(folder):
     records=load(folder,'questions_formulas.json'); translations=load(folder,'translations.json'); classes=load(folder,'classifications.json')
+    reviews = load(folder, 'review.json')
+    candidates = set(load(folder, 'publication_candidates.json')['eligible'])
     ready=[]; skipped=[]; seen=set()
     for r in records:
         key=r['source']+':'+r['source_question_number']
         if key in seen: raise ValueError('Duplicate source key: '+key)
         seen.add(key)
+        if key not in candidates:
+            skipped.append({'source_key': key, 'reasons': ['not_publication_candidate']})
+            continue
         fp=hashlib.sha256(json.dumps(r,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
         t=translations.get(key,{}); c=classes.get(key,{}); d=c.get('classification',{}); reasons=[]
         if t.get('fingerprint')!=fp or c.get('fingerprint')!=fp: reasons.append('missing_or_stale_processing')
         if d.get('scope')!='in_scope' or d.get('level') not in ('BOTH','HL','SL'): reasons.append('scope_not_confirmed')
         if d.get('issues'): reasons.append('classification_issues')
+        if reviews.get(key, {}).get('approved_for_publication') is not True:
+            reasons.append('not_approved')
+        if reviews.get(key, {}).get('answer_changed'):
+            reasons.append('answer_changed')
+        if reviews.get(key, {}).get('proposed_answer') != r['correct_answer']:
+            reasons.append('review_key_mismatch')
+        if reviews.get(key, {}).get('visual_required'):
+            reasons.append('visual_required')
         items=[r['question'],*r['options']]; ids=[i['id'] for i in r['options']]
         if len(ids)<2 or len(set(ids))!=len(ids) or len(r['correct_answer'])!=1 or not set(r['correct_answer'])<=set(ids): reasons.append('invalid_options_or_key')
         if any(i.get('assets') or i.get('display_assets') or i.get('formula_errors') or '[IMAGE]' in i['math_text'] or '[FORMULA_UNRESOLVED]' in i['math_text'] or not i['math_text'].strip() for i in items): reasons.append('visual_or_unresolved_content')

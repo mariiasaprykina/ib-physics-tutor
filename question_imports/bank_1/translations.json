@@ -24,21 +24,21 @@
         "question_assets": []
       },
       "sk": {
-        "question_text": "Cesta sa nazýva:",
+        "question_text": "Pohyb sa nazýva:",
         "options": [
           {
             "id": "option_1",
-            "text": "dĺžka dráhy;",
+            "text": "dĺžka trajektórie;",
             "display_assets": []
           },
           {
             "id": "option_2",
-            "text": "vektor spájajúci počiatočnú polohu bodu a nasledujúcu;",
+            "text": "vektor spájajúci počiatočnú polohu bodu a následnú;",
             "display_assets": []
           },
           {
             "id": "option_3",
-            "text": "vzdialenosť od začiatku súradnicovej sústavy k bodu, v ktorom sa telo nachádza v danom okamihu času;",
+            "text": "vzdialenosť od začiatku súradnicovej sústavy k bodu, v ktorom sa teleso nachádza v danom okamihu;",
             "display_assets": []
           }
         ],
@@ -317,6 +317,9 @@
         ],
         "question_assets": []
       }
+    },
+    "translation_versions": {
+      "sk": "75add85ef6eec78f8719fe4b831429ed19f9a5be16a4319555dcf210a6dc49e9"
     }
   }
 }

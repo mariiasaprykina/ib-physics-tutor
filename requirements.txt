@@ -4,3 +4,4 @@ openai
 streamlit>=1.36
 supabase
 pymupdf
+supabase
