@@ -1,0 +1,52 @@
+{
+  "experiment_id": "LEN-RULER-01",
+  "version": "1.0",
+  "review_status": "draft",
+  "title": "Investigating parallax error",
+  "research_question": "How does the thickness of an object affect parallax length error?",
+  "independent_variable": {
+    "name": "Object thickness",
+    "symbol": "h",
+    "unit": "mm"
+  },
+  "dependent_variable": {
+    "name": "Parallax length error",
+    "symbol": "delta_L",
+    "unit": "mm"
+  },
+  "controlled_variables": [
+    "True object length",
+    "Observer height",
+    "Observer position",
+    "Object position",
+    "Scale division"
+  ],
+  "physical_model": {
+    "apparent_length": "L * H / (H - h)",
+    "parallax_length_error": "L * h / (H - h)",
+    "expected_relationship": "Increasing and nonlinear",
+    "conditions": [
+      "L > 0",
+      "H > h",
+      "h >= 0",
+      "Constant observer height",
+      "Constant true object length",
+      "Ideal geometrical projection"
+    ]
+  },
+  "scientific_facts": [
+    "Parallax length error is zero when object thickness is zero.",
+    "Increasing object thickness increases the apparent length in this model.",
+    "The relationship is nonlinear at constant observer height and true length.",
+    "The effect of thickness becomes stronger as thickness increases.",
+    "Scale resolution affects rounding uncertainty but not the ideal geometrical parallax length error.",
+    "Changing horizontal observer position shifts projected endpoints but does not change their separation in this ideal model."
+  ],
+  "common_misconceptions": [
+    "Parallax length error is always directly proportional to object thickness.",
+    "Magnification changes the physical scale division.",
+    "Parallax and rounding uncertainty are identical.",
+    "Horizontal observer movement necessarily changes apparent object length in this model."
+  ],
+  "data_type": "simulated"
+}

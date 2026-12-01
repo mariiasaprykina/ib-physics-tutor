@@ -1,0 +1,281 @@
+import streamlit as st
+
+from skills.instruments.ruler_lab.investigation_repository import (
+    create_investigation,
+    get_investigations,
+    get_investigation,
+    save_investigation,
+)
+
+
+VARIABLES = [
+    "Object thickness",
+    "Parallax length error",
+    "True object length",
+    "Observer height",
+    "Observer position",
+    "Object position",
+    "Scale division",
+]
+
+
+def render_investigation():
+
+    user_id = st.session_state.get("user_id")
+
+    if not user_id:
+        return
+
+    active_key = f"active_investigation_{user_id}"
+
+    st.html("""
+        <div style="
+            background:#202420;
+            color:white;
+            padding:24px;
+            border-radius:16px;
+            margin-top:24px;
+            margin-bottom:16px;
+        ">
+            <div style="
+                color:#C6F432;
+                font-size:12px;
+                letter-spacing:2px;
+            ">
+                SCIENCEHUB · GUIDED INVESTIGATION
+            </div>
+            <h2 style="color:white;margin:10px 0;">
+                Investigating parallax error
+            </h2>
+            <p style="color:#DCE1D5;margin:0;">
+                Plan, investigate, analyse and evaluate.
+            </p>
+        </div>
+    """)
+
+    try:
+        investigations = get_investigations()
+
+    except Exception as exc:
+        st.error("Could not load investigations.")
+        print("Investigation error:", exc)
+        return
+
+    if st.button(
+        "Start new investigation",
+        key=f"new_investigation_{user_id}",
+        type="primary"
+    ):
+
+        try:
+            row = create_investigation()
+            st.session_state[active_key] = row["id"]
+            st.rerun()
+
+        except Exception as exc:
+            st.error("Could not create investigation.")
+            print("Investigation error:", exc)
+
+    if not investigations:
+
+        st.info(
+            "Start an investigation to practise "
+            "scientific inquiry skills."
+        )
+
+        return
+
+    records = {
+        row["id"]: row
+        for row in investigations
+    }
+
+    options = list(records.keys())
+
+    active_id = st.session_state.get(active_key)
+
+    if active_id not in options:
+        active_id = options[0]
+
+    def format_investigation(item_id):
+
+        row = records[item_id]
+
+        date = row["created_at"][:10]
+
+        return (
+            f"{date} · "
+            f"{row['status'].replace('_', ' ').title()} · "
+            f"{item_id[:8]}"
+        )
+
+    selected_id = st.selectbox(
+        "Open investigation",
+        options=options,
+        index=options.index(active_id),
+        format_func=format_investigation,
+        key=f"investigation_selector_{user_id}_{active_id}"
+    )
+
+    st.session_state[active_key] = selected_id
+
+    try:
+        row = get_investigation(selected_id)
+
+    except Exception as exc:
+        st.error("Could not open investigation.")
+        print("Investigation error:", exc)
+        return
+
+    if not row:
+        return
+
+    prefix = f"investigation_{selected_id}"
+
+    readonly = row["status"] == "completed"
+
+    st.markdown("### Stage 1 — Research planning")
+
+    st.markdown("**Research question**")
+
+    st.info(row["research_question"])
+
+    with st.form(f"{prefix}_planning"):
+
+        hypothesis = st.text_area(
+            "Hypothesis",
+            value=row.get("hypothesis") or "",
+            placeholder="I predict that... because...",
+            height=130,
+            disabled=readonly
+        )
+
+        choices = ["Not selected"] + VARIABLES
+
+        independent = row.get("independent_variable")
+
+        dependent = row.get("dependent_variable")
+
+        independent = st.selectbox(
+            "Independent variable",
+            choices,
+            index=(
+                choices.index(independent)
+                if independent in choices else 0
+            ),
+            disabled=readonly
+        )
+
+        dependent = st.selectbox(
+            "Dependent variable",
+            choices,
+            index=(
+                choices.index(dependent)
+                if dependent in choices else 0
+            ),
+            disabled=readonly
+        )
+
+        controls = st.multiselect(
+            "Controlled variables",
+            VARIABLES,
+            default=[
+                value
+                for value in (
+                    row.get("controlled_variables") or []
+                )
+                if value in VARIABLES
+            ],
+            disabled=readonly
+        )
+
+        procedure = st.text_area(
+            "Experimental procedure",
+            value=row.get("procedure") or "",
+            placeholder=(
+                "Describe how you will collect "
+                "your experimental data."
+            ),
+            height=180,
+            disabled=readonly
+        )
+
+        submitted = st.form_submit_button(
+            "Save research plan",
+            type="primary",
+            disabled=readonly
+        )
+
+    if submitted:
+
+        values = {
+            "hypothesis": hypothesis.strip(),
+            "independent_variable": (
+                independent
+                if independent != "Not selected"
+                else None
+            ),
+            "dependent_variable": (
+                dependent
+                if dependent != "Not selected"
+                else None
+            ),
+            "controlled_variables": controls,
+            "procedure": procedure.strip(),
+        }
+
+        try:
+
+            row = save_investigation(
+                selected_id,
+                values
+            )
+
+            st.success("Research plan saved.")
+
+        except Exception as exc:
+
+            st.error("Could not save research plan.")
+            print("Investigation error:", exc)
+
+    fields = [
+        row.get("hypothesis"),
+        row.get("independent_variable"),
+        row.get("dependent_variable"),
+        row.get("controlled_variables"),
+        row.get("procedure"),
+    ]
+
+    completed = sum(bool(field) for field in fields)
+
+    st.progress(
+        completed / len(fields),
+        text=f"Research planning: {completed}/5 fields saved"
+    )
+
+
+    from skills.inquiry.assessment.renderer import (
+        render_hypothesis_assessment
+    )
+
+    render_hypothesis_assessment(row)
+
+
+    if row["status"] != "completed":
+
+        from skills.inquiry.tutor.renderer import (
+            render_inquiry_tutor
+        )
+
+        render_inquiry_tutor(
+            skill_id="I1.03",
+            context={
+                "research_question": row["research_question"],
+                "experiment": "Virtual ruler laboratory",
+                "data_type": "simulated"
+            },
+            instance_id=row["id"],
+            draft=row.get("hypothesis") or ""
+        )
+
+    return row

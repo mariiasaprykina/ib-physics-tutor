@@ -1,0 +1,148 @@
+{
+    "skill_id": "I1.09",
+    "title": "Selecting measurement ranges",
+    "language": "en",
+    "levels": [
+        "SL",
+        "HL"
+    ],
+    "version": "1.0",
+    "review_status": "draft",
+    "objectives": [
+        "Choose suitable measurement ranges.",
+        "Select appropriate measurement intervals.",
+        "Recognise instrument and model limitations."
+    ],
+    "sections": [
+        {
+            "title": "Measurement range",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "The measurement range describes the interval between the lowest and highest investigated values."
+                },
+                {
+                    "type": "example",
+                    "content": "A student investigates pendulum lengths between 0.20 m and 1.00 m."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "What is the selected length range?",
+                    "options": [
+                        "0.20 m to 1.00 m",
+                        "0.20 s to 1.00 s",
+                        "Only 1.00 m",
+                        "Only 0.20 m"
+                    ],
+                    "correct": 0,
+                    "hint": "Identify both endpoints.",
+                    "explanation": "The investigated lengths extend from 0.20 m to 1.00 m.",
+                    "content_version": "1.0",
+                    "id": "I1.09-QC01",
+                    "competency": "Measurement range",
+                    "competency_id": "I1.09.C01"
+                }
+            ]
+        },
+        {
+            "title": "Measurement intervals",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "The measurement interval is the difference between successive selected values."
+                },
+                {
+                    "type": "example",
+                    "content": "Measurements at 10, 20, 30, 40 and 50 cm use an interval of 10 cm."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "What is the interval for 0.2, 0.4, 0.6 and 0.8 m?",
+                    "options": [
+                        "0.8 m",
+                        "0.6 m",
+                        "0.2 m",
+                        "0.4 m"
+                    ],
+                    "correct": 2,
+                    "hint": "Subtract successive values.",
+                    "explanation": "Each successive value increases by 0.2 m.",
+                    "content_version": "1.0",
+                    "id": "I1.09-QC02",
+                    "competency": "Measurement intervals",
+                    "competency_id": "I1.09.C02"
+                }
+            ]
+        },
+        {
+            "title": "Selecting informative values",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "The selected values should provide sufficient coverage and detail to investigate the relationship."
+                },
+                {
+                    "type": "example",
+                    "content": "Two measurements alone are generally insufficient to distinguish a linear trend from many nonlinear trends."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Which design is generally more informative?",
+                    "options": [
+                        "One measurement only",
+                        "Several well-spaced values across a suitable range",
+                        "Repeating only one value",
+                        "Recording no independent variable"
+                    ],
+                    "correct": 1,
+                    "hint": "Consider how the shape of a graph is established.",
+                    "explanation": "Multiple values help reveal the relationship.",
+                    "content_version": "1.0",
+                    "id": "I1.09-QC03",
+                    "competency": "Selecting informative values",
+                    "competency_id": "I1.09.C03"
+                }
+            ]
+        },
+        {
+            "title": "Physical limitations",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "Measurement ranges must respect instrument limits, safety requirements and the applicable physical model."
+                },
+                {
+                    "type": "example",
+                    "content": "A Hooke's law investigation should use forces within the spring's intended linear elastic range."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Why should the selected range be checked first?",
+                    "options": [
+                        "To make all results identical",
+                        "To avoid writing units",
+                        "To guarantee zero uncertainty",
+                        "To ensure measurements are suitable and safe"
+                    ],
+                    "correct": 3,
+                    "hint": "Consider equipment and model limitations.",
+                    "explanation": "The range must be appropriate for the investigation.",
+                    "content_version": "1.0",
+                    "id": "I1.09-QC04",
+                    "competency": "Physical limitations",
+                    "competency_id": "I1.09.C04"
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "title": "Author-developed learning material",
+            "section": "Pending academic and source review"
+        }
+    ]
+}

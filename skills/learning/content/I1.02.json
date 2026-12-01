@@ -1,0 +1,149 @@
+{
+    "skill_id": "I1.02",
+    "title": "Selecting scientific sources",
+    "language": "en",
+    "levels": [
+        "SL",
+        "HL"
+    ],
+    "version": "1.0",
+    "review_status": "draft",
+    "objectives": [
+        "Identify different types of scientific sources.",
+        "Evaluate source credibility.",
+        "Select relevant scientific evidence.",
+        "Recognise limitations of scientific sources."
+    ],
+    "sections": [
+        {
+            "title": "Types of scientific sources",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "Scientific sources include research articles, review articles, textbooks and scientific databases."
+                },
+                {
+                    "type": "example",
+                    "content": "A research article may report original experimental results, while a textbook explains established principles."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Which source typically reports original research?",
+                    "options": [
+                        "An advertisement",
+                        "A primary research article",
+                        "An anonymous comment",
+                        "A dictionary"
+                    ],
+                    "correct": 1,
+                    "hint": "Look for original scientific evidence.",
+                    "explanation": "Primary research articles report original investigations.",
+                    "content_version": "1.0",
+                    "id": "I1.02-QC01",
+                    "competency": "Types of scientific sources",
+                    "competency_id": "I1.02.C01"
+                }
+            ]
+        },
+        {
+            "title": "Source credibility",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "Credibility should be evaluated using authorship, expertise, evidence, methodology and publication context."
+                },
+                {
+                    "type": "example",
+                    "content": "Compare an anonymous claim about gravity with a documented investigation that explains its methods."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Which feature best supports scientific credibility?",
+                    "options": [
+                        "Attractive design",
+                        "Number of social media likes",
+                        "Transparent methodology and evidence",
+                        "Length of the title"
+                    ],
+                    "correct": 2,
+                    "hint": "Consider how the claim can be evaluated.",
+                    "explanation": "Transparent methods and evidence allow critical evaluation.",
+                    "content_version": "1.0",
+                    "id": "I1.02-QC02",
+                    "competency": "Source credibility",
+                    "competency_id": "I1.02.C02"
+                }
+            ]
+        },
+        {
+            "title": "Relevance of evidence",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "A relevant source addresses the physical relationship or experimental method being investigated."
+                },
+                {
+                    "type": "example",
+                    "content": "For a pendulum investigation, a source discussing oscillation period is more directly relevant than a source about electrical circuits."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Which source is most relevant to a pendulum investigation?",
+                    "options": [
+                        "A study of electrical resistance",
+                        "A report about nuclear decay",
+                        "A study of gas pressure",
+                        "A study of pendulum period and length"
+                    ],
+                    "correct": 3,
+                    "hint": "Match the source to the research question.",
+                    "explanation": "The final source investigates the relevant relationship.",
+                    "content_version": "1.0",
+                    "id": "I1.02-QC03",
+                    "competency": "Relevance of evidence",
+                    "competency_id": "I1.02.C03"
+                }
+            ]
+        },
+        {
+            "title": "Referencing and verification",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "References allow readers to identify and examine the sources supporting scientific claims."
+                },
+                {
+                    "type": "example",
+                    "content": "When using an equation from a textbook, record the author, title, edition and relevant location."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "What should a student do with an unverified AI citation?",
+                    "options": [
+                        "Verify that the source exists and supports the claim",
+                        "Use it without checking",
+                        "Invent a page number",
+                        "Remove the author's name"
+                    ],
+                    "correct": 0,
+                    "hint": "AI-generated references may contain errors.",
+                    "explanation": "Every reference should be checked against its actual source.",
+                    "content_version": "1.0",
+                    "id": "I1.02-QC04",
+                    "competency": "Referencing and verification",
+                    "competency_id": "I1.02.C04"
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "title": "Author-developed learning material",
+            "section": "Pending academic and source review"
+        }
+    ]
+}

@@ -1,0 +1,292 @@
+{
+    "skill_id": "I1.01",
+    "title": "Formulating research questions",
+    "language": "en",
+    "levels": [
+        "SL",
+        "HL"
+    ],
+    "version": "1.0",
+    "review_status": "draft",
+    "objectives": [
+        "Explain the purpose of a research question.",
+        "Distinguish a research question from a general topic.",
+        "Identify independent and dependent variables.",
+        "Formulate focused and measurable research questions.",
+        "Evaluate the feasibility of an investigation.",
+        "Recognise and improve poorly formulated questions."
+    ],
+    "sections": [
+        {
+            "title": "What is a research question?",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "A research question is a focused question that guides a systematic investigation and can be addressed using evidence."
+                },
+                {
+                    "type": "text",
+                    "content": "In experimental physics, a research question often investigates how changing one physical quantity affects another."
+                },
+                {
+                    "type": "example",
+                    "content": "**General topic:** Pendulum motion.\n\n**Research question:** How does the length of a simple pendulum affect its period of oscillation at small amplitudes?"
+                },
+                {
+                    "type": "note",
+                    "content": "A research question identifies what is being investigated. It does not need to predict the result."
+                },
+                {
+                    "id": "RQ-QC01",
+                    "type": "quick_check",
+                    "competency": "Formulating research questions",
+                    "competency_id": "RQ.01",
+                    "question_type": "choice",
+                    "content": "Which is a focused research question?",
+                    "options": [
+                        "What is physics?",
+                        "How does pendulum length affect its period?",
+                        "Pendulum motion",
+                        "Why is science useful?"
+                    ],
+                    "correct": 1,
+                    "hint": "Look for a relationship that can be investigated.",
+                    "explanation": "Pendulum length and period are measurable physical quantities.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Characteristics of a good research question",
+            "blocks": [
+                {
+                    "type": "text",
+                    "content": "A suitable experimental research question should normally be:\n\n- **Focused:** investigates a specific relationship.\n- **Measurable:** uses observable quantities.\n- **Feasible:** can be investigated with available resources.\n- **Scientific:** can be addressed using evidence.\n- **Clear:** avoids ambiguous terminology."
+                },
+                {
+                    "type": "example",
+                    "content": "**Weak question:** How does electricity behave?\n\n**Improved question:** How does the length of a uniform wire affect its electrical resistance at constant temperature?"
+                },
+                {
+                    "type": "warning",
+                    "content": "A scientifically interesting question is not necessarily feasible in a school laboratory."
+                },
+                {
+                    "id": "RQ-QC02",
+                    "type": "quick_check",
+                    "competency": "Formulating research questions",
+                    "competency_id": "RQ.02",
+                    "question_type": "choice",
+                    "content": "Which research question is most suitable for a school laboratory?",
+                    "options": [
+                        "How does the universe work?",
+                        "What happens inside every star?",
+                        "How does wire length affect resistance?",
+                        "Is electricity interesting?"
+                    ],
+                    "correct": 2,
+                    "hint": "Consider available equipment and measurable quantities.",
+                    "explanation": "Wire length and resistance can be measured using suitable school laboratory equipment.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Identifying variables",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "**Independent variable:** the variable deliberately changed by the investigator in a controlled experiment.\n\n**Dependent variable:** the variable measured or calculated in response.\n\n**Controlled variables:** relevant factors kept constant during the investigation."
+                },
+                {
+                    "type": "example",
+                    "content": "**Research question:** How does the applied force affect the extension of a spring?\n\n- Independent variable: applied force (N).\n- Dependent variable: spring extension (mm).\n- Controlled variables: spring, temperature and measurement method."
+                },
+                {
+                    "type": "formula",
+                    "content": "F=kx"
+                },
+                {
+                    "type": "note",
+                    "content": "Within the linear elastic range, a spring with constant stiffness has an extension proportional to the applied force."
+                },
+                {
+                    "id": "RQ-QC03",
+                    "type": "quick_check",
+                    "competency": "Formulating research questions",
+                    "competency_id": "RQ.03",
+                    "question_type": "choice",
+                    "content": "A student investigates how water temperature affects the rate of cooling. Which quantity is the independent variable if the student deliberately changes the initial temperature?",
+                    "options": [
+                        "Initial water temperature",
+                        "Cooling rate",
+                        "Container material",
+                        "Room temperature"
+                    ],
+                    "correct": 0,
+                    "hint": "Identify the quantity deliberately changed.",
+                    "explanation": "The student changes the initial water temperature and determines the resulting cooling rate.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "From a topic to a focused question",
+            "blocks": [
+                {
+                    "type": "text",
+                    "content": "A useful structure for a controlled quantitative investigation is:"
+                },
+                {
+                    "type": "note",
+                    "content": "**How does [independent variable] affect [dependent variable] under [specified conditions]?**"
+                },
+                {
+                    "type": "example",
+                    "content": "**Step 1:** Select a topic — electrical resistance.\n\n**Step 2:** Select a quantity to change — wire length.\n\n**Step 3:** Select a quantity to measure — resistance.\n\n**Step 4:** Identify relevant controls — material, cross-sectional area and temperature.\n\n**Step 5:** Formulate the research question.\n\nHow does the length of a uniform wire affect its resistance when material, cross-sectional area and temperature remain constant?"
+                },
+                {
+                    "type": "formula",
+                    "content": "R=\\rho\\frac{L}{A}"
+                },
+                {
+                    "id": "RQ-QC04",
+                    "type": "quick_check",
+                    "competency": "Formulating research questions",
+                    "competency_id": "RQ.04",
+                    "question_type": "choice",
+                    "content": "Which question best investigates the effect of wire length on resistance?",
+                    "options": [
+                        "What is a wire?",
+                        "Does electricity exist?",
+                        "How do length and temperature simultaneously affect resistance?",
+                        "How does wire length affect resistance at constant material, area and temperature?"
+                    ],
+                    "correct": 3,
+                    "hint": "Try to isolate the effect of one variable.",
+                    "explanation": "The final question specifies the relationship and identifies relevant controlled variables.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Quantitative and qualitative investigations",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "**Quantitative investigations** use numerical measurements to study relationships.\n\n**Qualitative investigations** examine observable characteristics or patterns that need not be expressed numerically."
+                },
+                {
+                    "type": "example",
+                    "content": "**Quantitative:** How does the angle of incidence affect the angle of refraction?\n\n**Qualitative:** How does the appearance of an interference pattern change when the slit arrangement is changed?"
+                },
+                {
+                    "type": "note",
+                    "content": "Quantitative questions are particularly useful when constructing graphs and comparing results with mathematical models."
+                },
+                {
+                    "id": "RQ-QC05",
+                    "type": "quick_check",
+                    "competency": "Formulating research questions",
+                    "competency_id": "RQ.05",
+                    "question_type": "choice",
+                    "content": "Which question is quantitative?",
+                    "options": [
+                        "What does the interference pattern look like?",
+                        "How does pendulum length affect period in seconds?",
+                        "What colour does the object appear?",
+                        "How does the image appear to the observer?"
+                    ],
+                    "correct": 1,
+                    "hint": "Look for numerical physical measurements.",
+                    "explanation": "Pendulum length and period can both be expressed numerically with units.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Common mistakes",
+            "blocks": [
+                {
+                    "type": "warning",
+                    "content": "**Mistake 1: A question that is too broad.**\n\nHow does heat work?\n\nImprove it by selecting a measurable relationship."
+                },
+                {
+                    "type": "warning",
+                    "content": "**Mistake 2: Changing several variables at once.**\n\nHow do pendulum length and amplitude affect period?\n\nFor a simple controlled investigation, change one variable and keep the other constant. More advanced designs may investigate multiple factors."
+                },
+                {
+                    "type": "warning",
+                    "content": "**Mistake 3: Confusing a question with a hypothesis.**\n\nIncreasing force increases spring extension.\n\nThis is a prediction, not a research question."
+                },
+                {
+                    "id": "RQ-QC06",
+                    "type": "quick_check",
+                    "competency": "Formulating research questions",
+                    "competency_id": "RQ.06",
+                    "question_type": "choice",
+                    "content": "Which statement is a hypothesis rather than a research question?",
+                    "options": [
+                        "How does mass affect acceleration?",
+                        "How does temperature affect resistance?",
+                        "Increasing pendulum length will increase its period.",
+                        "How does force affect spring extension?"
+                    ],
+                    "correct": 2,
+                    "hint": "A hypothesis predicts a possible result.",
+                    "explanation": "The third statement predicts the direction of a relationship rather than asking a question.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Applying research skills",
+            "blocks": [
+                {
+                    "type": "application",
+                    "content": "**Virtual investigation: Parallax**\n\nA student uses a virtual ruler to investigate measurement errors. The model allows changes to object thickness, observer height, observer position and scale division."
+                },
+                {
+                    "type": "question",
+                    "content": "Choose one parameter to change. What quantity could you measure or calculate in response? Which other parameters should remain constant?"
+                },
+                {
+                    "type": "example",
+                    "content": "**Another physical context: Gas pressure**\n\nA student investigates a fixed amount of gas while keeping its temperature constant.\n\nA suitable research question is: How does the volume of the gas affect its pressure at constant temperature?"
+                },
+                {
+                    "type": "formula",
+                    "content": "pV=\\mathrm{constant}"
+                },
+                {
+                    "id": "RQ-QC07",
+                    "type": "quick_check",
+                    "competency": "Formulating research questions",
+                    "competency_id": "RQ.07",
+                    "question_type": "choice",
+                    "content": "A student wants to investigate the relationship between gas volume and pressure. Which research question is most appropriate?",
+                    "options": [
+                        "What is a gas?",
+                        "Why do gases exist?",
+                        "How do all gas properties change?",
+                        "How does gas volume affect pressure at constant temperature for a fixed amount of gas?"
+                    ],
+                    "correct": 3,
+                    "hint": "Identify the two measured quantities and relevant controlled conditions.",
+                    "explanation": "The question specifies volume, pressure and the conditions required for the investigation.",
+                    "content_version": "1.0"
+                },
+                {
+                    "type": "note",
+                    "content": "**Before starting an investigation, ask yourself:**\n\n- Is my question clear?\n- Can I collect evidence to answer it?\n- Have I identified measurable variables?\n- Can I control relevant external factors?\n- Is the investigation feasible and safe?"
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "title": "Author-developed learning material",
+            "section": "Pending academic and source review"
+        }
+    ]
+}

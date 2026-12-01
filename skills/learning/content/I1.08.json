@@ -1,0 +1,149 @@
+{
+    "skill_id": "I1.08",
+    "title": "Designing experimental procedures",
+    "language": "en",
+    "levels": [
+        "SL",
+        "HL"
+    ],
+    "version": "1.0",
+    "review_status": "draft",
+    "objectives": [
+        "Design a reproducible experimental procedure.",
+        "Select appropriate instruments.",
+        "Describe methods for controlling variables.",
+        "Plan safe and systematic measurements."
+    ],
+    "sections": [
+        {
+            "title": "Reproducibility",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "An experimental procedure should describe the equipment, conditions and measurement steps clearly enough for another investigator to repeat the method."
+                },
+                {
+                    "type": "example",
+                    "content": "Specify pendulum length from the pivot to the centre of the bob and describe the timing method."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Which instruction is most reproducible?",
+                    "options": [
+                        "Measure the pendulum somehow.",
+                        "Use a suitable length.",
+                        "Measure the distance from pivot to bob centre in metres.",
+                        "Record an interesting result."
+                    ],
+                    "correct": 2,
+                    "hint": "Look for a clearly specified measurement.",
+                    "explanation": "The reference points and measurement units are specified.",
+                    "content_version": "1.0",
+                    "id": "I1.08-QC01",
+                    "competency": "Reproducibility",
+                    "competency_id": "I1.08.C01"
+                }
+            ]
+        },
+        {
+            "title": "Selecting equipment",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "Equipment should be selected according to measurement range, resolution, uncertainty and suitability."
+                },
+                {
+                    "type": "example",
+                    "content": "A micrometer may be more appropriate than a millimetre ruler for measuring a thin wire diameter."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Which instrument is generally most suitable for measuring a wire diameter near 0.3 mm?",
+                    "options": [
+                        "Stopwatch",
+                        "Micrometer",
+                        "Thermometer",
+                        "Metre ruler"
+                    ],
+                    "correct": 1,
+                    "hint": "Consider the small size of the quantity.",
+                    "explanation": "A suitable micrometer provides finer length resolution.",
+                    "content_version": "1.0",
+                    "id": "I1.08-QC02",
+                    "competency": "Selecting equipment",
+                    "competency_id": "I1.08.C02"
+                }
+            ]
+        },
+        {
+            "title": "Controlling experimental conditions",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "The procedure should explain how relevant controlled variables will be maintained."
+                },
+                {
+                    "type": "example",
+                    "content": "Use the same spring throughout an investigation of force and extension."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Which procedure best controls pendulum amplitude?",
+                    "options": [
+                        "Release from the same small angle each time.",
+                        "Change the release angle randomly.",
+                        "Push the bob harder each time.",
+                        "Ignore the release conditions."
+                    ],
+                    "correct": 0,
+                    "hint": "Choose consistent initial conditions.",
+                    "explanation": "A fixed release angle controls initial angular amplitude.",
+                    "content_version": "1.0",
+                    "id": "I1.08-QC03",
+                    "competency": "Controlling experimental conditions",
+                    "competency_id": "I1.08.C03"
+                }
+            ]
+        },
+        {
+            "title": "Safety and preliminary trials",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "A procedure should consider hazards, suitable precautions and preliminary measurements."
+                },
+                {
+                    "type": "example",
+                    "content": "A preliminary trial can identify whether the selected measurement range is safe and practical."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "What is a useful purpose of a preliminary trial?",
+                    "options": [
+                        "To guarantee the hypothesis is correct",
+                        "To remove all uncertainties",
+                        "To replace all measurements",
+                        "To identify practical problems before data collection"
+                    ],
+                    "correct": 3,
+                    "hint": "Think about testing the method.",
+                    "explanation": "Preliminary trials help refine the experimental procedure.",
+                    "content_version": "1.0",
+                    "id": "I1.08-QC04",
+                    "competency": "Safety and preliminary trials",
+                    "competency_id": "I1.08.C04"
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "title": "Author-developed learning material",
+            "section": "Pending academic and source review"
+        }
+    ]
+}

@@ -1,0 +1,141 @@
+{
+    "skill_id": "I1.05",
+    "title": "Independent variables",
+    "language": "en",
+    "levels": [
+        "SL",
+        "HL"
+    ],
+    "version": "1.0",
+    "review_status": "draft",
+    "objectives": [
+        "Identify independent variables.",
+        "Distinguish changed and measured quantities.",
+        "Select suitable independent variables.",
+        "Explain the role of independent variables in graphs."
+    ],
+    "sections": [
+        {
+            "title": "Definition",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "In a controlled experiment, the independent variable is the variable deliberately changed by the investigator."
+                },
+                {
+                    "type": "example",
+                    "content": "To investigate how applied force affects spring extension, the student changes the applied force."
+                },
+                {
+                    "id": "I1.05-QC01",
+                    "type": "quick_check",
+                    "competency": "I1.05",
+                    "competency_id": "I1.05.C01",
+                    "question_type": "choice",
+                    "content": "A student changes pendulum length and measures its period. Identify the independent variable.",
+                    "options": [
+                        "Period",
+                        "Pendulum length",
+                        "Gravitational acceleration",
+                        "Measurement uncertainty"
+                    ],
+                    "correct": 1,
+                    "hint": "What does the student deliberately change?",
+                    "explanation": "The student selects different pendulum lengths.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Selecting an independent variable",
+            "blocks": [
+                {
+                    "type": "text",
+                    "content": "The independent variable should be relevant to the research question and possible to vary in a controlled way."
+                },
+                {
+                    "type": "example",
+                    "content": "In a virtual parallax investigation, the student may deliberately change observer height or object thickness."
+                },
+                {
+                    "id": "I1.05-QC02",
+                    "type": "quick_check",
+                    "competency": "I1.05",
+                    "competency_id": "I1.05.C02",
+                    "question_type": "choice",
+                    "content": "To investigate the effect of object thickness on parallax error, what should be changed?",
+                    "options": [
+                        "Observer height",
+                        "Scale division",
+                        "Object thickness",
+                        "True object length"
+                    ],
+                    "correct": 2,
+                    "hint": "Read the research question carefully.",
+                    "explanation": "Object thickness is the factor being investigated.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Independent variables and graphs",
+            "blocks": [
+                {
+                    "type": "note",
+                    "content": "In a conventional experimental graph, the independent variable is normally placed on the horizontal x-axis."
+                },
+                {
+                    "id": "I1.05-QC03",
+                    "type": "quick_check",
+                    "competency": "I1.05",
+                    "competency_id": "I1.05.C03",
+                    "question_type": "choice",
+                    "content": "A student investigates resistance as a function of wire length. What belongs on the x-axis?",
+                    "options": [
+                        "Resistance",
+                        "Current",
+                        "Voltage",
+                        "Wire length"
+                    ],
+                    "correct": 3,
+                    "hint": "Identify the deliberately changed quantity.",
+                    "explanation": "Wire length is the independent variable.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Common mistakes",
+            "blocks": [
+                {
+                    "type": "warning",
+                    "content": "Changing several relevant variables simultaneously can make it difficult to isolate their individual effects."
+                },
+                {
+                    "id": "I1.05-QC04",
+                    "type": "quick_check",
+                    "competency": "I1.05",
+                    "competency_id": "I1.05.C04",
+                    "question_type": "choice",
+                    "content": "A student investigates the effect of wire length but also changes wire material. What is the problem?",
+                    "options": [
+                        "Resistance cannot be measured.",
+                        "The effect of length cannot be isolated easily.",
+                        "Length is no longer measurable.",
+                        "All experiments require two changed variables."
+                    ],
+                    "correct": 1,
+                    "hint": "Both material and length affect resistance.",
+                    "explanation": "Changing both factors makes their individual effects difficult to distinguish.",
+                    "content_version": "1.0"
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "title": "Author-developed learning material",
+            "section": "Pending academic review"
+        }
+    ]
+}

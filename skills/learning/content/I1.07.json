@@ -1,0 +1,149 @@
+{
+    "skill_id": "I1.07",
+    "title": "Controlled variables",
+    "language": "en",
+    "levels": [
+        "SL",
+        "HL"
+    ],
+    "version": "1.0",
+    "review_status": "draft",
+    "objectives": [
+        "Identify relevant controlled variables.",
+        "Explain why experimental controls are necessary.",
+        "Describe methods for controlling variables.",
+        "Recognise possible confounding factors."
+    ],
+    "sections": [
+        {
+            "title": "Definition",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "Controlled variables are relevant factors kept constant during an investigation to help isolate the relationship of interest."
+                },
+                {
+                    "type": "example",
+                    "content": "When investigating wire length and resistance, keep wire material, cross-sectional area and temperature constant."
+                },
+                {
+                    "id": "I1.07-QC01",
+                    "type": "quick_check",
+                    "competency": "I1.07",
+                    "competency_id": "I1.07.C01",
+                    "question_type": "choice",
+                    "content": "Which factor should be controlled when investigating the effect of wire length on resistance?",
+                    "options": [
+                        "Wire length",
+                        "Measured resistance",
+                        "Wire material",
+                        "The final conclusion"
+                    ],
+                    "correct": 2,
+                    "hint": "Choose a relevant factor that is not the independent or dependent variable.",
+                    "explanation": "Wire material affects resistivity.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Why controls matter",
+            "blocks": [
+                {
+                    "type": "formula",
+                    "content": "R=\\rho\\frac{L}{A}"
+                },
+                {
+                    "type": "text",
+                    "content": "Resistance depends on length, resistivity and cross-sectional area. If several factors change together, the effect of length may be difficult to isolate."
+                },
+                {
+                    "id": "I1.07-QC02",
+                    "type": "quick_check",
+                    "competency": "I1.07",
+                    "competency_id": "I1.07.C02",
+                    "question_type": "choice",
+                    "content": "Why should wire temperature be controlled?",
+                    "options": [
+                        "Temperature may affect resistivity.",
+                        "Temperature determines the ruler length.",
+                        "Temperature is always the dependent variable.",
+                        "Resistance cannot have units."
+                    ],
+                    "correct": 0,
+                    "hint": "Consider the physical properties of the material.",
+                    "explanation": "Resistivity can depend on temperature.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Methods of controlling variables",
+            "blocks": [
+                {
+                    "type": "example",
+                    "content": "**Pendulum investigation:**\n\n- Use the same pendulum bob.\n- Keep the initial angular displacement small and consistent.\n- Use the same timing method.\n- Release the bob without pushing it."
+                },
+                {
+                    "type": "note",
+                    "content": "A good procedure explains how each relevant controlled variable will be kept constant."
+                },
+                {
+                    "id": "I1.07-QC03",
+                    "type": "quick_check",
+                    "competency": "I1.07",
+                    "competency_id": "I1.07.C03",
+                    "question_type": "choice",
+                    "content": "How can the initial amplitude of a pendulum be controlled?",
+                    "options": [
+                        "Use a different release angle each time.",
+                        "Change the bob after every trial.",
+                        "Increase the amplitude continuously.",
+                        "Use the same small release angle for each trial."
+                    ],
+                    "correct": 3,
+                    "hint": "Think about a reproducible release method.",
+                    "explanation": "A fixed release angle helps maintain consistent initial conditions.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Confounding factors",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "A confounding factor can distort the observed relationship between variables and make causal interpretation difficult."
+                },
+                {
+                    "type": "example",
+                    "content": "When comparing cooling rates, changing both initial water temperature and container geometry may obscure the effect of temperature."
+                },
+                {
+                    "id": "I1.07-QC04",
+                    "type": "quick_check",
+                    "competency": "I1.07",
+                    "competency_id": "I1.07.C04",
+                    "question_type": "choice",
+                    "content": "Which design best isolates the effect of initial water temperature on cooling rate?",
+                    "options": [
+                        "Change temperature and water volume together.",
+                        "Use the same water volume and container under constant environmental conditions.",
+                        "Use different containers for every trial.",
+                        "Change room temperature after each measurement."
+                    ],
+                    "correct": 1,
+                    "hint": "Keep other relevant factors constant.",
+                    "explanation": "Consistent conditions help isolate the effect of initial temperature.",
+                    "content_version": "1.0"
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "title": "Author-developed learning material",
+            "section": "Pending academic review"
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+  "scenario_id": "LEN-RULER-01-PROCEDURE",
+  "experiment_id": "LEN-RULER-01",
+  "skill_id": "I1.08",
+  "version": "1.0",
+  "status": "draft",
+  "title": "Investigating parallax error",
+  "data_type": "simulated",
+  "research_question": "How does the thickness of an object affect parallax length error?",
+  "student_task": "Design a reproducible experimental procedure using the virtual ruler laboratory.",
+  "available_equipment": [
+    "Virtual ruler",
+    "Virtual object",
+    "Adjustable object thickness",
+    "Adjustable observer height",
+    "Adjustable observer position",
+    "Adjustable scale division",
+    "Observation recording tool"
+  ],
+  "parameter_ranges": {
+    "object_thickness_mm": [0, 20],
+    "observer_height_mm": [60, 200],
+    "observer_position_mm": [0, 150],
+    "scale_division_mm": [1, 2, 5, 10]
+  },
+  "model_constraints": [
+    "The object must remain within the valid ruler geometry.",
+    "The observer height must exceed the object thickness.",
+    "Apparent endpoints must remain within the ruler scale.",
+    "The simulation is deterministic.",
+    "Identical parameter settings produce identical results."
+  ]
+}

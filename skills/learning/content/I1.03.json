@@ -1,0 +1,157 @@
+{
+    "skill_id": "I1.03",
+    "title": "Formulating hypotheses",
+    "language": "en",
+    "levels": [
+        "SL",
+        "HL"
+    ],
+    "version": "1.0",
+    "review_status": "draft",
+    "objectives": [
+        "Explain the purpose of a scientific hypothesis.",
+        "Distinguish a hypothesis from a research question.",
+        "Formulate a testable prediction.",
+        "Justify a hypothesis using physical principles."
+    ],
+    "sections": [
+        {
+            "title": "What is a hypothesis?",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "A scientific hypothesis is a testable proposed explanation or relationship that can be evaluated using evidence."
+                },
+                {
+                    "type": "text",
+                    "content": "A hypothesis may lead to a prediction about the expected experimental results."
+                },
+                {
+                    "type": "example",
+                    "content": "**Research question:** How does the length of a pendulum affect its period?\n\n**Hypothesis:** Increasing pendulum length increases its period."
+                },
+                {
+                    "id": "I1.03-QC01",
+                    "type": "quick_check",
+                    "competency": "I1.03",
+                    "competency_id": "I1.03.C01",
+                    "question_type": "choice",
+                    "content": "Which statement is a testable hypothesis?",
+                    "options": [
+                        "What is a pendulum?",
+                        "Increasing pendulum length increases its period.",
+                        "Physics is interesting.",
+                        "Measure the period."
+                    ],
+                    "correct": 1,
+                    "hint": "Look for a proposed relationship.",
+                    "explanation": "The statement predicts a relationship that can be tested experimentally.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Scientific justification",
+            "blocks": [
+                {
+                    "type": "text",
+                    "content": "A strong hypothesis is supported by physical reasoning, previous evidence or an appropriate theoretical model."
+                },
+                {
+                    "type": "formula",
+                    "content": "T=2\\pi\\sqrt{\\frac{L}{g}}"
+                },
+                {
+                    "type": "example",
+                    "content": "For a simple pendulum at small amplitudes, the period is proportional to the square root of its length."
+                },
+                {
+                    "id": "I1.03-QC02",
+                    "type": "quick_check",
+                    "competency": "I1.03",
+                    "competency_id": "I1.03.C02",
+                    "question_type": "choice",
+                    "content": "If pendulum length increases by a factor of four, what does the small-angle model predict?",
+                    "options": [
+                        "The period remains constant.",
+                        "The period becomes four times larger.",
+                        "The period doubles.",
+                        "The period becomes half as large."
+                    ],
+                    "correct": 2,
+                    "hint": "Consider the square root of length.",
+                    "explanation": "The square root of four is two.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Formulating a hypothesis",
+            "blocks": [
+                {
+                    "type": "note",
+                    "content": "**Useful structure:**\n\nIf [independent variable] changes, then [dependent variable] will change in this way, because [physical reasoning]."
+                },
+                {
+                    "type": "example",
+                    "content": "If the length of a uniform wire increases, its resistance will increase proportionally, provided its material, cross-sectional area and temperature remain constant."
+                },
+                {
+                    "type": "formula",
+                    "content": "R=\\rho\\frac{L}{A}"
+                },
+                {
+                    "id": "I1.03-QC03",
+                    "type": "quick_check",
+                    "competency": "I1.03",
+                    "competency_id": "I1.03.C03",
+                    "question_type": "choice",
+                    "content": "Which hypothesis is most scientifically precise?",
+                    "options": [
+                        "Resistance changes somehow.",
+                        "Longer wires are better.",
+                        "Electricity depends on everything.",
+                        "Resistance increases proportionally with length at constant resistivity and area."
+                    ],
+                    "correct": 3,
+                    "hint": "Look for a specific relationship and conditions.",
+                    "explanation": "The final statement specifies a testable relationship and relevant conditions.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Evaluating hypotheses",
+            "blocks": [
+                {
+                    "type": "warning",
+                    "content": "Experimental evidence may support or contradict a hypothesis. A single experiment does not establish that it is universally true."
+                },
+                {
+                    "id": "I1.03-QC04",
+                    "type": "quick_check",
+                    "competency": "I1.03",
+                    "competency_id": "I1.03.C04",
+                    "question_type": "choice",
+                    "content": "What should a student do if the results do not support the hypothesis?",
+                    "options": [
+                        "Change the recorded results.",
+                        "Ignore all unexpected measurements.",
+                        "Evaluate the evidence and reconsider the hypothesis.",
+                        "Automatically declare the experiment invalid."
+                    ],
+                    "correct": 2,
+                    "hint": "Scientific conclusions must follow the evidence.",
+                    "explanation": "Unexpected results should be investigated rather than altered or ignored.",
+                    "content_version": "1.0"
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "title": "Author-developed learning material",
+            "section": "Pending academic review"
+        }
+    ]
+}

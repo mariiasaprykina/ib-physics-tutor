@@ -1,0 +1,447 @@
+{
+  "skill_id": "T1.01",
+  "title": "Length measurement",
+  "language": "en",
+  "levels": [
+    "SL",
+    "HL"
+  ],
+  "version": "1.0",
+  "review_status": "draft",
+  "objectives": [
+    "Identify the scale division of an instrument.",
+    "Read positions on a graduated scale.",
+    "Determine length from two position readings.",
+    "Estimate absolute and percentage rounding bounds.",
+    "Distinguish measurement error from uncertainty.",
+    "Explain and minimise parallax."
+  ],
+  "sections": [
+    {
+      "id": "LEN.01",
+      "title": "Length and units",
+      "source_ids": [
+        "S1"
+      ],
+      "blocks": [
+        {
+          "type": "definition",
+          "content": "Length describes spatial extent or the distance between two specified points. The SI base unit of length is the metre (m)."
+        },
+        {
+          "type": "formula",
+          "content": "1\\,\\mathrm{m}=100\\,\\mathrm{cm}=1000\\,\\mathrm{mm}"
+        },
+        {
+          "type": "example",
+          "content": "Convert $6.4\\,\\mathrm{cm}$ into millimetres: $6.4\\,\\mathrm{cm}=64\\,\\mathrm{mm}$."
+        },
+        {
+          "id": "LEN-QC01",
+          "competency": "Unit conversion",
+          "question_type": "numeric",
+          "content": "Convert $7.35\\,\\mathrm{cm}$ into millimetres.",
+          "unit": "mm",
+          "correct": 73.5,
+          "hint": "Remember that $1\\,\\mathrm{cm}=10\\,\\mathrm{mm}$.",
+          "explanation": "$7.35\\times10=73.5\\,\\mathrm{mm}$.",
+          "type": "quick_check",
+          "competency_id": "LEN.01",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "id": "LEN.02",
+      "title": "Scale division",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "blocks": [
+        {
+          "type": "definition",
+          "content": "The scale division $d$ is the numerical difference between adjacent graduation marks."
+        },
+        {
+          "type": "formula",
+          "content": "d=\\frac{x_b-x_a}{N}"
+        },
+        {
+          "type": "text",
+          "content": "Here, $N$ is the number of intervals between the labelled values."
+        },
+        {
+          "type": "svg",
+          "content": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 150' style='width:100%;max-width:640px'><rect x='20' y='15' width='600' height='115' rx='8' fill='#EBDDB6'/><g stroke='#202420' stroke-width='2'><path d='M70 45V105 M120 75V105 M170 75V105 M220 75V105 M270 75V105 M320 60V105 M370 75V105 M420 75V105 M470 75V105 M520 75V105 M570 45V105'/></g><g font-size='20' text-anchor='middle' fill='#202420'><text x='70' y='38'>0</text><text x='570' y='38'>1</text><text x='595' y='120' font-size='15'>cm</text></g></svg>"
+        },
+        {
+          "type": "example",
+          "content": "There are $N=10$ intervals between $0\\,\\mathrm{cm}$ and $1\\,\\mathrm{cm}$. The scale division is $d=0.1\\,\\mathrm{cm}=1\\,\\mathrm{mm}$."
+        },
+        {
+          "type": "warning",
+          "content": "Count intervals, not graduation marks. Eleven marks define ten intervals."
+        },
+        {
+          "type": "svg",
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 300\" style=\"width:100%;max-width:700px\"><rect x=\"20\" y=\"15\" width=\"530\" height=\"80\" rx=\"6\" fill=\"#EBDDB6\"/><line x1=\"35\" y1=\"42\" x2=\"35\" y2=\"80\" stroke=\"#202420\"/><text x=\"35\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">0</text><line x1=\"135\" y1=\"42\" x2=\"135\" y2=\"80\" stroke=\"#202420\"/><text x=\"135\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">1</text><line x1=\"235\" y1=\"42\" x2=\"235\" y2=\"80\" stroke=\"#202420\"/><text x=\"235\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">2</text><line x1=\"335\" y1=\"42\" x2=\"335\" y2=\"80\" stroke=\"#202420\"/><text x=\"335\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">3</text><line x1=\"435\" y1=\"42\" x2=\"435\" y2=\"80\" stroke=\"#202420\"/><text x=\"435\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">4</text><line x1=\"535\" y1=\"42\" x2=\"535\" y2=\"80\" stroke=\"#202420\"/><text x=\"535\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">5</text><text x=\"575\" y=\"60\" font-size=\"18\" fill=\"#64841B\">10 mm</text><rect x=\"20\" y=\"110\" width=\"530\" height=\"80\" rx=\"6\" fill=\"#EBDDB6\"/><line x1=\"35\" y1=\"137\" x2=\"35\" y2=\"175\" stroke=\"#202420\"/><text x=\"35\" y=\"130\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">0</text><line x1=\"85\" y1=\"147\" x2=\"85\" y2=\"175\" stroke=\"#202420\"/><line x1=\"135\" y1=\"137\" x2=\"135\" y2=\"175\" stroke=\"#202420\"/><text x=\"135\" y=\"130\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">1</text><line x1=\"185\" y1=\"147\" x2=\"185\" y2=\"175\" stroke=\"#202420\"/><line x1=\"235\" y1=\"137\" x2=\"235\" y2=\"175\" stroke=\"#202420\"/><text x=\"235\" y=\"130\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">2</text><line x1=\"285\" y1=\"147\" x2=\"285\" y2=\"175\" stroke=\"#202420\"/><line x1=\"335\" y1=\"137\" x2=\"335\" y2=\"175\" stroke=\"#202420\"/><text x=\"335\" y=\"130\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">3</text><line x1=\"385\" y1=\"147\" x2=\"385\" y2=\"175\" stroke=\"#202420\"/><line x1=\"435\" y1=\"137\" x2=\"435\" y2=\"175\" stroke=\"#202420\"/><text x=\"435\" y=\"130\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">4</text><line x1=\"485\" y1=\"147\" x2=\"485\" y2=\"175\" stroke=\"#202420\"/><line x1=\"535\" y1=\"137\" x2=\"535\" y2=\"175\" stroke=\"#202420\"/><text x=\"535\" y=\"130\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">5</text><text x=\"575\" y=\"155\" font-size=\"18\" fill=\"#64841B\">5 mm</text><rect x=\"20\" y=\"205\" width=\"530\" height=\"80\" rx=\"6\" fill=\"#EBDDB6\"/><line x1=\"35\" y1=\"232\" x2=\"35\" y2=\"270\" stroke=\"#202420\"/><text x=\"35\" y=\"225\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">0</text><line x1=\"45\" y1=\"254\" x2=\"45\" y2=\"270\" stroke=\"#202420\"/><line x1=\"55\" y1=\"254\" x2=\"55\" y2=\"270\" stroke=\"#202420\"/><line x1=\"65\" y1=\"254\" x2=\"65\" y2=\"270\" stroke=\"#202420\"/><line x1=\"75\" y1=\"254\" x2=\"75\" y2=\"270\" stroke=\"#202420\"/><line x1=\"85\" y1=\"242\" x2=\"85\" y2=\"270\" stroke=\"#202420\"/><line x1=\"95\" y1=\"254\" x2=\"95\" y2=\"270\" stroke=\"#202420\"/><line x1=\"105\" y1=\"254\" x2=\"105\" y2=\"270\" stroke=\"#202420\"/><line x1=\"115\" y1=\"254\" x2=\"115\" y2=\"270\" stroke=\"#202420\"/><line x1=\"125\" y1=\"254\" x2=\"125\" y2=\"270\" stroke=\"#202420\"/><line x1=\"135\" y1=\"232\" x2=\"135\" y2=\"270\" stroke=\"#202420\"/><text x=\"135\" y=\"225\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">1</text><line x1=\"145\" y1=\"254\" x2=\"145\" y2=\"270\" stroke=\"#202420\"/><line x1=\"155\" y1=\"254\" x2=\"155\" y2=\"270\" stroke=\"#202420\"/><line x1=\"165\" y1=\"254\" x2=\"165\" y2=\"270\" stroke=\"#202420\"/><line x1=\"175\" y1=\"254\" x2=\"175\" y2=\"270\" stroke=\"#202420\"/><line x1=\"185\" y1=\"242\" x2=\"185\" y2=\"270\" stroke=\"#202420\"/><line x1=\"195\" y1=\"254\" x2=\"195\" y2=\"270\" stroke=\"#202420\"/><line x1=\"205\" y1=\"254\" x2=\"205\" y2=\"270\" stroke=\"#202420\"/><line x1=\"215\" y1=\"254\" x2=\"215\" y2=\"270\" stroke=\"#202420\"/><line x1=\"225\" y1=\"254\" x2=\"225\" y2=\"270\" stroke=\"#202420\"/><line x1=\"235\" y1=\"232\" x2=\"235\" y2=\"270\" stroke=\"#202420\"/><text x=\"235\" y=\"225\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">2</text><line x1=\"245\" y1=\"254\" x2=\"245\" y2=\"270\" stroke=\"#202420\"/><line x1=\"255\" y1=\"254\" x2=\"255\" y2=\"270\" stroke=\"#202420\"/><line x1=\"265\" y1=\"254\" x2=\"265\" y2=\"270\" stroke=\"#202420\"/><line x1=\"275\" y1=\"254\" x2=\"275\" y2=\"270\" stroke=\"#202420\"/><line x1=\"285\" y1=\"242\" x2=\"285\" y2=\"270\" stroke=\"#202420\"/><line x1=\"295\" y1=\"254\" x2=\"295\" y2=\"270\" stroke=\"#202420\"/><line x1=\"305\" y1=\"254\" x2=\"305\" y2=\"270\" stroke=\"#202420\"/><line x1=\"315\" y1=\"254\" x2=\"315\" y2=\"270\" stroke=\"#202420\"/><line x1=\"325\" y1=\"254\" x2=\"325\" y2=\"270\" stroke=\"#202420\"/><line x1=\"335\" y1=\"232\" x2=\"335\" y2=\"270\" stroke=\"#202420\"/><text x=\"335\" y=\"225\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">3</text><line x1=\"345\" y1=\"254\" x2=\"345\" y2=\"270\" stroke=\"#202420\"/><line x1=\"355\" y1=\"254\" x2=\"355\" y2=\"270\" stroke=\"#202420\"/><line x1=\"365\" y1=\"254\" x2=\"365\" y2=\"270\" stroke=\"#202420\"/><line x1=\"375\" y1=\"254\" x2=\"375\" y2=\"270\" stroke=\"#202420\"/><line x1=\"385\" y1=\"242\" x2=\"385\" y2=\"270\" stroke=\"#202420\"/><line x1=\"395\" y1=\"254\" x2=\"395\" y2=\"270\" stroke=\"#202420\"/><line x1=\"405\" y1=\"254\" x2=\"405\" y2=\"270\" stroke=\"#202420\"/><line x1=\"415\" y1=\"254\" x2=\"415\" y2=\"270\" stroke=\"#202420\"/><line x1=\"425\" y1=\"254\" x2=\"425\" y2=\"270\" stroke=\"#202420\"/><line x1=\"435\" y1=\"232\" x2=\"435\" y2=\"270\" stroke=\"#202420\"/><text x=\"435\" y=\"225\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">4</text><line x1=\"445\" y1=\"254\" x2=\"445\" y2=\"270\" stroke=\"#202420\"/><line x1=\"455\" y1=\"254\" x2=\"455\" y2=\"270\" stroke=\"#202420\"/><line x1=\"465\" y1=\"254\" x2=\"465\" y2=\"270\" stroke=\"#202420\"/><line x1=\"475\" y1=\"254\" x2=\"475\" y2=\"270\" stroke=\"#202420\"/><line x1=\"485\" y1=\"242\" x2=\"485\" y2=\"270\" stroke=\"#202420\"/><line x1=\"495\" y1=\"254\" x2=\"495\" y2=\"270\" stroke=\"#202420\"/><line x1=\"505\" y1=\"254\" x2=\"505\" y2=\"270\" stroke=\"#202420\"/><line x1=\"515\" y1=\"254\" x2=\"515\" y2=\"270\" stroke=\"#202420\"/><line x1=\"525\" y1=\"254\" x2=\"525\" y2=\"270\" stroke=\"#202420\"/><line x1=\"535\" y1=\"232\" x2=\"535\" y2=\"270\" stroke=\"#202420\"/><text x=\"535\" y=\"225\" text-anchor=\"middle\" font-size=\"15\" fill=\"#202420\">5</text><text x=\"575\" y=\"250\" font-size=\"18\" fill=\"#64841B\">1 mm</text></svg>",
+          "caption": "Comparison of three scale divisions."
+        },
+        {
+          "type": "question",
+          "content": "Does zooming in on a ruler change its physical scale division?",
+          "answer": "No. Zoom changes the displayed size, not the numerical difference between adjacent graduation marks."
+        },
+        {
+          "id": "LEN-QC02",
+          "competency": "Scale interpretation",
+          "question_type": "choice",
+          "content": "What is the scale division of this ruler?",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 150\"><rect x=\"20\" y=\"10\" width=\"580\" height=\"125\" rx=\"8\" fill=\"#EBDDB6\"/><line x1=\"40.0\" y1=\"45\" x2=\"40.0\" y2=\"85\" stroke=\"#202420\"/><text x=\"40.0\" y=\"35\" text-anchor=\"middle\" font-size=\"17\" fill=\"#202420\">0</text><line x1=\"94.0\" y1=\"68\" x2=\"94.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"148.0\" y1=\"68\" x2=\"148.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"202.0\" y1=\"68\" x2=\"202.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"256.0\" y1=\"68\" x2=\"256.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"310.0\" y1=\"45\" x2=\"310.0\" y2=\"85\" stroke=\"#202420\"/><text x=\"310.0\" y=\"35\" text-anchor=\"middle\" font-size=\"17\" fill=\"#202420\">1</text><line x1=\"364.0\" y1=\"68\" x2=\"364.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"418.0\" y1=\"68\" x2=\"418.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"472.0\" y1=\"68\" x2=\"472.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"526.0\" y1=\"68\" x2=\"526.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"580.0\" y1=\"45\" x2=\"580.0\" y2=\"85\" stroke=\"#202420\"/><text x=\"580.0\" y=\"35\" text-anchor=\"middle\" font-size=\"17\" fill=\"#202420\">2</text><text x=\"580\" y=\"130\" font-size=\"13\" fill=\"#202420\">cm</text></svg>",
+          "options": [
+            "0.5 mm",
+            "1 mm",
+            "2 mm",
+            "5 mm"
+          ],
+          "correct": 2,
+          "hint": "Count the intervals between two labelled centimetre marks.",
+          "explanation": "$d=\\frac{10\\,\\mathrm{mm}}{5}=2\\,\\mathrm{mm}$.",
+          "type": "quick_check",
+          "competency_id": "LEN.02",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "id": "LEN.03",
+      "title": "Measuring length",
+      "source_ids": [],
+      "origin": "original mathematical explanation",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Align the object with the ruler. Read the position of each end in the same coordinate system."
+        },
+        {
+          "type": "formula",
+          "content": "L=x_2-x_1"
+        },
+        {
+          "type": "text",
+          "content": "The initial reading is $x_1$ and the final reading is $x_2$, with $x_2>x_1$."
+        },
+        {
+          "type": "svg",
+          "content": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 180' style='width:100%;max-width:640px'><rect x='20' y='10' width='600' height='155' rx='8' fill='#EBDDB6'/><g stroke='#202420' stroke-width='2'><path d='M70 45V100 M120 70V100 M170 45V100 M220 70V100 M270 45V100 M320 70V100 M370 45V100 M420 70V100 M470 45V100 M520 70V100 M570 45V100'/></g><g font-size='18' text-anchor='middle' fill='#202420'><text x='70' y='37'>0</text><text x='170' y='37'>1</text><text x='270' y='37'>2</text><text x='370' y='37'>3</text><text x='470' y='37'>4</text><text x='570' y='37'>5</text><text x='595' y='150' font-size='14'>cm</text></g><rect x='220' y='100' width='250' height='40' fill='#A4C92A' stroke='#587A16'/><text x='345' y='125' font-size='18' text-anchor='middle' fill='#202420'>Object</text></svg>"
+        },
+        {
+          "type": "example",
+          "content": "The object extends from $x_1=1.5\\,\\mathrm{cm}$ to $x_2=4.0\\,\\mathrm{cm}$."
+        },
+        {
+          "type": "formula",
+          "content": "L=4.0-1.5=2.5\\,\\mathrm{cm}"
+        },
+        {
+          "type": "note",
+          "content": "The object does not need to start at zero. Always calculate the length using $L=x_2-x_1$."
+        },
+        {
+          "type": "question",
+          "content": "Why can we measure length without placing the object at the zero mark?",
+          "answer": "Length is the difference between the two position readings. A common shift of both readings cancels when they are subtracted."
+        },
+        {
+          "id": "LEN-QC03",
+          "competency": "Length calculation",
+          "question_type": "numeric",
+          "content": "Determine the length of the object.",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 150\"><rect x=\"20\" y=\"10\" width=\"580\" height=\"125\" rx=\"8\" fill=\"#EBDDB6\"/><line x1=\"40.0\" y1=\"45\" x2=\"40.0\" y2=\"85\" stroke=\"#202420\"/><text x=\"40.0\" y=\"35\" text-anchor=\"middle\" font-size=\"17\" fill=\"#202420\">0</text><line x1=\"50.8\" y1=\"68\" x2=\"50.8\" y2=\"85\" stroke=\"#202420\"/><line x1=\"61.6\" y1=\"68\" x2=\"61.6\" y2=\"85\" stroke=\"#202420\"/><line x1=\"72.4\" y1=\"68\" x2=\"72.4\" y2=\"85\" stroke=\"#202420\"/><line x1=\"83.2\" y1=\"68\" x2=\"83.2\" y2=\"85\" stroke=\"#202420\"/><line x1=\"94.0\" y1=\"57\" x2=\"94.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"104.80000000000001\" y1=\"68\" x2=\"104.80000000000001\" y2=\"85\" stroke=\"#202420\"/><line x1=\"115.60000000000001\" y1=\"68\" x2=\"115.60000000000001\" y2=\"85\" stroke=\"#202420\"/><line x1=\"126.4\" y1=\"68\" x2=\"126.4\" y2=\"85\" stroke=\"#202420\"/><line x1=\"137.2\" y1=\"68\" x2=\"137.2\" y2=\"85\" stroke=\"#202420\"/><line x1=\"148.0\" y1=\"45\" x2=\"148.0\" y2=\"85\" stroke=\"#202420\"/><text x=\"148.0\" y=\"35\" text-anchor=\"middle\" font-size=\"17\" fill=\"#202420\">1</text><line x1=\"158.8\" y1=\"68\" x2=\"158.8\" y2=\"85\" stroke=\"#202420\"/><line x1=\"169.60000000000002\" y1=\"68\" x2=\"169.60000000000002\" y2=\"85\" stroke=\"#202420\"/><line x1=\"180.4\" y1=\"68\" x2=\"180.4\" y2=\"85\" stroke=\"#202420\"/><line x1=\"191.20000000000002\" y1=\"68\" x2=\"191.20000000000002\" y2=\"85\" stroke=\"#202420\"/><line x1=\"202.0\" y1=\"57\" x2=\"202.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"212.8\" y1=\"68\" x2=\"212.8\" y2=\"85\" stroke=\"#202420\"/><line x1=\"223.60000000000002\" y1=\"68\" x2=\"223.60000000000002\" y2=\"85\" stroke=\"#202420\"/><line x1=\"234.4\" y1=\"68\" x2=\"234.4\" y2=\"85\" stroke=\"#202420\"/><line x1=\"245.20000000000002\" y1=\"68\" x2=\"245.20000000000002\" y2=\"85\" stroke=\"#202420\"/><line x1=\"256.0\" y1=\"45\" x2=\"256.0\" y2=\"85\" stroke=\"#202420\"/><text x=\"256.0\" y=\"35\" text-anchor=\"middle\" font-size=\"17\" fill=\"#202420\">2</text><line x1=\"266.8\" y1=\"68\" x2=\"266.8\" y2=\"85\" stroke=\"#202420\"/><line x1=\"277.6\" y1=\"68\" x2=\"277.6\" y2=\"85\" stroke=\"#202420\"/><line x1=\"288.4\" y1=\"68\" x2=\"288.4\" y2=\"85\" stroke=\"#202420\"/><line x1=\"299.20000000000005\" y1=\"68\" x2=\"299.20000000000005\" y2=\"85\" stroke=\"#202420\"/><line x1=\"310.0\" y1=\"57\" x2=\"310.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"320.8\" y1=\"68\" x2=\"320.8\" y2=\"85\" stroke=\"#202420\"/><line x1=\"331.6\" y1=\"68\" x2=\"331.6\" y2=\"85\" stroke=\"#202420\"/><line x1=\"342.40000000000003\" y1=\"68\" x2=\"342.40000000000003\" y2=\"85\" stroke=\"#202420\"/><line x1=\"353.20000000000005\" y1=\"68\" x2=\"353.20000000000005\" y2=\"85\" stroke=\"#202420\"/><line x1=\"364.0\" y1=\"45\" x2=\"364.0\" y2=\"85\" stroke=\"#202420\"/><text x=\"364.0\" y=\"35\" text-anchor=\"middle\" font-size=\"17\" fill=\"#202420\">3</text><line x1=\"374.8\" y1=\"68\" x2=\"374.8\" y2=\"85\" stroke=\"#202420\"/><line x1=\"385.6\" y1=\"68\" x2=\"385.6\" y2=\"85\" stroke=\"#202420\"/><line x1=\"396.40000000000003\" y1=\"68\" x2=\"396.40000000000003\" y2=\"85\" stroke=\"#202420\"/><line x1=\"407.20000000000005\" y1=\"68\" x2=\"407.20000000000005\" y2=\"85\" stroke=\"#202420\"/><line x1=\"418.0\" y1=\"57\" x2=\"418.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"428.8\" y1=\"68\" x2=\"428.8\" y2=\"85\" stroke=\"#202420\"/><line x1=\"439.6\" y1=\"68\" x2=\"439.6\" y2=\"85\" stroke=\"#202420\"/><line x1=\"450.40000000000003\" y1=\"68\" x2=\"450.40000000000003\" y2=\"85\" stroke=\"#202420\"/><line x1=\"461.20000000000005\" y1=\"68\" x2=\"461.20000000000005\" y2=\"85\" stroke=\"#202420\"/><line x1=\"472.0\" y1=\"45\" x2=\"472.0\" y2=\"85\" stroke=\"#202420\"/><text x=\"472.0\" y=\"35\" text-anchor=\"middle\" font-size=\"17\" fill=\"#202420\">4</text><line x1=\"482.8\" y1=\"68\" x2=\"482.8\" y2=\"85\" stroke=\"#202420\"/><line x1=\"493.6\" y1=\"68\" x2=\"493.6\" y2=\"85\" stroke=\"#202420\"/><line x1=\"504.40000000000003\" y1=\"68\" x2=\"504.40000000000003\" y2=\"85\" stroke=\"#202420\"/><line x1=\"515.2\" y1=\"68\" x2=\"515.2\" y2=\"85\" stroke=\"#202420\"/><line x1=\"526.0\" y1=\"57\" x2=\"526.0\" y2=\"85\" stroke=\"#202420\"/><line x1=\"536.8\" y1=\"68\" x2=\"536.8\" y2=\"85\" stroke=\"#202420\"/><line x1=\"547.6\" y1=\"68\" x2=\"547.6\" y2=\"85\" stroke=\"#202420\"/><line x1=\"558.4000000000001\" y1=\"68\" x2=\"558.4000000000001\" y2=\"85\" stroke=\"#202420\"/><line x1=\"569.2\" y1=\"68\" x2=\"569.2\" y2=\"85\" stroke=\"#202420\"/><line x1=\"580.0\" y1=\"45\" x2=\"580.0\" y2=\"85\" stroke=\"#202420\"/><text x=\"580.0\" y=\"35\" text-anchor=\"middle\" font-size=\"17\" fill=\"#202420\">5</text><rect x=\"169.60000000000002\" y=\"85\" width=\"313.20000000000005\" height=\"35\" fill=\"#A4C92A\" stroke=\"#587A16\"/><text x=\"580\" y=\"130\" font-size=\"13\" fill=\"#202420\">cm</text></svg>",
+          "unit": "mm",
+          "correct": 29,
+          "hint": "Read both edges and use $L=x_2-x_1$.",
+          "explanation": "$L=41-12=29\\,\\mathrm{mm}$.",
+          "type": "quick_check",
+          "competency_id": "LEN.03",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "id": "LEN.04",
+      "title": "Measurement uncertainty",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Measurement results have limitations arising from the instrument, observation method and measured object."
+        },
+        {
+          "type": "text",
+          "content": "If a reading is rounded to the nearest scale division $d$, its maximum absolute rounding error is:"
+        },
+        {
+          "type": "formula",
+          "content": "\\Delta x_{\\mathrm{round}}=\\frac{d}{2}"
+        },
+        {
+          "type": "text",
+          "content": "For a length calculated from two rounded readings, the worst-case rounding bound is the sum of the individual bounds."
+        },
+        {
+          "type": "formula",
+          "content": "\\Delta L_{\\mathrm{round}}=\\Delta x_1+\\Delta x_2=d"
+        },
+        {
+          "type": "limitation",
+          "content": "This is a rounding bound, not a complete uncertainty budget. Calibration errors, alignment, parallax and repeatability may require additional consideration."
+        },
+        {
+          "type": "example",
+          "content": "A ruler has a scale division of $d=1\\,\\mathrm{mm}$. Each rounded position reading has a bound of $\\Delta x=0.5\\,\\mathrm{mm}$. The difference between two such readings has a worst-case bound of $\\Delta L=1\\,\\mathrm{mm}$."
+        },
+        {
+          "type": "svg",
+          "caption": "Values within half a division of 2 mm round to 2 mm, apart from the chosen tie convention.",
+          "content": "\n    <svg xmlns=\"http://www.w3.org/2000/svg\"\n         viewBox=\"0 0 640 220\"\n         style=\"width:100%;max-width:640px\">\n\n        <rect x=\"40\" y=\"40\" width=\"560\"\n              height=\"100\" rx=\"8\"\n              fill=\"#EBDDB6\"/>\n\n        <rect x=\"260\" y=\"55\" width=\"120\"\n              height=\"75\" fill=\"#A4C92A\"\n              opacity=\"0.4\"/>\n\n        <g stroke=\"#202420\" stroke-width=\"2\">\n            <path d=\"M80 80V130\n                     M200 80V130\n                     M320 80V130\n                     M440 80V130\n                     M560 80V130\"/>\n        </g>\n\n        <g font-size=\"18\" fill=\"#202420\"\n           text-anchor=\"middle\">\n            <text x=\"80\" y=\"70\">0</text>\n            <text x=\"200\" y=\"70\">1</text>\n            <text x=\"320\" y=\"70\">2</text>\n            <text x=\"440\" y=\"70\">3</text>\n            <text x=\"560\" y=\"70\">4</text>\n        </g>\n\n        <circle cx=\"320\" cy=\"130\" r=\"5\"\n                fill=\"#597B21\"/>\n\n        <path d=\"M260 145V160H380V145\n                 M320 160V170\"\n              stroke=\"#64841B\" stroke-width=\"2\"\n              fill=\"none\"/>\n\n        <g font-size=\"16\" fill=\"#64841B\"\n           text-anchor=\"middle\">\n            <text x=\"260\" y=\"190\">1.5</text>\n            <text x=\"380\" y=\"190\">2.5</text>\n            <text x=\"320\" y=\"215\">\n                ±0.5 mm\n            </text>\n        </g>\n    </svg>\n    "
+        },
+        {
+          "id": "LEN-QC04",
+          "competency": "Absolute rounding bound",
+          "question_type": "numeric",
+          "content": "A ruler has a scale division of $2\\,\\mathrm{mm}$. Length is calculated from two readings rounded to the nearest division. What is the worst-case rounding bound?",
+          "unit": "mm",
+          "correct": 2,
+          "hint": "Each reading has a rounding bound of $\\frac{d}{2}$.",
+          "explanation": "$\\Delta L=1+1=2\\,\\mathrm{mm}$.",
+          "type": "quick_check",
+          "competency_id": "LEN.04",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "id": "LEN.05",
+      "title": "Percentage uncertainty",
+      "source_ids": [
+        "S1",
+        "S3"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A non-zero measured length allows its uncertainty to be expressed relative to that length."
+        },
+        {
+          "type": "formula",
+          "content": "u_{\\mathrm{relative}}=\\frac{\\Delta L}{|L|}"
+        },
+        {
+          "type": "formula",
+          "content": "u_{\\%}=\\frac{\\Delta L}{|L|}\\times100\\%"
+        },
+        {
+          "type": "example",
+          "content": "A measured length is $L=64\\,\\mathrm{mm}$ with a worst-case rounding bound of $\\Delta L=1\\,\\mathrm{mm}$."
+        },
+        {
+          "type": "formula",
+          "content": "L=(64\\pm1)\\,\\mathrm{mm}"
+        },
+        {
+          "type": "formula",
+          "content": "u_{\\%}=\\frac{1}{64}\\times100\\%\\approx1.56\\%"
+        },
+        {
+          "type": "note",
+          "content": "For a constant absolute bound $\\Delta L$, a shorter measured length $L$ has a larger percentage bound."
+        },
+        {
+          "type": "question",
+          "content": "Why does the percentage rounding bound increase when $L$ decreases while $\\Delta L$ remains constant?",
+          "answer": "The absolute rounding bound $\\Delta L$ stays constant, while the denominator $L$ decreases in the expression $\\frac{\\Delta L}{L}\\times100\\%$."
+        },
+        {
+          "id": "LEN-QC05",
+          "competency": "Percentage uncertainty",
+          "question_type": "numeric",
+          "content": "A measured length is $L=(80\\pm2)\\,\\mathrm{mm}$. Calculate the percentage uncertainty.",
+          "unit": "%",
+          "correct": 2.5,
+          "tolerance": 0.005,
+          "hint": "Use $\\frac{\\Delta L}{L}\\times100\\%$.",
+          "explanation": "$\\frac{2}{80}\\times100\\%=2.5\\%$.",
+          "type": "quick_check",
+          "competency_id": "LEN.05",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "id": "LEN.06",
+      "title": "Parallax error",
+      "source_ids": [],
+      "origin": "original geometric model for ScienceHub",
+      "blocks": [
+        {
+          "type": "definition",
+          "content": "Parallax is an apparent displacement caused by a change in viewing position when the object and reference scale lie in different planes."
+        },
+        {
+          "type": "svg",
+          "content": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 270' style='width:100%;max-width:600px'><rect x='20' y='210' width='560' height='35' rx='4' fill='#EBDDB6'/><rect x='250' y='170' width='180' height='40' fill='#A4C92A' stroke='#587A16'/><g fill='none' stroke-width='3'><path d='M250 45V170' stroke='#64841B'/><path d='M250 170V210' stroke='#64841B' stroke-dasharray='5 4'/><path d='M100 45L250 170' stroke='#C17B39'/><path d='M250 170L298 210' stroke='#C17B39' stroke-dasharray='5 4'/></g><g fill='white' stroke='#687064'><ellipse cx='100' cy='45' rx='23' ry='14'/><ellipse cx='250' cy='45' rx='23' ry='14'/></g><g fill='#202420'><circle cx='100' cy='45' r='6'/><circle cx='250' cy='45' r='6'/></g><g font-size='16' text-anchor='middle' fill='#687064'><text x='100' y='20'>Oblique view</text><text x='250' y='20'>Normal view</text></g><circle cx='250' cy='210' r='4' fill='#64841B'/><circle cx='298' cy='210' r='4' fill='#C17B39'/><path d='M250 250V258H298V250' fill='none' stroke='#C17B39' stroke-width='2'/><text x='350' y='263' font-size='14' fill='#C17B39'>Displacement</text></svg>"
+        },
+        {
+          "type": "text",
+          "content": "To minimise geometric parallax, place the eye directly above the edge being read, along the normal to the scale."
+        },
+        {
+          "type": "note",
+          "content": "The following equations describe the idealised fixed-eye projection model used in our virtual laboratory."
+        },
+        {
+          "type": "formula",
+          "content": "x'=x+\\frac{h(x-x_e)}{H-h}"
+        },
+        {
+          "type": "text",
+          "content": "Here, $x$ is the true edge position, $x_e$ is the horizontal eye position, $h$ is the edge height above the scale, and $H$ is the eye height above the scale. The model requires $H>h$."
+        },
+        {
+          "type": "formula",
+          "content": "L'=\\frac{LH}{H-h}"
+        },
+        {
+          "type": "formula",
+          "content": "\\delta L=L'-L=\\frac{Lh}{H-h}"
+        },
+        {
+          "type": "limitation",
+          "content": "The equation $L'=\\frac{LH}{H-h}$ assumes that both edges are at the same height $h$ and are projected from one fixed eye position, with $H>h$. It is not a universal formula for parallax."
+        },
+        {
+          "type": "example",
+          "content": "Let the true length be $L=60\\,\\mathrm{mm}$, the edge height $h=10\\,\\mathrm{mm}$ and the eye height $H=100\\,\\mathrm{mm}$."
+        },
+        {
+          "type": "formula",
+          "content": "L'=\\frac{60\\times100}{100-10}\\approx66.67\\,\\mathrm{mm}"
+        },
+        {
+          "type": "formula",
+          "content": "\\delta L\\approx6.67\\,\\mathrm{mm}"
+        },
+        {
+          "type": "note",
+          "content": "Explore how changing the eye height and object thickness affects this error in Level 4."
+        },
+        {
+          "type": "application",
+          "content": "Parallax also affects analogue voltmeters and ammeters. Some instruments use a mirror behind the pointer to help the observer align their viewing direction."
+        },
+        {
+          "id": "LEN-QC06",
+          "competency": "Parallax",
+          "question_type": "choice",
+          "content": "In the fixed-eye projection model, what happens to the geometric parallax length error when $h$ increases while $H$ and $L$ remain constant, with $0\\leq h<H$?",
+          "options": [
+            "It decreases.",
+            "It increases.",
+            "It remains constant.",
+            "It always becomes zero."
+          ],
+          "correct": 1,
+          "hint": "Consider $\\delta L=\\frac{Lh}{H-h}$.",
+          "explanation": "As $h$ increases, the numerator increases and the positive denominator decreases. Therefore, $\\delta L$ increases.",
+          "type": "quick_check",
+          "competency_id": "LEN.06",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "id": "LEN.07",
+      "title": "Accuracy, precision and common mistakes",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "blocks": [
+        {
+          "type": "text",
+          "content": "**Accuracy:** closeness to a reference or true quantity value."
+        },
+        {
+          "type": "text",
+          "content": "**Precision:** agreement among repeated measurements under specified conditions."
+        },
+        {
+          "type": "text",
+          "content": "**Systematic error:** a measurement error component that remains constant or changes predictably under repeated measurement conditions."
+        },
+        {
+          "type": "warning",
+          "content": "Repeating a measurement from the same biased viewing position does not necessarily remove systematic error."
+        },
+        {
+          "type": "text",
+          "content": "**Before recording a result:**\n\n- Check the scale division.\n- Read both edges correctly.\n- Use consistent units.\n- Consider the measurement uncertainty.\n- Avoid introducing unnecessary decimal places.\n- Minimise parallax."
+        },
+        {
+          "type": "svg",
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 330\" style=\"width:100%;max-width:640px\"><circle cx=\"160\" cy=\"80\" r=\"55\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"160\" cy=\"80\" r=\"37\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"160\" cy=\"80\" r=\"18\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"160\" cy=\"80\" r=\"3\" fill=\"#A0A79A\"/><circle cx=\"155\" cy=\"77\" r=\"4\" fill=\"#64841B\"/><circle cx=\"164\" cy=\"82\" r=\"4\" fill=\"#64841B\"/><circle cx=\"158\" cy=\"85\" r=\"4\" fill=\"#64841B\"/><circle cx=\"163\" cy=\"76\" r=\"4\" fill=\"#64841B\"/><circle cx=\"160\" cy=\"80\" r=\"4\" fill=\"#64841B\"/><text x=\"160\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" fill=\"#687064\">Accurate and precise</text><circle cx=\"480\" cy=\"80\" r=\"55\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"480\" cy=\"80\" r=\"37\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"480\" cy=\"80\" r=\"18\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"480\" cy=\"80\" r=\"3\" fill=\"#A0A79A\"/><circle cx=\"500\" cy=\"57\" r=\"4\" fill=\"#64841B\"/><circle cx=\"509\" cy=\"62\" r=\"4\" fill=\"#64841B\"/><circle cx=\"503\" cy=\"65\" r=\"4\" fill=\"#64841B\"/><circle cx=\"508\" cy=\"56\" r=\"4\" fill=\"#64841B\"/><circle cx=\"505\" cy=\"60\" r=\"4\" fill=\"#64841B\"/><text x=\"480\" y=\"156\" text-anchor=\"middle\" font-size=\"14\" fill=\"#687064\">Precise but inaccurate</text><circle cx=\"160\" cy=\"235\" r=\"55\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"160\" cy=\"235\" r=\"37\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"160\" cy=\"235\" r=\"18\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"160\" cy=\"235\" r=\"3\" fill=\"#A0A79A\"/><circle cx=\"130\" cy=\"217\" r=\"4\" fill=\"#64841B\"/><circle cx=\"184\" cy=\"247\" r=\"4\" fill=\"#64841B\"/><circle cx=\"148\" cy=\"265\" r=\"4\" fill=\"#64841B\"/><circle cx=\"178\" cy=\"211\" r=\"4\" fill=\"#64841B\"/><circle cx=\"160\" cy=\"235\" r=\"4\" fill=\"#64841B\"/><text x=\"160\" y=\"311\" text-anchor=\"middle\" font-size=\"14\" fill=\"#687064\">Accurate on average, imprecise</text><circle cx=\"480\" cy=\"235\" r=\"55\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"480\" cy=\"235\" r=\"37\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"480\" cy=\"235\" r=\"18\" fill=\"none\" stroke=\"#A0A79A\"/><circle cx=\"480\" cy=\"235\" r=\"3\" fill=\"#A0A79A\"/><circle cx=\"485\" cy=\"203\" r=\"4\" fill=\"#64841B\"/><circle cx=\"521\" cy=\"223\" r=\"4\" fill=\"#64841B\"/><circle cx=\"497\" cy=\"235\" r=\"4\" fill=\"#64841B\"/><circle cx=\"517\" cy=\"199\" r=\"4\" fill=\"#64841B\"/><circle cx=\"505\" cy=\"215\" r=\"4\" fill=\"#64841B\"/><text x=\"480\" y=\"311\" text-anchor=\"middle\" font-size=\"14\" fill=\"#687064\">Inaccurate and imprecise</text></svg>",
+          "caption": "Illustrative analogy of accuracy and precision."
+        },
+        {
+          "type": "application",
+          "content": "In engineering, a vernier caliper or micrometer may be selected when a ruler cannot provide sufficient measurement resolution."
+        },
+        {
+          "id": "LEN-QC07",
+          "competency": "Accuracy and precision",
+          "question_type": "choice",
+          "content": "The reference length is $50\\,\\mathrm{mm}$. Repeated measurements give $54.0$, $54.1$ and $53.9\\,\\mathrm{mm}$. Which description is most appropriate?",
+          "options": [
+            "High accuracy and high precision.",
+            "High accuracy and low precision.",
+            "Low accuracy and high precision.",
+            "Low accuracy and low precision."
+          ],
+          "correct": 2,
+          "hint": "Compare the spread of the readings and their difference from the reference value.",
+          "explanation": "The readings are closely grouped around $54\\,\\mathrm{mm}$, but their mean differs from the reference value by $4\\,\\mathrm{mm}$. Relative to that discrepancy, their spread is small.",
+          "type": "quick_check",
+          "competency_id": "LEN.07",
+          "content_version": "1.0"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "OpenStax — University Physics Volume 1",
+      "section": "1.6 Significant Figures",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures"
+    },
+    {
+      "id": "S2",
+      "title": "University of California, Santa Barbara — Physics Laboratory",
+      "section": "Estimating uncertainty from a scale",
+      "url": "https://ilg.physics.ucsb.edu/Courses/6/AL/?linkfile=lab0"
+    },
+    {
+      "id": "S3",
+      "title": "University of Reading — Introducing measurement",
+      "section": "Measurement uncertainty and fractional uncertainty",
+      "url": "https://www.met.reading.ac.uk/pplato2/h-flap/phys1_1.html"
+    }
+  ]
+}

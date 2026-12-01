@@ -1,0 +1,148 @@
+{
+    "skill_id": "I1.04",
+    "title": "Making scientific predictions",
+    "language": "en",
+    "levels": [
+        "SL",
+        "HL"
+    ],
+    "version": "1.0",
+    "review_status": "draft",
+    "objectives": [
+        "Distinguish predictions from observations.",
+        "Use physical models to make predictions.",
+        "Recognise assumptions and model limitations."
+    ],
+    "sections": [
+        {
+            "title": "Scientific predictions",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "A scientific prediction describes an expected observable outcome under specified conditions."
+                },
+                {
+                    "type": "example",
+                    "content": "Hooke's law predicts that doubling the applied force doubles spring extension within the linear range."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Which statement is a scientific prediction?",
+                    "options": [
+                        "The experiment was completed yesterday.",
+                        "The spring is made of metal.",
+                        "Doubling force will double extension in the linear range.",
+                        "The ruler is 30 cm long."
+                    ],
+                    "correct": 2,
+                    "hint": "A prediction describes an expected outcome.",
+                    "explanation": "The statement predicts an experimentally testable result.",
+                    "content_version": "1.0",
+                    "id": "I1.04-QC01",
+                    "competency": "Scientific predictions",
+                    "competency_id": "I1.04.C01"
+                }
+            ]
+        },
+        {
+            "title": "Quantitative predictions",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "A quantitative prediction uses a physical model to calculate an expected numerical outcome."
+                },
+                {
+                    "type": "example",
+                    "content": "For an ohmic conductor of resistance 5 ohms, a potential difference of 10 V predicts a current of 2 A."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "What current is predicted for 15 V across a constant resistance of 5 ohms?",
+                    "options": [
+                        "1 A",
+                        "3 A",
+                        "5 A",
+                        "75 A"
+                    ],
+                    "correct": 1,
+                    "hint": "Use I = V/R.",
+                    "explanation": "15 divided by 5 equals 3 A.",
+                    "content_version": "1.0",
+                    "id": "I1.04-QC02",
+                    "competency": "Quantitative predictions",
+                    "competency_id": "I1.04.C02"
+                }
+            ]
+        },
+        {
+            "title": "Predicting relationships",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "Physical models can predict proportional, inverse or nonlinear relationships between quantities."
+                },
+                {
+                    "type": "example",
+                    "content": "For a fixed amount of ideal gas at constant temperature, pressure is inversely proportional to volume."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "What happens to pressure when volume doubles?",
+                    "options": [
+                        "It halves.",
+                        "It doubles.",
+                        "It quadruples.",
+                        "It remains constant."
+                    ],
+                    "correct": 0,
+                    "hint": "Use the relationship pV = constant.",
+                    "explanation": "Doubling volume halves pressure under the stated conditions.",
+                    "content_version": "1.0",
+                    "id": "I1.04-QC03",
+                    "competency": "Predicting relationships",
+                    "competency_id": "I1.04.C03"
+                }
+            ]
+        },
+        {
+            "title": "Model assumptions",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "Predictions are valid within the assumptions and applicable range of the physical model."
+                },
+                {
+                    "type": "example",
+                    "content": "The usual simple pendulum period equation approximates motion at small angular amplitudes."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "When should a prediction be reconsidered?",
+                    "options": [
+                        "Whenever a graph is plotted",
+                        "Whenever units are written",
+                        "Whenever a ruler is used",
+                        "When the model assumptions are no longer satisfied"
+                    ],
+                    "correct": 3,
+                    "hint": "Consider the limits of the theoretical model.",
+                    "explanation": "A model may become inaccurate outside its applicable range.",
+                    "content_version": "1.0",
+                    "id": "I1.04-QC04",
+                    "competency": "Model assumptions",
+                    "competency_id": "I1.04.C04"
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "title": "Author-developed learning material",
+            "section": "Pending academic and source review"
+        }
+    ]
+}

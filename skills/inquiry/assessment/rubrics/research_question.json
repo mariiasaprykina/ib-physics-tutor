@@ -1,0 +1,72 @@
+{
+  "rubric_id": "RESEARCH-QUESTION-01",
+  "skill_id": "I1.01",
+  "version": "1.0",
+  "review_status": "draft",
+  "title": "Formulating research questions",
+  "maximum_score": 10,
+  "criteria": [
+    {
+      "id": "relevance",
+      "title": "Relevance",
+      "maximum_score": 2,
+      "descriptors": {
+        "0": "The question is unrelated to the research situation.",
+        "1": "The question is indirectly related to the research situation.",
+        "2": "The question directly addresses the physical phenomenon under investigation."
+      }
+    },
+    {
+      "id": "variables",
+      "title": "Identification of variables",
+      "maximum_score": 2,
+      "descriptors": {
+        "0": "Neither relevant variable is identifiable.",
+        "1": "Only one relevant variable is identifiable.",
+        "2": "Both relevant variables are identifiable."
+      }
+    },
+    {
+      "id": "clarity",
+      "title": "Clarity",
+      "maximum_score": 2,
+      "descriptors": {
+        "0": "The intended question cannot be understood.",
+        "1": "The intended question is understandable but ambiguous.",
+        "2": "The question is clear and unambiguous."
+      }
+    },
+    {
+      "id": "investigability",
+      "title": "Experimental investigability",
+      "maximum_score": 2,
+      "descriptors": {
+        "0": "The question cannot be investigated using the available experimental model.",
+        "1": "The question requires substantial clarification before it can be investigated.",
+        "2": "The question can be investigated through measurable observations using the available model."
+      }
+    },
+    {
+      "id": "focus",
+      "title": "Research focus",
+      "maximum_score": 2,
+      "descriptors": {
+        "0": "The question has no identifiable research focus.",
+        "1": "The question has a research focus but remains too broad.",
+        "2": "The question addresses a sufficiently specific relationship or effect."
+      }
+    }
+  ],
+  "rules": [
+    "Assess meaning rather than exact wording.",
+    "Accept scientifically equivalent terminology.",
+    "Accept alternative valid research questions supported by the experimental model.",
+    "Do not require a particular sentence structure.",
+    "Do not require a predicted result.",
+    "Do not require a scientific explanation.",
+    "Do not require numerical ranges in the research question.",
+    "Do not require all controlled variables to be explicitly listed.",
+    "Do not reveal a complete reference research question.",
+    "Provide guiding questions for improvement."
+  ]
+}

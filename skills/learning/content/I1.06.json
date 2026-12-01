@@ -1,0 +1,149 @@
+{
+    "skill_id": "I1.06",
+    "title": "Dependent variables",
+    "language": "en",
+    "levels": [
+        "SL",
+        "HL"
+    ],
+    "version": "1.0",
+    "review_status": "draft",
+    "objectives": [
+        "Identify dependent variables.",
+        "Distinguish measured and calculated quantities.",
+        "Select measurable outcomes.",
+        "Represent dependent variables on graphs."
+    ],
+    "sections": [
+        {
+            "title": "Definition",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "The dependent variable is the outcome measured or calculated to investigate its relationship with the independent variable."
+                },
+                {
+                    "type": "example",
+                    "content": "When investigating the effect of applied force on spring extension, extension is the dependent variable."
+                },
+                {
+                    "id": "I1.06-QC01",
+                    "type": "quick_check",
+                    "competency": "I1.06",
+                    "competency_id": "I1.06.C01",
+                    "question_type": "choice",
+                    "content": "A student changes gas volume at constant temperature and measures pressure. Identify the dependent variable.",
+                    "options": [
+                        "Volume",
+                        "Temperature",
+                        "Pressure",
+                        "Amount of gas"
+                    ],
+                    "correct": 2,
+                    "hint": "What outcome is measured?",
+                    "explanation": "Pressure is measured for different gas volumes.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Direct and indirect measurements",
+            "blocks": [
+                {
+                    "type": "text",
+                    "content": "A dependent variable may be measured directly or calculated from other measurements."
+                },
+                {
+                    "type": "example",
+                    "content": "Electrical resistance can be calculated from measured voltage and current."
+                },
+                {
+                    "type": "formula",
+                    "content": "R=\\frac{V}{I}"
+                },
+                {
+                    "id": "I1.06-QC02",
+                    "type": "quick_check",
+                    "competency": "I1.06",
+                    "competency_id": "I1.06.C02",
+                    "question_type": "choice",
+                    "content": "A student investigates wire length and calculates resistance from voltage and current. What is the dependent variable?",
+                    "options": [
+                        "Resistance",
+                        "Wire length",
+                        "Wire material",
+                        "Room temperature"
+                    ],
+                    "correct": 0,
+                    "hint": "Identify the calculated outcome of interest.",
+                    "explanation": "Resistance is the outcome being investigated.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Dependent variables and graphs",
+            "blocks": [
+                {
+                    "type": "note",
+                    "content": "In a conventional experimental graph, the dependent variable is normally placed on the vertical y-axis."
+                },
+                {
+                    "id": "I1.06-QC03",
+                    "type": "quick_check",
+                    "competency": "I1.06",
+                    "competency_id": "I1.06.C03",
+                    "question_type": "choice",
+                    "content": "A student changes object thickness and calculates parallax length error. What belongs on the y-axis?",
+                    "options": [
+                        "Object thickness",
+                        "Observer height",
+                        "Scale division",
+                        "Parallax length error"
+                    ],
+                    "correct": 3,
+                    "hint": "Which quantity is the experimental outcome?",
+                    "explanation": "Parallax length error is the dependent variable.",
+                    "content_version": "1.0"
+                }
+            ]
+        },
+        {
+            "title": "Operational definitions",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "An operational definition specifies how a variable is measured or calculated in a particular investigation."
+                },
+                {
+                    "type": "example",
+                    "content": "Instead of recording how fast water cools, define the initial cooling rate as the magnitude of the initial temperature-time gradient."
+                },
+                {
+                    "id": "I1.06-QC04",
+                    "type": "quick_check",
+                    "competency": "I1.06",
+                    "competency_id": "I1.06.C04",
+                    "question_type": "choice",
+                    "content": "Which dependent variable is most precisely defined?",
+                    "options": [
+                        "How hot the water feels",
+                        "Initial cooling rate in degrees Celsius per second",
+                        "The quality of cooling",
+                        "The appearance of water"
+                    ],
+                    "correct": 1,
+                    "hint": "Look for a measurable quantity with units.",
+                    "explanation": "Cooling rate is a measurable physical quantity.",
+                    "content_version": "1.0"
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "title": "Author-developed learning material",
+            "section": "Pending academic review"
+        }
+    ]
+}

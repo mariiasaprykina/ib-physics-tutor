@@ -1,0 +1,112 @@
+[
+  {
+    "id": "VAR-001",
+    "version": "1.0",
+    "title": "Parallax error",
+    "topic": "Measurement",
+    "research_question": "How does object thickness affect parallax length error?",
+    "variables": [
+      "Object thickness",
+      "Parallax length error",
+      "True object length",
+      "Observer height",
+      "Observer position",
+      "Object position",
+      "Scale division"
+    ],
+    "independent": "Object thickness",
+    "dependent": "Parallax length error",
+    "controlled": [
+      "True object length",
+      "Observer height",
+      "Observer position",
+      "Object position",
+      "Scale division"
+    ],
+    "explanation": "Object thickness is deliberately changed. Parallax length error is determined for each thickness. Other measurement conditions are kept constant."
+  },
+  {
+    "id": "VAR-002",
+    "version": "1.0",
+    "title": "Simple pendulum",
+    "topic": "Oscillations",
+    "research_question": "How does pendulum length affect the period of oscillation?",
+    "variables": [
+      "Pendulum length",
+      "Period of oscillation",
+      "Mass of the bob",
+      "Initial angular displacement",
+      "Gravitational acceleration"
+    ],
+    "independent": "Pendulum length",
+    "dependent": "Period of oscillation",
+    "controlled": [
+      "Mass of the bob",
+      "Initial angular displacement",
+      "Gravitational acceleration"
+    ],
+    "explanation": "The pendulum length is changed and its period is measured. The initial angle should remain small and constant. The same bob and location are used."
+  },
+  {
+    "id": "VAR-003",
+    "version": "1.0",
+    "title": "Hooke's law",
+    "topic": "Mechanics",
+    "research_question": "How does the applied force affect the extension of a spring within its elastic limit?",
+    "variables": [
+      "Applied force",
+      "Spring extension",
+      "Spring used",
+      "Temperature"
+    ],
+    "independent": "Applied force",
+    "dependent": "Spring extension",
+    "controlled": [
+      "Spring used",
+      "Temperature"
+    ],
+    "explanation": "The applied force is varied and the resulting extension is measured using the same spring under constant temperature conditions."
+  },
+  {
+    "id": "VAR-004",
+    "version": "1.0",
+    "title": "Electrical resistance",
+    "topic": "Electricity",
+    "research_question": "How does the length of a uniform wire affect its electrical resistance?",
+    "variables": [
+      "Wire length",
+      "Electrical resistance",
+      "Wire material",
+      "Cross-sectional area",
+      "Wire temperature"
+    ],
+    "independent": "Wire length",
+    "dependent": "Electrical resistance",
+    "controlled": [
+      "Wire material",
+      "Cross-sectional area",
+      "Wire temperature"
+    ],
+    "explanation": "Resistance is measured for different wire lengths. Material, cross-sectional area and temperature are kept constant."
+  },
+  {
+    "id": "VAR-005",
+    "version": "1.0",
+    "title": "Boyle's law",
+    "topic": "Thermal physics",
+    "research_question": "How does the volume of a fixed amount of gas affect its pressure at constant temperature?",
+    "variables": [
+      "Gas volume",
+      "Gas pressure",
+      "Gas temperature",
+      "Amount of gas"
+    ],
+    "independent": "Gas volume",
+    "dependent": "Gas pressure",
+    "controlled": [
+      "Gas temperature",
+      "Amount of gas"
+    ],
+    "explanation": "The gas volume is changed and the pressure is measured after thermal equilibrium is established. Temperature and amount of gas remain constant."
+  }
+]

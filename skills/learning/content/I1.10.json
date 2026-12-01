@@ -1,0 +1,149 @@
+{
+    "skill_id": "I1.10",
+    "title": "Planning data collection",
+    "language": "en",
+    "levels": [
+        "SL",
+        "HL"
+    ],
+    "version": "1.0",
+    "review_status": "draft",
+    "objectives": [
+        "Plan systematic data collection.",
+        "Distinguish raw and processed data.",
+        "Plan repeated measurements.",
+        "Record measurement units and uncertainties."
+    ],
+    "sections": [
+        {
+            "title": "Data collection plans",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "A data collection plan specifies which quantities will be measured, when and under what conditions."
+                },
+                {
+                    "type": "example",
+                    "content": "For a pendulum, record length and the measured time for a specified number of oscillations."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "What should be decided before collecting data?",
+                    "options": [
+                        "The desired conclusion",
+                        "The quantities and measurement method",
+                        "Which unexpected results to delete",
+                        "The final graph gradient"
+                    ],
+                    "correct": 1,
+                    "hint": "Plan measurements rather than conclusions.",
+                    "explanation": "The measured quantities and methods should be specified.",
+                    "content_version": "1.0",
+                    "id": "I1.10-QC01",
+                    "competency": "Data collection plans",
+                    "competency_id": "I1.10.C01"
+                }
+            ]
+        },
+        {
+            "title": "Raw and processed data",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "Raw data are recorded observations before subsequent calculations. Processed data are obtained through analysis or calculation."
+                },
+                {
+                    "type": "example",
+                    "content": "The measured time for ten oscillations is raw data. The period calculated by dividing by ten is processed data."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Which is processed data?",
+                    "options": [
+                        "A stopwatch reading",
+                        "A measured pendulum length",
+                        "A calculated mean period",
+                        "An original thermometer reading"
+                    ],
+                    "correct": 2,
+                    "hint": "Look for a calculated result.",
+                    "explanation": "A mean period is obtained through data processing.",
+                    "content_version": "1.0",
+                    "id": "I1.10-QC02",
+                    "competency": "Raw and processed data",
+                    "competency_id": "I1.10.C02"
+                }
+            ]
+        },
+        {
+            "title": "Repeated measurements",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "Repeated measurements can help estimate variability and reduce the influence of random errors on a mean."
+                },
+                {
+                    "type": "example",
+                    "content": "Measure the time for ten oscillations several times at each pendulum length."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "What is a benefit of repeated measurements?",
+                    "options": [
+                        "They guarantee zero systematic error.",
+                        "They remove all instrument limitations.",
+                        "They guarantee the theoretical result.",
+                        "They help assess measurement variability."
+                    ],
+                    "correct": 3,
+                    "hint": "Consider differences between repeated readings.",
+                    "explanation": "Repeated readings provide information about variability.",
+                    "content_version": "1.0",
+                    "id": "I1.10-QC03",
+                    "competency": "Repeated measurements",
+                    "competency_id": "I1.10.C03"
+                }
+            ]
+        },
+        {
+            "title": "Units and uncertainties",
+            "blocks": [
+                {
+                    "type": "definition",
+                    "content": "Data records should identify quantities, units and relevant measurement uncertainties."
+                },
+                {
+                    "type": "example",
+                    "content": "A table may contain columns for length in metres and time in seconds, with stated uncertainties."
+                },
+                {
+                    "type": "quick_check",
+                    "question_type": "choice",
+                    "content": "Which table heading is most informative?",
+                    "options": [
+                        "Length / m, with uncertainty stated",
+                        "Numbers",
+                        "Results",
+                        "Measurement"
+                    ],
+                    "correct": 0,
+                    "hint": "Identify the quantity and unit.",
+                    "explanation": "Clear headings support interpretation and analysis.",
+                    "content_version": "1.0",
+                    "id": "I1.10-QC04",
+                    "competency": "Units and uncertainties",
+                    "competency_id": "I1.10.C04"
+                }
+            ]
+        }
+    ],
+    "sources": [
+        {
+            "title": "Author-developed learning material",
+            "section": "Pending academic and source review"
+        }
+    ]
+}

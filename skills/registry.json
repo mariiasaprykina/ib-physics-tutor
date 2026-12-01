@@ -1,0 +1,754 @@
+{
+  "T1.01": {
+    "id": "T1.01",
+    "title": "Length",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.02": {
+    "id": "T1.02",
+    "title": "Mass",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.03": {
+    "id": "T1.03",
+    "title": "Time",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.04": {
+    "id": "T1.04",
+    "title": "Volume",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.05": {
+    "id": "T1.05",
+    "title": "Temperature",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.06": {
+    "id": "T1.06",
+    "title": "Force",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.07": {
+    "id": "T1.07",
+    "title": "Electric current",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.08": {
+    "id": "T1.08",
+    "title": "Potential difference",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.09": {
+    "id": "T1.09",
+    "title": "Angle",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.10": {
+    "id": "T1.10",
+    "title": "Sound intensity",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.11": {
+    "id": "T1.11",
+    "title": "Light intensity",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement",
+    "status": "planned"
+  },
+  "T1.12": {
+    "id": "T1.12",
+    "title": "Instrument selection",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement quality",
+    "status": "planned"
+  },
+  "T1.13": {
+    "id": "T1.13",
+    "title": "Instrument resolution",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement quality",
+    "status": "planned"
+  },
+  "T1.14": {
+    "id": "T1.14",
+    "title": "Zero error",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement quality",
+    "status": "planned"
+  },
+  "T1.15": {
+    "id": "T1.15",
+    "title": "Calibration",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement quality",
+    "status": "planned"
+  },
+  "T1.16": {
+    "id": "T1.16",
+    "title": "Parallax",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement quality",
+    "status": "planned"
+  },
+  "T1.17": {
+    "id": "T1.17",
+    "title": "Repeated measurements",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Measurement quality",
+    "status": "planned"
+  },
+  "T1.18": {
+    "id": "T1.18",
+    "title": "Risk assessment and laboratory safety",
+    "category_id": "T1",
+    "category": "Experimental techniques",
+    "module": "Experimental safety",
+    "status": "planned"
+  },
+  "T2.01": {
+    "id": "T2.01",
+    "title": "Sensors and data logging",
+    "category_id": "T2",
+    "category": "Technology",
+    "module": "Digital instruments",
+    "status": "planned"
+  },
+  "T2.02": {
+    "id": "T2.02",
+    "title": "Virtual experiments",
+    "category_id": "T2",
+    "category": "Technology",
+    "module": "Simulations & modelling",
+    "status": "planned"
+  },
+  "T2.03": {
+    "id": "T2.03",
+    "title": "Computer modelling",
+    "category_id": "T2",
+    "category": "Technology",
+    "module": "Simulations & modelling",
+    "status": "planned"
+  },
+  "T2.04": {
+    "id": "T2.04",
+    "title": "Database navigation",
+    "category_id": "T2",
+    "category": "Technology",
+    "module": "Digital data processing",
+    "status": "planned"
+  },
+  "T2.05": {
+    "id": "T2.05",
+    "title": "Data extraction",
+    "category_id": "T2",
+    "category": "Technology",
+    "module": "Digital data processing",
+    "status": "planned"
+  },
+  "T2.06": {
+    "id": "T2.06",
+    "title": "Video analysis",
+    "category_id": "T2",
+    "category": "Technology",
+    "module": "Digital data processing",
+    "status": "planned"
+  },
+  "T2.07": {
+    "id": "T2.07",
+    "title": "Image analysis",
+    "category_id": "T2",
+    "category": "Technology",
+    "module": "Digital data processing",
+    "status": "planned"
+  },
+  "T2.08": {
+    "id": "T2.08",
+    "title": "Spreadsheet calculations",
+    "category_id": "T2",
+    "category": "Technology",
+    "module": "Digital data processing",
+    "status": "planned"
+  },
+  "T2.09": {
+    "id": "T2.09",
+    "title": "Digital graphing",
+    "category_id": "T2",
+    "category": "Technology",
+    "module": "Digital data processing",
+    "status": "planned"
+  },
+  "T3.01": {
+    "id": "T3.01",
+    "title": "Arithmetic calculations",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Mathematical skills",
+    "status": "planned"
+  },
+  "T3.02": {
+    "id": "T3.02",
+    "title": "Fractions, ratios and percentages",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Mathematical skills",
+    "status": "planned"
+  },
+  "T3.03": {
+    "id": "T3.03",
+    "title": "Algebraic manipulation",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Mathematical skills",
+    "status": "planned"
+  },
+  "T3.04": {
+    "id": "T3.04",
+    "title": "Solving equations",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Mathematical skills",
+    "status": "planned"
+  },
+  "T3.05": {
+    "id": "T3.05",
+    "title": "Geometry",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Mathematical skills",
+    "status": "planned"
+  },
+  "T3.06": {
+    "id": "T3.06",
+    "title": "Trigonometry",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Mathematical skills",
+    "status": "planned"
+  },
+  "T3.07": {
+    "id": "T3.07",
+    "title": "Exponents and logarithms",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Mathematical skills",
+    "status": "planned"
+  },
+  "T3.08": {
+    "id": "T3.08",
+    "title": "Direct and inverse proportionality",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Mathematical skills",
+    "status": "planned"
+  },
+  "T3.09": {
+    "id": "T3.09",
+    "title": "Scientific notation",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Units & dimensions",
+    "status": "planned"
+  },
+  "T3.10": {
+    "id": "T3.10",
+    "title": "Significant figures",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Units & dimensions",
+    "status": "planned"
+  },
+  "T3.11": {
+    "id": "T3.11",
+    "title": "SI units and prefixes",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Units & dimensions",
+    "status": "planned"
+  },
+  "T3.12": {
+    "id": "T3.12",
+    "title": "Unit conversion",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Units & dimensions",
+    "status": "planned"
+  },
+  "T3.13": {
+    "id": "T3.13",
+    "title": "Dimensional analysis",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Units & dimensions",
+    "status": "planned"
+  },
+  "T3.14": {
+    "id": "T3.14",
+    "title": "Vector addition",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Vectors & diagrams",
+    "status": "planned"
+  },
+  "T3.15": {
+    "id": "T3.15",
+    "title": "Vector components",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Vectors & diagrams",
+    "status": "planned"
+  },
+  "T3.16": {
+    "id": "T3.16",
+    "title": "Gradient",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph interpretation",
+    "status": "planned"
+  },
+  "T3.17": {
+    "id": "T3.17",
+    "title": "Intercepts",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph interpretation",
+    "status": "planned"
+  },
+  "T3.18": {
+    "id": "T3.18",
+    "title": "Tangent to a curve",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph interpretation",
+    "status": "planned"
+  },
+  "T3.19": {
+    "id": "T3.19",
+    "title": "Area under a graph",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph interpretation",
+    "status": "planned"
+  },
+  "T3.20": {
+    "id": "T3.20",
+    "title": "Maxima and minima",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph interpretation",
+    "status": "planned"
+  },
+  "T3.21": {
+    "id": "T3.21",
+    "title": "Interpolation",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph interpretation",
+    "status": "planned"
+  },
+  "T3.22": {
+    "id": "T3.22",
+    "title": "Extrapolation",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph interpretation",
+    "status": "planned"
+  },
+  "T3.23": {
+    "id": "T3.23",
+    "title": "Graph scales and axes",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph construction",
+    "status": "planned"
+  },
+  "T3.24": {
+    "id": "T3.24",
+    "title": "Plotting data",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph construction",
+    "status": "planned"
+  },
+  "T3.25": {
+    "id": "T3.25",
+    "title": "Best-fit lines and curves",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph construction",
+    "status": "planned"
+  },
+  "T3.26": {
+    "id": "T3.26",
+    "title": "Error bars",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph construction",
+    "status": "planned"
+  },
+  "T3.27": {
+    "id": "T3.27",
+    "title": "Linearisation",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph linearisation",
+    "status": "planned"
+  },
+  "T3.28": {
+    "id": "T3.28",
+    "title": "Logarithmic scales",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Graph linearisation",
+    "status": "planned"
+  },
+  "T3.29": {
+    "id": "T3.29",
+    "title": "Absolute uncertainty",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Uncertainties",
+    "status": "planned"
+  },
+  "T3.30": {
+    "id": "T3.30",
+    "title": "Fractional uncertainty",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Uncertainties",
+    "status": "planned"
+  },
+  "T3.31": {
+    "id": "T3.31",
+    "title": "Percentage uncertainty",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Uncertainties",
+    "status": "planned"
+  },
+  "T3.32": {
+    "id": "T3.32",
+    "title": "Propagation of uncertainties",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Uncertainties",
+    "status": "planned"
+  },
+  "T3.33": {
+    "id": "T3.33",
+    "title": "Maximum and minimum gradients",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Uncertainties",
+    "status": "planned"
+  },
+  "T3.34": {
+    "id": "T3.34",
+    "title": "Gradient uncertainty",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Uncertainties",
+    "status": "planned"
+  },
+  "T3.35": {
+    "id": "T3.35",
+    "title": "Intercept uncertainty",
+    "category_id": "T3",
+    "category": "Mathematics",
+    "module": "Uncertainties",
+    "status": "planned"
+  },
+  "I1.01": {
+    "id": "I1.01",
+    "title": "Formulating research questions",
+    "category_id": "I1",
+    "category": "Exploring and designing",
+    "module": "Research planning",
+    "status": "planned"
+  },
+  "I1.02": {
+    "id": "I1.02",
+    "title": "Selecting scientific sources",
+    "category_id": "I1",
+    "category": "Exploring and designing",
+    "module": "Research planning",
+    "status": "planned"
+  },
+  "I1.03": {
+    "id": "I1.03",
+    "title": "Formulating hypotheses",
+    "category_id": "I1",
+    "category": "Exploring and designing",
+    "module": "Research planning",
+    "status": "planned"
+  },
+  "I1.04": {
+    "id": "I1.04",
+    "title": "Making scientific predictions",
+    "category_id": "I1",
+    "category": "Exploring and designing",
+    "module": "Research planning",
+    "status": "planned"
+  },
+  "I1.05": {
+    "id": "I1.05",
+    "title": "Independent variables",
+    "category_id": "I1",
+    "category": "Exploring and designing",
+    "module": "Experimental design",
+    "status": "planned"
+  },
+  "I1.06": {
+    "id": "I1.06",
+    "title": "Dependent variables",
+    "category_id": "I1",
+    "category": "Exploring and designing",
+    "module": "Experimental design",
+    "status": "planned"
+  },
+  "I1.07": {
+    "id": "I1.07",
+    "title": "Controlled variables",
+    "category_id": "I1",
+    "category": "Exploring and designing",
+    "module": "Experimental design",
+    "status": "planned"
+  },
+  "I1.08": {
+    "id": "I1.08",
+    "title": "Designing experimental procedures",
+    "category_id": "I1",
+    "category": "Exploring and designing",
+    "module": "Experimental design",
+    "status": "planned"
+  },
+  "I1.09": {
+    "id": "I1.09",
+    "title": "Selecting measurement ranges",
+    "category_id": "I1",
+    "category": "Exploring and designing",
+    "module": "Experimental design",
+    "status": "planned"
+  },
+  "I1.10": {
+    "id": "I1.10",
+    "title": "Planning data collection",
+    "category_id": "I1",
+    "category": "Exploring and designing",
+    "module": "Experimental design",
+    "status": "planned"
+  },
+  "I2.01": {
+    "id": "I2.01",
+    "title": "Recording raw data",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data collection",
+    "status": "planned"
+  },
+  "I2.02": {
+    "id": "I2.02",
+    "title": "Constructing data tables",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data collection",
+    "status": "planned"
+  },
+  "I2.03": {
+    "id": "I2.03",
+    "title": "Processing raw data",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data analysis",
+    "status": "planned"
+  },
+  "I2.04": {
+    "id": "I2.04",
+    "title": "Calculating mean values",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data analysis",
+    "status": "planned"
+  },
+  "I2.05": {
+    "id": "I2.05",
+    "title": "Analysing data variability",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data analysis",
+    "status": "planned"
+  },
+  "I2.06": {
+    "id": "I2.06",
+    "title": "Identifying outliers",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data analysis",
+    "status": "planned"
+  },
+  "I2.07": {
+    "id": "I2.07",
+    "title": "Identifying trends",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data analysis",
+    "status": "planned"
+  },
+  "I2.08": {
+    "id": "I2.08",
+    "title": "Comparing datasets",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data analysis",
+    "status": "planned"
+  },
+  "I2.09": {
+    "id": "I2.09",
+    "title": "Accuracy",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data analysis",
+    "status": "planned"
+  },
+  "I2.10": {
+    "id": "I2.10",
+    "title": "Precision",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data analysis",
+    "status": "planned"
+  },
+  "I2.11": {
+    "id": "I2.11",
+    "title": "Reliability",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data analysis",
+    "status": "planned"
+  },
+  "I2.12": {
+    "id": "I2.12",
+    "title": "Validity",
+    "category_id": "I2",
+    "category": "Collecting and processing data",
+    "module": "Data analysis",
+    "status": "planned"
+  },
+  "I3.01": {
+    "id": "I3.01",
+    "title": "Drawing conclusions",
+    "category_id": "I3",
+    "category": "Concluding and evaluating",
+    "module": "Scientific conclusions",
+    "status": "planned"
+  },
+  "I3.02": {
+    "id": "I3.02",
+    "title": "Evidence-based reasoning",
+    "category_id": "I3",
+    "category": "Concluding and evaluating",
+    "module": "Scientific conclusions",
+    "status": "planned"
+  },
+  "I3.03": {
+    "id": "I3.03",
+    "title": "Comparing with theoretical models",
+    "category_id": "I3",
+    "category": "Concluding and evaluating",
+    "module": "Scientific conclusions",
+    "status": "planned"
+  },
+  "I3.04": {
+    "id": "I3.04",
+    "title": "Evaluating hypotheses",
+    "category_id": "I3",
+    "category": "Concluding and evaluating",
+    "module": "Scientific conclusions",
+    "status": "planned"
+  },
+  "I3.05": {
+    "id": "I3.05",
+    "title": "Evaluating the impact of uncertainties",
+    "category_id": "I3",
+    "category": "Concluding and evaluating",
+    "module": "Scientific evaluation",
+    "status": "planned"
+  },
+  "I3.06": {
+    "id": "I3.06",
+    "title": "Random errors",
+    "category_id": "I3",
+    "category": "Concluding and evaluating",
+    "module": "Scientific evaluation",
+    "status": "planned"
+  },
+  "I3.07": {
+    "id": "I3.07",
+    "title": "Systematic errors",
+    "category_id": "I3",
+    "category": "Concluding and evaluating",
+    "module": "Scientific evaluation",
+    "status": "planned"
+  },
+  "I3.08": {
+    "id": "I3.08",
+    "title": "Experimental limitations",
+    "category_id": "I3",
+    "category": "Concluding and evaluating",
+    "module": "Scientific evaluation",
+    "status": "planned"
+  },
+  "I3.09": {
+    "id": "I3.09",
+    "title": "Model assumptions",
+    "category_id": "I3",
+    "category": "Concluding and evaluating",
+    "module": "Scientific evaluation",
+    "status": "planned"
+  },
+  "I3.10": {
+    "id": "I3.10",
+    "title": "Suggesting improvements",
+    "category_id": "I3",
+    "category": "Concluding and evaluating",
+    "module": "Scientific evaluation",
+    "status": "planned"
+  }
+}

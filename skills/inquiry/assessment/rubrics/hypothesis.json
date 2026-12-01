@@ -1,0 +1,70 @@
+{
+  "rubric_id": "HYPOTHESIS-01",
+  "skill_id": "I1.03",
+  "version": "1.0",
+  "review_status": "draft",
+  "title": "Hypothesis formulation",
+  "maximum_score": 10,
+  "criteria": [
+    {
+      "id": "relevance",
+      "title": "Relevance",
+      "maximum_score": 2,
+      "descriptors": {
+        "0": "The hypothesis is unrelated to the research question.",
+        "1": "The hypothesis is partially related to the research question.",
+        "2": "The hypothesis directly addresses the research question."
+      }
+    },
+    {
+      "id": "variables",
+      "title": "Identification of variables",
+      "maximum_score": 2,
+      "descriptors": {
+        "0": "Neither variable is identifiable.",
+        "1": "Only one variable is identifiable.",
+        "2": "Both independent and dependent variables are identifiable."
+      }
+    },
+    {
+      "id": "prediction",
+      "title": "Prediction",
+      "maximum_score": 2,
+      "descriptors": {
+        "0": "No expected relationship is stated.",
+        "1": "An expected change is stated but the relationship is vague.",
+        "2": "A clear expected relationship between variables is stated."
+      }
+    },
+    {
+      "id": "reasoning",
+      "title": "Scientific reasoning",
+      "maximum_score": 2,
+      "descriptors": {
+        "0": "No relevant scientific reasoning is provided.",
+        "1": "Scientific reasoning is present but incomplete or contains errors.",
+        "2": "Relevant and scientifically coherent reasoning supports the prediction."
+      }
+    },
+    {
+      "id": "testability",
+      "title": "Testability",
+      "maximum_score": 2,
+      "descriptors": {
+        "0": "The hypothesis cannot be experimentally tested.",
+        "1": "The hypothesis requires clarification before testing.",
+        "2": "The hypothesis can be tested using measurable observations."
+      }
+    }
+  ],
+  "rules": [
+    "Assess meaning rather than exact wording.",
+    "Do not require the if-then-because sentence structure.",
+    "Do not penalize minor grammar or spelling errors.",
+    "Accept scientifically equivalent terminology.",
+    "Assess physical agreement separately from formulation.",
+    "Do not reject a testable hypothesis solely because its prediction disagrees with the expected model.",
+    "Do not provide a complete corrected hypothesis.",
+    "Provide guiding questions for improvement."
+  ]
+}

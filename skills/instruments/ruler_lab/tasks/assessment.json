@@ -1,0 +1,158 @@
+[
+  {
+    "id": "LEN-Q01",
+    "competency": "LEN.02",
+    "question": "Adjacent graduation marks represent values that differ by 2 mm. What is the scale division?",
+    "options": [
+      "0.5 mm",
+      "1 mm",
+      "2 mm",
+      "4 mm"
+    ],
+    "correct": 2,
+    "explanation": "The scale division is the difference between the values represented by adjacent marks."
+  },
+  {
+    "id": "LEN-Q02",
+    "competency": "LEN.03",
+    "question": "An object extends from 2.3 cm to 8.7 cm on a ruler. What is its length?",
+    "options": [
+      "11.0 cm",
+      "6.4 cm",
+      "8.7 cm",
+      "2.3 cm"
+    ],
+    "correct": 1,
+    "explanation": "Subtract the initial reading from the final reading: 8.7 - 2.3 = 6.4 cm."
+  },
+  {
+    "id": "LEN-Q03",
+    "competency": "LEN.04",
+    "question": "A reading is rounded to the nearest 1 mm scale division. What is the maximum absolute rounding error?",
+    "options": [
+      "0.5 mm",
+      "1 mm",
+      "2 mm",
+      "0 mm"
+    ],
+    "correct": 0,
+    "explanation": "The maximum absolute rounding error is half the scale division."
+  },
+  {
+    "id": "LEN-Q04",
+    "competency": "LEN.04",
+    "question": "Two readings are rounded to the nearest 2 mm scale division. What is the worst-case rounding bound for their difference?",
+    "options": [
+      "0.5 mm",
+      "1 mm",
+      "2 mm",
+      "4 mm"
+    ],
+    "correct": 2,
+    "explanation": "Each reading has a rounding bound of 1 mm. The worst-case bound for their difference is 2 mm."
+  },
+  {
+    "id": "LEN-Q05",
+    "competency": "LEN.06",
+    "question": "Which observation method minimises parallax when reading the position of an edge above a ruler?",
+    "options": [
+      "Viewing directly from above the edge",
+      "Viewing from the left",
+      "Viewing from the right",
+      "Viewing at a larger angle to the normal"
+    ],
+    "correct": 0,
+    "explanation": "Viewing along the normal eliminates the geometric displacement for that edge."
+  },
+  {
+    "id": "LEN-Q06",
+    "competency": "LEN.02",
+    "question": "What happens to the physical scale division when the ruler image is magnified?",
+    "options": [
+      "It increases",
+      "It decreases",
+      "It becomes zero",
+      "It remains unchanged"
+    ],
+    "correct": 3,
+    "explanation": "Magnification changes the displayed size, not the physical scale division."
+  },
+  {
+    "id": "LEN-Q07",
+    "competency": "LEN.06",
+    "question": "A student repeatedly reads the same edge from the same incorrect viewing position. What happens to the parallax error?",
+    "options": [
+      "It necessarily disappears",
+      "It may remain as a systematic error",
+      "It becomes a unit conversion error",
+      "It always changes sign"
+    ],
+    "correct": 1,
+    "explanation": "Repeated measurements under the same biased conditions do not necessarily remove systematic errors."
+  },
+  {
+    "id": "LEN-Q08",
+    "competency": "LEN.04",
+    "question": "Which ruler gives the smallest rounding bound, assuming all readings are rounded to the nearest division?",
+    "options": [
+      "10 mm scale division",
+      "5 mm scale division",
+      "2 mm scale division",
+      "1 mm scale division"
+    ],
+    "correct": 3,
+    "explanation": "A smaller scale division gives a smaller rounding bound under the stated rounding convention."
+  },
+  {
+    "id": "LEN-Q09",
+    "competency": "LEN.05",
+    "question": "A measured length is 50 mm and its absolute rounding bound is 1 mm. What is the percentage rounding bound?",
+    "options": [
+      "0.5%",
+      "1%",
+      "2%",
+      "5%"
+    ],
+    "correct": 2,
+    "explanation": "Divide the absolute bound by the measured length and multiply by 100 percent."
+  },
+  {
+    "id": "LEN-Q10",
+    "competency": "LEN.06",
+    "question": "In the idealised fixed-eye projection model, what happens to parallax displacement when the edge and scale are in the same plane?",
+    "options": [
+      "It becomes zero",
+      "It doubles",
+      "It becomes infinite",
+      "It depends only on the scale division"
+    ],
+    "correct": 0,
+    "explanation": "When the separation between the edge and the scale is zero, the geometric parallax displacement is zero."
+  },
+  {
+    "id": "LEN-Q11",
+    "competency": "LEN.01",
+    "question": "A measured length is 0.084 m. What is this length in millimetres?",
+    "options": [
+      "0.84 mm",
+      "8.4 mm",
+      "84 mm",
+      "840 mm"
+    ],
+    "correct": 2,
+    "explanation": "One metre equals 1000 millimetres. Therefore, 0.084 × 1000 = 84 mm."
+  },
+  {
+    "id": "LEN-Q12",
+    "competency": "LEN.07",
+    "question": "The reference length is 80.0 mm. Repeated measurements give 76.1 mm, 76.0 mm and 75.9 mm. Which description best characterises these results?",
+    "options": [
+      "Closely grouped and close to the reference",
+      "Widely scattered and close to the reference",
+      "Closely grouped but far from the reference",
+      "Widely scattered and far from the reference"
+    ],
+    "correct": 2,
+    "explanation": "The readings have a small spread of 0.2 mm, but their mean differs from the reference value by 4.0 mm. They show good precision relative to their accuracy."
+  }
+]

@@ -1,0 +1,122 @@
+.guided-practice {
+    margin-top: 20px;
+    border: 1px solid #DCE1D5;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+}
+
+.practice-header {
+    background: #202420;
+    color: white;
+    padding: 24px;
+}
+
+.practice-header p {
+    color: #DCE1D5;
+    font-size: 14px;
+}
+
+.practice-content {
+    padding: 20px;
+}
+
+.practice-levels,
+.practice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.practice-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    margin: 16px 0;
+}
+
+.practice-viewport {
+    overflow-x: auto;
+    background: #F6F7F2;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.practice-viewport svg {
+    max-width: none;
+    touch-action: auto;
+}
+
+.practice-fields {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.practice-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.practice-field input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DCE1D5;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.practice-field input:focus {
+    outline: 2px solid #C6F432;
+}
+
+.practice-field input.correct-input {
+    border-color: #789C20;
+    background: #F1F7E5;
+}
+
+.practice-field input.incorrect-input {
+    border-color: #B45309;
+    background: #FFF7ED;
+}
+
+.practice-instruction {
+    color: #687064;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.practice-hint {
+    margin-top: 18px;
+    padding: 16px;
+    background: #E9F3D5;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.hint-formula {
+    overflow-x: auto;
+}
+
+.practice-success {
+    margin-top: 16px;
+    padding: 16px;
+    background: #F1F7E5;
+    color: #47731B;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+#practiceFeedback {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.practice-actions button:disabled {
+    opacity: .5;
+    cursor: default;
+}

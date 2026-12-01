@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #202420;
+    background: white;
+}
+
+.lab {
+    border: 1px solid #DCE1D5;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.header {
+    background: #202420;
+    color: white;
+    padding: 24px;
+}
+
+.eyebrow {
+    color: #C6F432;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+h2 { margin: 10px 0; }
+
+.subtitle {
+    color: #DCE1D5;
+    font-size: 14px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 14px;
+    background: white;
+    flex-wrap: wrap;
+}
+
+button, select {
+    border: 1px solid #DCE1D5;
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: white;
+    color: #202420;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #E9F3D5;
+}
+
+button.active, button.primary {
+    background: #C6F432;
+    border-color: #C6F432;
+    font-weight: bold;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    gap: 16px;
+    padding: 16px;
+    background: #F6F7F2;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #DCE1D5;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+svg {
+    width: 100%;
+    display: block;
+    touch-action: none;
+    user-select: none;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #789C20;
+}
+
+.formula {
+    padding: 16px 8px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    background: #F6F7F2;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.theory {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.theory h3 {
+    margin-top: 0;
+}
+
+.question {
+    background: #E9F3D5;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 16px;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.metric {
+    padding: 12px;
+    background: #F6F7F2;
+    border-radius: 8px;
+}
+
+.metric span {
+    display: block;
+    color: #687064;
+    font-size: 11px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 7px;
+}
+
+.footer {
+    padding: 16px;
+    color: #687064;
+    font-size: 12px;
+}
+
+.draggable { cursor: grab; }
+.draggable:active { cursor: grabbing; }
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 700px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.formula {
+    overflow-x: auto;
+    font-size: 17px;
+    padding: 18px 10px;
+}
+
+.formula .katex-display {
+    margin: 0;
+}
+
+.formula .katex {
+    font-size: 1.1em;
+}
+
+/* PRACTICE_CSS */
+</style>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+
+<script
+src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js">
+</script>
+
+</head>
+
+<body>
+<div class="lab">
+
+    <div class="header">
+        <div class="eyebrow">
+            SCIENCEHUB · VIRTUAL LAB 01
+        </div>
+
+        <h2>Length measurement</h2>
+
+        <div class="subtitle">
+            Explore, measure and investigate.
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button data-mode="scale" class="active">
+            01 · Scale
+        </button>
+
+        <button data-mode="parallax">
+            02 · Parallax
+        </button>
+
+        <button data-mode="uncertainty">
+            03 · Uncertainty
+        </button>
+    </div>
+
+    <div class="layout">
+
+        <div class="panel">
+
+            <svg id="scene"
+                 viewBox="0 0 1000 340">
+
+                <g id="viewport"></g>
+
+            </svg>
+
+            <div class="controls">
+
+                <div class="control">
+                    <label>Scale division</label>
+
+                    <select id="division">
+                        <option value="1">1 mm</option>
+                        <option value="2">2 mm</option>
+                        <option value="5">5 mm</option>
+                        <option value="10">10 mm</option>
+                    </select>
+                </div>
+
+                <div class="control">
+                    <label>
+                        Magnification
+                        <span id="zoomValue">1×</span>
+                    </label>
+
+                    <input id="zoom" type="range"
+                           min="1" max="2.5"
+                           step="0.1" value="1">
+                </div>
+
+                <div class="control parallax-only" hidden>
+                    <label>
+                        Eye position
+                        <span id="eyeValue"></span>
+                    </label>
+
+                    <input id="eyeX" type="range"
+                           min="0" max="150"
+                           step="1" value="75">
+                </div>
+
+                <div class="control parallax-only" hidden>
+                    <label>
+                        Eye height
+                        <span id="heightValue"></span>
+                    </label>
+
+                    <input id="eyeHeight" type="range"
+                           min="60" max="200"
+                           step="5" value="100">
+                </div>
+
+                <div class="control parallax-only" hidden>
+                    <label>
+                        Object thickness
+                        <span id="thicknessValue"></span>
+                    </label>
+
+                    <input id="thickness" type="range"
+                           min="0" max="20"
+                           step="1" value="8">
+                </div>
+
+                <div class="control">
+                    <label>
+                        <input id="showGuides"
+                               type="checkbox" checked>
+                        Show alignment lines
+                    </label>
+                </div>
+
+                <button id="newObject" class="primary">
+                    New object
+                </button>
+
+                <button id="reset">
+                    Reset
+                </button>
+
+                <button id="reveal">
+                    Show results
+                </button>
+
+                <button id="recordObservation"
+                        class="primary" disabled>
+                    Record observation
+                </button>
+
+                <div id="observationStatus"
+                     style="font-size:13px;
+                            color:#687064;
+                            grid-column:1/-1;"
+                     aria-live="polite">
+                    Connecting laboratory...
+                </div>
+
+            </div>
+
+            <div id="results" class="results" hidden>
+            </div>
+
+        </div>
+
+        <div class="panel theory" id="theory">
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Simulated instrument.
+        All dimensions are expressed in millimetres
+        unless otherwise indicated.
+    </div>
+
+</div>
+
+<section id="guidedPractice" class="guided-practice"></section>
+<section id="parallaxInvestigation" class="guided-practice"></section>
+<script>
+/* STREAMLIT_BRIDGE_JS */
+/* PHYSICS_JS */
+/* INSTRUMENT_JS */
+/* PRACTICE_JS */
+/* INVESTIGATION_JS */
+ScienceHubBridge.init();
+</script>
+
+</body>
+</html>

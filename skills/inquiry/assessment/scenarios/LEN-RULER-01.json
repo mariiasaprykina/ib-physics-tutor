@@ -1,0 +1,28 @@
+{
+  "scenario_id": "LEN-RULER-01-RQ",
+  "experiment_id": "LEN-RULER-01",
+  "skill_id": "I1.01",
+  "version": "1.0",
+  "review_status": "draft",
+  "title": "Investigating measurement errors",
+  "student_context": "When measuring the length of an object with a ruler, the apparent positions of its endpoints may depend on the measurement arrangement. Explore how the geometry of the object and the observer affects the measurement.",
+  "student_task": "Formulate a focused research question that can be investigated using the virtual laboratory.",
+  "available_variables": [
+    "Object thickness",
+    "True object length",
+    "Observer height",
+    "Observer position",
+    "Object position",
+    "Scale division",
+    "Parallax length error",
+    "Apparent length",
+    "Measured length",
+    "Rounding error"
+  ],
+  "reference_questions": [
+    "How does object thickness affect parallax length error at constant observer height?",
+    "How does observer height affect parallax length error at constant object thickness?",
+    "How does true object length affect parallax length error at constant observer height and object thickness?"
+  ],
+  "data_type": "simulated"
+}

@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #202420;
+    background: white;
+}
+
+.lab {
+    border: 1px solid #DCE1D5;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.header {
+    background: #202420;
+    color: white;
+    padding: 24px;
+}
+
+.eyebrow {
+    color: #C6F432;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+h2 { margin: 10px 0; }
+
+.subtitle {
+    color: #DCE1D5;
+    font-size: 14px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 14px;
+    background: white;
+    flex-wrap: wrap;
+}
+
+button, select {
+    border: 1px solid #DCE1D5;
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: white;
+    color: #202420;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #E9F3D5;
+}
+
+button.active, button.primary {
+    background: #C6F432;
+    border-color: #C6F432;
+    font-weight: bold;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    gap: 16px;
+    padding: 16px;
+    background: #F6F7F2;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #DCE1D5;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+svg {
+    width: 100%;
+    display: block;
+    touch-action: none;
+    user-select: none;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #789C20;
+}
+
+.formula {
+    padding: 16px 8px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    background: #F6F7F2;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.theory {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.theory h3 {
+    margin-top: 0;
+}
+
+.question {
+    background: #E9F3D5;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 16px;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.metric {
+    padding: 12px;
+    background: #F6F7F2;
+    border-radius: 8px;
+}
+
+.metric span {
+    display: block;
+    color: #687064;
+    font-size: 11px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 7px;
+}
+
+.footer {
+    padding: 16px;
+    color: #687064;
+    font-size: 12px;
+}
+
+.draggable { cursor: grab; }
+.draggable:active { cursor: grabbing; }
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 700px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.formula {
+    overflow-x: auto;
+    font-size: 17px;
+    padding: 18px 10px;
+}
+
+.formula .katex-display {
+    margin: 0;
+}
+
+.formula .katex {
+    font-size: 1.1em;
+}
+
+.guided-practice {
+    margin-top: 20px;
+    border: 1px solid #DCE1D5;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+}
+
+.practice-header {
+    background: #202420;
+    color: white;
+    padding: 24px;
+}
+
+.practice-header p {
+    color: #DCE1D5;
+    font-size: 14px;
+}
+
+.practice-content {
+    padding: 20px;
+}
+
+.practice-levels,
+.practice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.practice-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    margin: 16px 0;
+}
+
+.practice-viewport {
+    overflow-x: auto;
+    background: #F6F7F2;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.practice-viewport svg {
+    max-width: none;
+    touch-action: auto;
+}
+
+.practice-fields {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.practice-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.practice-field input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DCE1D5;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.practice-field input:focus {
+    outline: 2px solid #C6F432;
+}
+
+.practice-field input.correct-input {
+    border-color: #789C20;
+    background: #F1F7E5;
+}
+
+.practice-field input.incorrect-input {
+    border-color: #B45309;
+    background: #FFF7ED;
+}
+
+.practice-instruction {
+    color: #687064;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.practice-hint {
+    margin-top: 18px;
+    padding: 16px;
+    background: #E9F3D5;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.hint-formula {
+    overflow-x: auto;
+}
+
+.practice-success {
+    margin-top: 16px;
+    padding: 16px;
+    background: #F1F7E5;
+    color: #47731B;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+#practiceFeedback {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.practice-actions button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+</style>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+
+<script
+src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js">
+</script>
+
+</head>
+
+<body>
+<div class="lab">
+
+    <div class="header">
+        <div class="eyebrow">
+            SCIENCEHUB · VIRTUAL LAB 01
+        </div>
+
+        <h2>Length measurement</h2>
+
+        <div class="subtitle">
+            Explore, measure and investigate.
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button data-mode="scale" class="active">
+            01 · Scale
+        </button>
+
+        <button data-mode="parallax">
+            02 · Parallax
+        </button>
+
+        <button data-mode="uncertainty">
+            03 · Uncertainty
+        </button>
+    </div>
+
+    <div class="layout">
+
+        <div class="panel">
+
+            <svg id="scene"
+                 viewBox="0 0 1000 340">
+
+                <g id="viewport"></g>
+
+            </svg>
+
+            <div class="controls">
+
+                <div class="control">
+                    <label>Scale division</label>
+
+                    <select id="division">
+                        <option value="1">1 mm</option>
+                        <option value="2">2 mm</option>
+                        <option value="5">5 mm</option>
+                        <option value="10">10 mm</option>
+                    </select>
+                </div>
+
+                <div class="control">
+                    <label>
+                        Magnification
+                        <span id="zoomValue">1×</span>
+                    </label>
+
+                    <input id="zoom" type="range"
+                           min="1" max="2.5"
+                           step="0.1" value="1">
+                </div>
+
+                <div class="control parallax-only" hidden>
+                    <label>
+                        Eye position
+                        <span id="eyeValue"></span>
+                    </label>
+
+                    <input id="eyeX" type="range"
+                           min="0" max="150"
+                           step="1" value="75">
+                </div>
+
+                <div class="control parallax-only" hidden>
+                    <label>
+                        Eye height
+                        <span id="heightValue"></span>
+                    </label>
+
+                    <input id="eyeHeight" type="range"
+                           min="60" max="200"
+                           step="5" value="100">
+                </div>
+
+                <div class="control parallax-only" hidden>
+                    <label>
+                        Object thickness
+                        <span id="thicknessValue"></span>
+                    </label>
+
+                    <input id="thickness" type="range"
+                           min="0" max="20"
+                           step="1" value="8">
+                </div>
+
+                <div class="control">
+                    <label>
+                        <input id="showGuides"
+                               type="checkbox" checked>
+                        Show alignment lines
+                    </label>
+                </div>
+
+                <button id="newObject" class="primary">
+                    New object
+                </button>
+
+                <button id="reset">
+                    Reset
+                </button>
+
+                <button id="reveal">
+                    Show results
+                </button>
+
+                <button id="recordObservation"
+                        class="primary" disabled>
+                    Record observation
+                </button>
+
+                <div id="observationStatus"
+                     style="font-size:13px;
+                            color:#687064;
+                            grid-column:1/-1;"
+                     aria-live="polite">
+                    Connecting laboratory...
+                </div>
+
+            </div>
+
+            <div id="results" class="results" hidden>
+            </div>
+
+        </div>
+
+        <div class="panel theory" id="theory">
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Simulated instrument.
+        All dimensions are expressed in millimetres
+        unless otherwise indicated.
+    </div>
+
+</div>
+
+<section id="guidedPractice" class="guided-practice"></section>
+<section id="parallaxInvestigation" class="guided-practice"></section>
+<script>
+window.ScienceHubBridge = (() => {
+
+    let ready = false;
+    let args = {};
+    let pending = null;
+    let lastHeight = 0;
+    let resizeFrame = null;
+
+    function send(type, data = {}) {
+
+        window.parent.postMessage({
+            isStreamlitMessage: true,
+            type,
+            ...data
+        }, "*");
+
+    }
+
+    function resize() {
+
+        if (resizeFrame !== null) {
+            cancelAnimationFrame(resizeFrame);
+        }
+
+        resizeFrame = requestAnimationFrame(() => {
+
+            resizeFrame = null;
+
+            const lab = document.querySelector(".lab");
+            const element = lab || document.body;
+
+            const rect = element.getBoundingClientRect();
+
+            const height = Math.ceil(
+                rect.bottom + window.scrollY
+            ) + 16;
+
+            if (height === lastHeight) return;
+
+            lastHeight = height;
+
+            send("streamlit:setFrameHeight", {
+                height: height
+            });
+
+        });
+
+    }
+
+    function status(message, color) {
+
+        const element =
+            document.getElementById("observationStatus");
+
+        if (element) {
+            element.textContent = message;
+            element.style.color = color;
+        }
+
+        resize();
+
+    }
+
+    window.addEventListener("message", event => {
+
+        if (event.source !== window.parent) return;
+
+        if (
+            event.data?.type !== "streamlit:render"
+        ) return;
+
+        args = event.data.args || {};
+        ready = true;
+
+        const ack = args.ack;
+
+        if (
+            pending &&
+            ack &&
+            ack.id === pending.id
+        ) {
+
+            if (ack.ok) {
+
+                pending = null;
+
+                status(
+                    "Observation saved.",
+                    "#597B21"
+                );
+
+            } else {
+
+                status(
+                    ack.message || "Save failed. Retry.",
+                    "#B45309"
+                );
+
+            }
+
+        }
+
+        const button =
+            document.getElementById("recordObservation");
+
+        if (button) {
+
+            button.disabled = !!event.data.disabled;
+
+            button.textContent = pending
+                ? "Retry saving observation"
+                : "Record observation";
+
+        }
+
+        resize();
+
+    });
+
+    function record(payload) {
+
+        if (!ready) {
+
+            status(
+                "Laboratory is connecting...",
+                "#687064"
+            );
+
+            return;
+
+        }
+
+        if (!pending) {
+
+            pending = {
+                id: crypto.randomUUID(),
+                ...payload
+            };
+
+        }
+
+        status("Saving observation...", "#687064");
+
+        send("streamlit:setComponentValue", {
+            value: {
+                ...pending,
+                request_id: crypto.randomUUID()
+            },
+            dataType: "json"
+        });
+
+    }
+
+    function init() {
+
+        send("streamlit:componentReady", {
+            apiVersion: 1
+        });
+
+        const observer = new ResizeObserver(resize);
+
+        const lab = document.querySelector(".lab");
+
+        observer.observe(lab || document.body);
+
+        window.addEventListener("load", resize);
+        window.addEventListener("resize", resize);
+
+        resize();
+
+    }
+
+    return {
+        init,
+        record,
+        status,
+        resize
+    };
+
+})();
+
+const RulerPhysics = Object.freeze({
+
+    parallax(distance, angle) {
+        return distance *
+            Math.tan(angle * Math.PI / 180);
+    },
+
+    apparentReading(trueReading, distance, angle) {
+        return trueReading +
+            this.parallax(distance, angle);
+    },
+
+    projectEdge(x, h, eyeX, eyeHeight) {
+
+        if (h < 0 || eyeHeight <= h) {
+            throw new Error(
+                "Observer must be above the object"
+            );
+        }
+
+        return x +
+            h * (x - eyeX) / (eyeHeight - h);
+    },
+
+    viewingAngle(x, h, eyeX, eyeHeight) {
+
+        if (eyeHeight <= h) {
+            throw new Error("Invalid geometry");
+        }
+
+        return Math.atan2(
+            x - eyeX,
+            eyeHeight - h
+        ) * 180 / Math.PI;
+    },
+
+    roundedReading(reading, division) {
+
+        if (division <= 0) {
+            throw new Error("Invalid scale division");
+        }
+
+        return Math.round(
+            reading / division
+        ) * division;
+    },
+
+    readingUncertainty(division) {
+        return division / 2;
+    },
+
+    lengthUncertainty(division) {
+        return division;
+    },
+
+    measuredLength(firstReading, secondReading) {
+        return secondReading - firstReading;
+    },
+
+    percentageUncertainty(length, uncertainty) {
+
+        if (length === 0) {
+            return null;
+        }
+
+        return 100 * uncertainty /
+            Math.abs(length);
+    },
+
+    measureObject({
+        x1,
+        x2,
+        h,
+        eyeX,
+        eyeHeight,
+        division
+    }) {
+
+        if (x2 <= x1) {
+            throw new Error("Invalid object length");
+        }
+
+        const apparent1 = this.projectEdge(
+            x1, h, eyeX, eyeHeight
+        );
+
+        const apparent2 = this.projectEdge(
+            x2, h, eyeX, eyeHeight
+        );
+
+        const reading1 = this.roundedReading(
+            apparent1, division
+        );
+
+        const reading2 = this.roundedReading(
+            apparent2, division
+        );
+
+        const trueLength = x2 - x1;
+
+        const apparentLength =
+            apparent2 - apparent1;
+
+        const measuredLength =
+            reading2 - reading1;
+
+        const uncertainty =
+            this.lengthUncertainty(division);
+
+        return {
+            trueLength,
+            apparent1,
+            apparent2,
+            apparentLength,
+            reading1,
+            reading2,
+            measuredLength,
+
+            angle1: this.viewingAngle(
+                x1, h, eyeX, eyeHeight
+            ),
+
+            angle2: this.viewingAngle(
+                x2, h, eyeX, eyeHeight
+            ),
+
+            parallax1: apparent1 - x1,
+            parallax2: apparent2 - x2,
+
+            parallaxLengthError:
+                apparentLength - trueLength,
+
+            roundingError:
+                measuredLength - apparentLength,
+
+            totalError:
+                measuredLength - trueLength,
+
+            readingUncertainty:
+                this.readingUncertainty(division),
+
+            lengthUncertainty: uncertainty,
+
+            percentageUncertainty:
+                this.percentageUncertainty(
+                    measuredLength,
+                    uncertainty
+                )
+        };
+    }
+
+});
+
+const scene = document.getElementById("scene");
+const viewport = document.getElementById("viewport");
+
+const S = 5;
+const RULER_LENGTH = 150;
+
+const defaults = {
+    mode: "scale",
+    rulerX: 100,
+    objectX: 250,
+    length: 63,
+    division: 1,
+    zoom: 1,
+    guides: true,
+    eyeX: 75,
+    eyeHeight: 100,
+    thickness: 8,
+    reveal: false
+};
+
+const state = {...defaults};
+
+let dragging = null;
+
+const $ = id => document.getElementById(id);
+
+const clamp = (x, min, max) =>
+    Math.max(min, Math.min(max, x));
+
+const fmt = x => Number(x).toFixed(2);
+
+function coordinates() {
+
+    const x1 =
+        (state.objectX - state.rulerX) / S;
+
+    return {
+        x1,
+        x2: x1 + state.length
+    };
+}
+
+function drawRuler(x, y, scale, height) {
+
+    const width = RULER_LENGTH * scale;
+
+    let html = `
+        <g transform="translate(${x},${y})"
+           data-drag="rulerX"
+           class="draggable">
+
+        <rect x="-12" y="0"
+              width="${width + 24}"
+              height="${height}"
+              rx="4"
+              fill="#EBDDB6"
+              stroke="#A99A72"/>
+    `;
+
+    for (let mm = 0;
+         mm <= RULER_LENGTH;
+         mm += state.division) {
+
+        const xx = mm * scale;
+
+        const tick = mm % 10 === 0
+            ? 38
+            : mm % 5 === 0
+                ? 27 : 16;
+
+        html += `
+            <line x1="${xx}" y1="0"
+                  x2="${xx}" y2="${tick}"
+                  stroke="#202420"
+                  stroke-width="1"/>
+        `;
+
+        if (mm % 10 === 0) {
+
+            html += `
+                <text x="${xx}" y="57"
+                      text-anchor="middle"
+                      font-size="15"
+                      fill="#202420">
+                    ${mm / 10}
+                </text>
+            `;
+        }
+    }
+
+    html += `
+        <text x="${width / 2}"
+              y="${height - 10}"
+              text-anchor="middle"
+              font-size="12"
+              fill="#687064">cm</text>
+        </g>
+    `;
+
+    return html;
+}
+
+function drawTopView() {
+
+    scene.setAttribute(
+        "viewBox", "0 0 1000 340"
+    );
+
+    const y = 95;
+
+    const left = state.objectX;
+    const right = left + state.length * S;
+
+    let html = drawRuler(
+        state.rulerX, y, S, 170
+    );
+
+    html += `
+        <g transform="translate(${left},${y + 90})"
+           data-drag="objectX"
+           class="draggable">
+
+            <rect width="${state.length * S}"
+                  height="55"
+                  rx="3"
+                  fill="#A4C92A"
+                  stroke="#587A16"/>
+
+            <rect x="4" y="4"
+                  width="${state.length * S - 8}"
+                  height="7"
+                  fill="white"
+                  opacity=".25"/>
+        </g>
+    `;
+
+    if (state.guides) {
+
+        for (const x of [left, right]) {
+
+            html += `
+                <line x1="${x}" y1="${y}"
+                      x2="${x}" y2="${y + 90}"
+                      stroke="#425C24"
+                      stroke-dasharray="5 4"
+                      pointer-events="none"/>
+            `;
+        }
+    }
+
+    html += `
+        <text x="30" y="35"
+              font-size="17"
+              fill="#687064">
+            Top view
+        </text>
+    `;
+
+    return html;
+}
+
+function drawSideView() {
+
+    const scale = 3;
+
+    const base = 660;
+
+    scene.setAttribute(
+        "viewBox", "0 0 1000 770"
+    );
+
+    const {x1, x2} = coordinates();
+
+    const h = state.thickness;
+    const H = state.eyeHeight;
+
+    const X = x => 275 + x * scale;
+    const Y = z => base - z * scale;
+
+    const p1 = RulerPhysics.projectEdge(
+        x1, h, state.eyeX, H
+    );
+
+    const p2 = RulerPhysics.projectEdge(
+        x2, h, state.eyeX, H
+    );
+
+    const ex = X(state.eyeX);
+    const ey = Y(H);
+
+    let html = drawRuler(
+        X(0), base, scale, 80
+    );
+
+    html += `
+        <rect x="${X(x1)}"
+              y="${Y(h)}"
+              width="${state.length * scale}"
+              height="${Math.max(h * scale, 1)}"
+              fill="#A4C92A"
+              stroke="#587A16"/>
+    `;
+
+    for (const [x, p] of [
+        [x1, p1],
+        [x2, p2]
+    ]) {
+
+        html += `
+            <line x1="${ex}" y1="${ey}"
+                  x2="${X(p)}" y2="${base}"
+                  stroke="#B86D25"
+                  stroke-width="2"/>
+
+            <circle cx="${X(x)}"
+                    cy="${Y(h)}"
+                    r="4" fill="#202420"/>
+        `;
+
+        if (state.guides) {
+
+            html += `
+                <line x1="${X(x)}"
+                      y1="${Y(h) - 65}"
+                      x2="${X(x)}"
+                      y2="${base}"
+                      stroke="#64748B"
+                      stroke-dasharray="5 4"/>
+            `;
+        }
+
+        if (p >= 0 && p <= RULER_LENGTH) {
+
+            html += `
+                <circle cx="${X(p)}"
+                        cy="${base}"
+                        r="5"
+                        fill="#B86D25"/>
+            `;
+        }
+    }
+
+    html += `
+        <g transform="translate(${ex},${ey})"
+           data-drag="eyeX"
+           class="draggable">
+
+            <path d="M-25 0
+                     Q0 -21 25 0
+                     Q0 21 -25 0Z"
+                  fill="white"
+                  stroke="#687064"
+                  stroke-width="2"/>
+
+            <circle r="9" fill="#8BA45A"/>
+            <circle r="4" fill="#202420"/>
+        </g>
+
+        <line x1="210" y1="${ey}"
+              x2="210" y2="${base}"
+              stroke="#687064"/>
+
+        <text x="190"
+              y="${(ey + base) / 2}"
+              font-size="19"
+              fill="#687064">H</text>
+
+        <text x="30" y="35"
+              font-size="17"
+              fill="#687064">
+            Side view
+        </text>
+    `;
+
+    if (h > 0) {
+
+        html += `
+            <line x1="${X(x2) + 35}"
+                  y1="${Y(h)}"
+                  x2="${X(x2) + 35}"
+                  y2="${base}"
+                  stroke="#687064"/>
+
+            <text x="${X(x2) + 43}"
+                  y="${Y(h / 2)}"
+                  font-size="18"
+                  fill="#687064">h</text>
+        `;
+    }
+
+    return html;
+}
+
+function metric(title, value) {
+
+    return `
+        <div class="metric">
+            <span>${title}</span>
+            <strong>${value}</strong>
+        </div>
+    `;
+}
+
+function drawResults() {
+
+    const results = $("results");
+
+    results.hidden = !state.reveal;
+
+    if (!state.reveal) return;
+
+    const {x1, x2} = coordinates();
+
+    const parallax =
+        state.mode === "parallax";
+
+    const m = RulerPhysics.measureObject({
+        x1,
+        x2,
+        h: parallax ? state.thickness : 0,
+        eyeX: state.eyeX,
+        eyeHeight: state.eyeHeight,
+        division: state.division
+    });
+
+    if (
+        m.apparent1 < 0 ||
+        m.apparent2 > RULER_LENGTH
+    ) {
+
+        results.innerHTML = `
+            <p>
+                A projected edge is outside
+                the measuring scale.
+                Adjust the instrument.
+            </p>
+        `;
+
+        return;
+    }
+
+    let html =
+        metric("First reading", m.reading1 + " mm") +
+        metric("Second reading", m.reading2 + " mm") +
+        metric("True length", fmt(m.trueLength) + " mm") +
+        metric("Measured length", m.measuredLength + " mm");
+
+    if (parallax) {
+
+        html +=
+            metric(
+                "Apparent length",
+                fmt(m.apparentLength) + " mm"
+            ) +
+            metric(
+                "Parallax length error",
+                fmt(m.parallaxLengthError) + " mm"
+            ) +
+            metric(
+                "Left viewing angle",
+                fmt(m.angle1) + "°"
+            ) +
+            metric(
+                "Right viewing angle",
+                fmt(m.angle2) + "°"
+            );
+    }
+
+    if (state.mode === "uncertainty") {
+
+        html +=
+            metric(
+                "Reading rounding bound",
+                "±" + m.readingUncertainty + " mm"
+            ) +
+            metric(
+                "Length rounding bound",
+                "±" + m.lengthUncertainty + " mm"
+            ) +
+            metric(
+                "Relative rounding bound",
+                m.percentageUncertainty === null
+                    ? "Undefined"
+                    : fmt(m.percentageUncertainty) + "%"
+            );
+    }
+
+    results.innerHTML = html;
+}
+
+const theory = {
+
+    scale: `
+        <h3>Reading a ruler</h3>
+
+        <p>
+            Determine the position of each end
+            of the object using the scale.
+        </p>
+
+        <div class="formula">
+            L=x_2-x_1
+        </div>
+
+        <p>
+            The object does not have to start
+            at the zero mark.
+        </p>
+
+        <div class="question">
+            <b>Investigate</b><br>
+            Move the object along the ruler.
+            Does its length change?
+        </div>
+    `,
+
+    parallax: `
+        <h3>Parallax error</h3>
+
+        <p>
+            The apparent position of an edge
+            depends on the observer's position
+            when the edge lies above the scale.
+        </p>
+
+        <div class="formula">
+            \\delta x=h\\tan\\theta
+        </div>
+
+        <p>
+            θ is the signed viewing angle
+            relative to the normal.
+        </p>
+
+        <div class="formula">
+            L'=\\frac{LH}{H-h}
+        </div>
+
+        <p>
+            This expression applies to two
+            equally elevated edges projected
+            from one fixed observation point.
+        </p>
+
+        <p>
+            To minimise parallax in practice,
+            observe each edge separately
+            from directly above it.
+        </p>
+
+        <div class="question">
+            <b>Investigate</b><br>
+            Move the eye horizontally.
+            Then change its height.
+            Compare the two effects.
+        </div>
+    `,
+
+    uncertainty: `
+        <h3>Measurement uncertainty</h3>
+
+        <p>
+            In this simulation, readings are
+            rounded to the nearest scale division.
+        </p>
+
+        <div class="formula">
+            \\Delta x=\\frac{d}{2}
+        </div>
+
+        <p>
+            For two rounded readings,
+            the worst-case rounding bound is:
+        </p>
+
+        <div class="formula">
+            \\Delta L=\\Delta x_1+\\Delta x_2=d
+        </div>
+
+        <div class="formula">
+            \\varepsilon_L=\\frac{\\Delta L}{|L|}\\cdot100\\%
+        </div>
+
+        <p>
+            These bounds describe rounding only,
+            not every source of measurement
+            uncertainty.
+        </p>
+
+        <div class="question">
+            <b>Investigate</b><br>
+            Does magnification change the
+            physical scale division?
+        </div>
+    `
+};
+
+function render() {
+
+    const side = state.mode === "parallax";
+
+    viewport.innerHTML = side
+        ? drawSideView()
+        : drawTopView();
+
+    const cy = side ? 385 : 170;
+
+    viewport.setAttribute(
+        "transform",
+        `translate(500,${cy})
+         scale(${state.zoom})
+         translate(-500,-${cy})`
+    );
+
+    $("theory").innerHTML = theory[state.mode];
+
+    if (window.katex) {
+
+        $("theory")
+            .querySelectorAll(".formula")
+            .forEach(element => {
+
+                const latex =
+                    element.textContent.trim();
+
+                katex.render(latex, element, {
+                    displayMode: true,
+                    throwOnError: false
+                });
+
+            });
+    }
+
+
+    $("eyeValue").textContent =
+        state.eyeX + " mm";
+
+    $("heightValue").textContent =
+        state.eyeHeight + " mm";
+
+    $("thicknessValue").textContent =
+        state.thickness + " mm";
+
+    $("zoomValue").textContent =
+        state.zoom.toFixed(1) + "×";
+
+    document.querySelectorAll(".parallax-only")
+        .forEach(el => el.hidden = !side);
+
+    document.querySelectorAll("[data-mode]")
+        .forEach(el => {
+            el.classList.toggle(
+                "active",
+                el.dataset.mode === state.mode
+            );
+        });
+
+    $("reveal").textContent = state.reveal
+        ? "Hide results"
+        : "Show results";
+
+    drawResults();
+}
+
+function pointerPosition(event) {
+
+    const point = scene.createSVGPoint();
+
+    point.x = event.clientX;
+    point.y = event.clientY;
+
+    return point.matrixTransform(
+        viewport.getScreenCTM().inverse()
+    );
+}
+
+scene.addEventListener("pointerdown", event => {
+
+    const target = event.target.closest("[data-drag]");
+
+    if (!target || event.button !== 0) return;
+
+    const key = target.dataset.drag;
+
+    if (
+        state.mode === "parallax" &&
+        key !== "eyeX"
+    ) return;
+
+    const point = pointerPosition(event);
+
+    dragging = {
+        key,
+        id: event.pointerId,
+        offset: key === "eyeX"
+            ? point.x - (275 + state.eyeX * 3)
+            : point.x - state[key]
+    };
+
+    scene.setPointerCapture(event.pointerId);
+
+    event.preventDefault();
+});
+
+scene.addEventListener("pointermove", event => {
+
+    if (
+        !dragging ||
+        event.pointerId !== dragging.id
+    ) return;
+
+    const point = pointerPosition(event);
+
+    const position = point.x - dragging.offset;
+
+    if (dragging.key === "eyeX") {
+
+        state.eyeX = clamp(
+            Math.round((position - 275) / 3),
+            0, 150
+        );
+
+        $("eyeX").value = state.eyeX;
+
+    } else if (dragging.key === "objectX") {
+
+        state.objectX = clamp(
+            position,
+            state.rulerX,
+            state.rulerX +
+                (RULER_LENGTH - state.length) * S
+        );
+
+    } else {
+
+        const min = Math.max(
+            20,
+            state.objectX +
+                state.length * S -
+                RULER_LENGTH * S
+        );
+
+        const max = Math.min(
+            230,
+            state.objectX
+        );
+
+        state.rulerX = clamp(
+            position, min, max
+        );
+    }
+
+    render();
+});
+
+function stopDrag() {
+    dragging = null;
+}
+
+scene.addEventListener("pointerup", stopDrag);
+scene.addEventListener("pointercancel", stopDrag);
+scene.addEventListener("lostpointercapture", stopDrag);
+
+document.querySelectorAll("[data-mode]")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            state.mode = button.dataset.mode;
+            state.zoom = 1;
+            state.reveal = false;
+
+            $("zoom").value = 1;
+
+            render();
+        });
+    });
+
+for (const key of [
+    "division",
+    "zoom",
+    "eyeX",
+    "eyeHeight",
+    "thickness"
+]) {
+
+    $(key).addEventListener("input", event => {
+
+        state[key] = Number(event.target.value);
+
+        render();
+    });
+}
+
+$("showGuides").addEventListener("change", event => {
+
+    state.guides = event.target.checked;
+
+    render();
+});
+
+$("newObject").addEventListener("click", () => {
+
+    state.length =
+        15 + Math.floor(Math.random() * 86);
+
+    state.objectX = state.rulerX + 100;
+
+    state.reveal = false;
+
+    render();
+});
+
+$("reveal").addEventListener("click", () => {
+
+    state.reveal = !state.reveal;
+
+    render();
+});
+
+$("reset").addEventListener("click", () => {
+
+    const mode = state.mode;
+
+    Object.assign(state, defaults, {mode});
+
+    for (const key of [
+        "division",
+        "zoom",
+        "eyeX",
+        "eyeHeight",
+        "thickness"
+    ]) {
+
+        $(key).value = state[key];
+    }
+
+    $("showGuides").checked = state.guides;
+
+    render();
+});
+
+render();
+
+
+document.getElementById("recordObservation")
+    .addEventListener("click", () => {
+
+        const {x1, x2} = coordinates();
+
+        const parameters = {
+            x1,
+            x2,
+            h: state.mode === "parallax"
+                ? state.thickness : 0,
+            eyeX: state.eyeX,
+            eyeHeight: state.eyeHeight,
+            division: state.division
+        };
+
+        const results =
+            RulerPhysics.measureObject(parameters);
+
+        if (
+            results.apparent1 < 0 ||
+            results.apparent2 > RULER_LENGTH
+        ) {
+
+            ScienceHubBridge.status(
+                "Adjust the object: projected edge "
+                + "outside measuring scale.",
+                "#B45309"
+            );
+
+            return;
+
+        }
+
+        ScienceHubBridge.record({
+            mode: state.mode,
+            parameters,
+            results
+        });
+
+    });
+
+(() => {
+
+    const root = document.getElementById("guidedPractice");
+
+    const randomInt = (min, max) =>
+        min + Math.floor(
+            Math.random() * (max - min + 1)
+        );
+
+    const state = {
+        level: 1,
+        task: null,
+        attempts: 0,
+        completed: 0,
+        hintUsed: false,
+        solved: false,
+        zoom: 1
+    };
+
+    function generateTask() {
+
+        const divisionsByLevel = {
+            1: [10],
+            2: [5],
+            3: [1],
+            4: [1, 2, 5, 10]
+        };
+
+        const divisions =
+            divisionsByLevel[state.level];
+
+        const d = divisions[
+            randomInt(0, divisions.length - 1)
+        ];
+
+        const x1 = randomInt(
+            1, Math.floor(35 / d)
+        ) * d;
+
+        const length = randomInt(
+            Math.ceil(20 / d),
+            Math.floor(65 / d)
+        ) * d;
+
+        const x2 = x1 + length;
+
+        const result = RulerPhysics.measureObject({
+            x1,
+            x2,
+            h: 0,
+            eyeX: 50,
+            eyeHeight: 100,
+            division: d
+        });
+
+        return {
+            x1,
+            x2,
+            division: d,
+            length: result.measuredLength,
+            uncertainty: result.lengthUncertainty,
+            percentage: result.percentageUncertainty
+        };
+    }
+
+    function drawInstrument() {
+
+        const q = state.task;
+
+        const S = 8;
+        const start = 50;
+        const X = mm => start + mm * S;
+
+        let html = `
+            <rect width="900" height="230"
+                  rx="12" fill="#F6F7F2"/>
+
+            <rect x="30" y="35"
+                  width="840" height="175"
+                  rx="5"
+                  fill="#EBDDB6"
+                  stroke="#A99A72"/>
+        `;
+
+        for (
+            let mm = 0;
+            mm <= 100;
+            mm += q.division
+        ) {
+
+            const height = mm % 10 === 0
+                ? 45
+                : mm % 5 === 0
+                    ? 32 : 20;
+
+            html += `
+                <line x1="${X(mm)}" y1="35"
+                      x2="${X(mm)}"
+                      y2="${35 + height}"
+                      stroke="#202420"
+                      stroke-width="1.2"/>
+            `;
+
+            if (mm % 10 === 0) {
+
+                html += `
+                    <text x="${X(mm)}"
+                          y="105"
+                          font-size="18"
+                          text-anchor="middle"
+                          fill="#202420">
+                        ${mm / 10}
+                    </text>
+                `;
+            }
+        }
+
+        html += `
+            <rect x="${X(q.x1)}"
+                  y="125"
+                  width="${q.length * S}"
+                  height="55"
+                  fill="#A4C92A"
+                  stroke="#587A16"
+                  stroke-width="1.5"/>
+
+            <text x="850" y="195"
+                  text-anchor="end"
+                  font-size="15"
+                  fill="#687064">cm</text>
+        `;
+
+        const svg = document.getElementById(
+            "practiceScene"
+        );
+
+        svg.innerHTML = html;
+
+        svg.style.width =
+            (state.zoom * 100) + "%";
+    }
+
+    function field(id, label) {
+
+        return `
+            <div class="practice-field">
+                <label for="${id}">
+                    ${label}
+                </label>
+
+                <input id="${id}"
+                       type="number"
+                       step="any"
+                       placeholder="Enter answer">
+
+                <small id="${id}Feedback"></small>
+            </div>
+        `;
+    }
+
+    function render() {
+
+        const q = state.task;
+
+        let fields = field(
+            "practiceX1",
+            "Initial reading x₁ (mm)"
+        );
+
+        fields += field(
+            "practiceX2",
+            "Final reading x₂ (mm)"
+        );
+
+        if (state.level >= 2) {
+
+            fields += field(
+                "practiceLength",
+                "Length L (mm)"
+            );
+        }
+
+        if (state.level >= 3) {
+
+            fields += field(
+                "practiceUncertainty",
+                "Length rounding bound (mm)"
+            );
+
+            fields += field(
+                "practicePercentage",
+                "Percentage rounding bound (%)"
+            );
+        }
+
+        root.innerHTML = `
+
+            <div class="practice-header">
+
+                <div class="eyebrow">
+                    SCIENCEHUB · GUIDED PRACTICE
+                </div>
+
+                <h2>Measure the object</h2>
+
+                <p>
+                    Read the scale and enter
+                    your answers.
+                </p>
+
+            </div>
+
+            <div class="practice-content">
+
+                <div class="practice-levels">
+
+                    <button data-level="1">
+                        01 · Reading
+                    </button>
+
+                    <button data-level="2">
+                        02 · Measurement
+                    </button>
+
+                    <button data-level="3">
+                        03 · Uncertainty
+                    </button>
+
+                </div>
+
+                <div class="practice-info">
+
+                    Scale division:
+                    <b>${q.division} mm</b>
+
+                    <span>
+                        Completed: ${state.completed}
+                    </span>
+
+                </div>
+
+                <div class="practice-viewport">
+
+                    <svg id="practiceScene"
+                         viewBox="0 0 900 230">
+                    </svg>
+
+                </div>
+
+                <label>
+                    Magnification
+                    <span id="practiceZoomValue">
+                        1×
+                    </span>
+                </label>
+
+                <input id="practiceZoom"
+                       type="range"
+                       min="1"
+                       max="3"
+                       step="0.1"
+                       value="1">
+
+                <p class="practice-instruction">
+                    Read to the nearest scale division.
+                    Enter all lengths in millimetres.
+                    For percentage answers, round
+                    to two decimal places.
+                </p>
+
+                <div class="practice-fields">
+                    ${fields}
+                </div>
+
+                <div id="practiceFeedback"
+                     aria-live="polite">
+                </div>
+
+                <div id="practiceHint"
+                     class="practice-hint"
+                     hidden>
+                </div>
+
+                <div class="practice-actions">
+
+                    <button id="practiceCheck"
+                            class="primary">
+                        Check answers
+                    </button>
+
+                    <button id="practiceShowHint">
+                        Get a hint
+                    </button>
+
+                    <button id="practiceNext">
+                        Next task
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        drawInstrument();
+
+        root.querySelectorAll("[data-level]")
+            .forEach(button => {
+
+                const level = Number(
+                    button.dataset.level
+                );
+
+                button.classList.toggle(
+                    "active",
+                    level === state.level
+                );
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        state.level = level;
+
+                        nextTask();
+                    }
+                );
+            });
+
+        document.getElementById("practiceCheck")
+            .addEventListener("click", checkAnswers);
+
+        document.getElementById("practiceShowHint")
+            .addEventListener("click", showHint);
+
+        document.getElementById("practiceNext")
+            .addEventListener("click", nextTask);
+
+        document.getElementById("practiceZoom")
+            .addEventListener("input", event => {
+
+                state.zoom = Number(
+                    event.target.value
+                );
+
+                document.getElementById(
+                    "practiceZoomValue"
+                ).textContent =
+                    state.zoom.toFixed(1) + "×";
+
+                drawInstrument();
+            });
+    }
+
+    function checkAnswers() {
+
+        if (state.solved) return;
+
+        const q = state.task;
+
+        const answers = [
+            ["practiceX1", q.x1],
+            ["practiceX2", q.x2]
+        ];
+
+        if (state.level >= 2) {
+
+            answers.push([
+                "practiceLength",
+                q.length
+            ]);
+        }
+
+        if (state.level >= 3) {
+
+            answers.push([
+                "practiceUncertainty",
+                q.uncertainty
+            ]);
+
+            answers.push([
+                "practicePercentage",
+                q.percentage
+            ]);
+        }
+
+        const feedback = document.getElementById(
+            "practiceFeedback"
+        );
+
+        const empty = answers.some(([id]) =>
+            document.getElementById(id).value === ""
+        );
+
+        if (empty) {
+
+            feedback.textContent =
+                "Please complete all fields.";
+
+            return;
+        }
+
+        state.attempts++;
+
+        let correctCount = 0;
+
+        for (const [id, expected] of answers) {
+
+            const input = document.getElementById(id);
+
+            const value = Number(input.value);
+
+            const tolerance =
+                id === "practicePercentage"
+                    ? 0.005001 : 1e-9;
+
+            const correct =
+                Number.isFinite(value) &&
+                Math.abs(value - expected) < tolerance;
+
+            const message = document.getElementById(
+                id + "Feedback"
+            );
+
+            input.classList.toggle(
+                "correct-input", correct
+            );
+
+            input.classList.toggle(
+                "incorrect-input", !correct
+            );
+
+            message.textContent = correct
+                ? "Correct"
+                : "Try again";
+
+            message.style.color = correct
+                ? "#47731B"
+                : "#B45309";
+
+            if (correct) correctCount++;
+        }
+
+        if (correctCount === answers.length) {
+
+            state.solved = true;
+            state.completed++;
+
+            feedback.innerHTML = `
+                <div class="practice-success">
+                    All answers are correct!<br>
+                    Attempts: ${state.attempts}<br>
+                    Hint used:
+                    ${state.hintUsed ? "Yes" : "No"}
+                </div>
+            `;
+
+            document.getElementById(
+                "practiceCheck"
+            ).disabled = true;
+
+            for (const [id] of answers) {
+
+                document.getElementById(id)
+                    .disabled = true;
+            }
+
+        } else {
+
+            feedback.textContent =
+                correctCount + " of " +
+                answers.length +
+                " answers correct. Try again.";
+        }
+    }
+
+    function showHint() {
+
+        state.hintUsed = true;
+
+        const hint = document.getElementById(
+            "practiceHint"
+        );
+
+        let html = `
+            <b>Hint</b>
+
+            <p>
+                The ruler is labelled in centimetres.
+                Convert the readings to millimetres.
+            </p>
+
+            <div class="hint-formula">
+                1\\,\\mathrm{cm}=10\\,\\mathrm{mm}
+            </div>
+        `;
+
+        if (state.level >= 2) {
+
+            html += `
+                <div class="hint-formula">
+                    L=x_2-x_1
+                </div>
+            `;
+        }
+
+        if (state.level >= 3) {
+
+            html += `
+                <p>
+                    Assume each reading is rounded
+                    to the nearest division.
+                    Add the two rounding bounds.
+                </p>
+
+                <div class="hint-formula">
+                    \\Delta L=\\frac{d}{2}+\\frac{d}{2}
+                </div>
+
+                <div class="hint-formula">
+                    \\varepsilon_L=
+                    \\frac{\\Delta L}{|L|}
+                    \\cdot100\\%
+                </div>
+            `;
+        }
+
+        hint.innerHTML = html;
+        hint.hidden = false;
+
+        if (window.katex) {
+
+            hint.querySelectorAll(".hint-formula")
+                .forEach(element => {
+
+                    katex.render(
+                        element.textContent.trim(),
+                        element,
+                        {
+                            displayMode: true,
+                            throwOnError: false
+                        }
+                    );
+                });
+        }
+    }
+
+    function nextTask() {
+
+        state.task = generateTask();
+        state.attempts = 0;
+        state.hintUsed = false;
+        state.solved = false;
+        state.zoom = 1;
+
+        render();
+    }
+
+    nextTask();
+
+})();
+
+(() => {
+    const root = document.getElementById(
+        "parallaxInvestigation"
+    );
+
+    if (!root) return;
+
+    const state = {
+        H: 100,
+        h: 10,
+        eyeX: 75,
+        x1: 40,
+        x2: 100,
+        division: 1
+    };
+
+    root.innerHTML = `
+        <div class="practice-header">
+            <div class="eyebrow">
+                SCIENCEHUB · LEVEL 04
+            </div>
+            <h2>Parallax investigation</h2>
+            <p>Investigate systematic measurement errors.</p>
+        </div>
+
+        <div class="practice-content">
+
+            <svg id="invScene"
+                 viewBox="0 0 900 600">
+            </svg>
+
+            <div class="controls">
+                <div class="control">
+                    <label>Eye height: <span id="invHLabel"></span></label>
+                    <input id="invH" type="range"
+                           min="60" max="200"
+                           step="10" value="100">
+                </div>
+
+                <div class="control">
+                    <label>Object thickness: <span id="invhLabel"></span></label>
+                    <input id="invh" type="range"
+                           min="0" max="20"
+                           step="1" value="10">
+                </div>
+
+                <div class="control">
+                    <label>Eye position: <span id="invEyeLabel"></span></label>
+                    <input id="invEye" type="range"
+                           min="40" max="110"
+                           step="1" value="75">
+                </div>
+
+                <div class="control">
+                    <label>Scale division</label>
+                    <select id="invDivision">
+                        <option value="1">1 mm</option>
+                        <option value="2">2 mm</option>
+                        <option value="5">5 mm</option>
+                        <option value="10">10 mm</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="invQuestion"></p>
+
+            <div class="practice-fields">
+                <div class="practice-field">
+                    <label>Apparent length before rounding (mm)</label>
+                    <input id="invLength" type="number" step="any">
+                </div>
+
+                <div class="practice-field">
+                    <label>Parallax length error (mm)</label>
+                    <input id="invError" type="number" step="any">
+                </div>
+
+                <div class="practice-field">
+                    <label>Length rounding bound (mm)</label>
+                    <input id="invBound" type="number" step="any">
+                </div>
+            </div>
+
+            <div class="practice-actions">
+                <button id="invCheck" class="primary">
+                    Check answers
+                </button>
+                <button id="invHint">Get a hint</button>
+                <button id="invNext">New investigation</button>
+            </div>
+
+            <div id="invFeedback" aria-live="polite"></div>
+
+            <div id="invHintBox"
+                 class="practice-hint" hidden>
+            </div>
+        </div>
+    `;
+
+    const $ = id => document.getElementById(id);
+
+    function calculate() {
+        return RulerPhysics.measureObject({
+            x1: state.x1,
+            x2: state.x2,
+            h: state.h,
+            eyeX: state.eyeX,
+            eyeHeight: state.H,
+            division: state.division
+        });
+    }
+
+    function draw() {
+        const m = calculate();
+
+        const S = 2.3;
+        const X = x => 270 + x * S;
+        const Y = z => 510 - z * S;
+
+        const ex = X(state.eyeX);
+        const ey = Y(state.H);
+
+        let html = `
+            <rect width="900" height="600"
+                  rx="12" fill="#F6F7F2"/>
+
+            <rect x="${X(0)-12}" y="510"
+                  width="${150*S+24}" height="75"
+                  rx="4" fill="#EBDDB6"
+                  stroke="#A99A72"/>
+        `;
+
+        for (let mm = 0; mm <= 150;
+             mm += state.division) {
+
+            const x = X(mm);
+
+            const tick = mm % 10 === 0
+                ? 30 : mm % 5 === 0 ? 22 : 12;
+
+            html += `
+                <line x1="${x}" y1="510"
+                      x2="${x}" y2="${510+tick}"
+                      stroke="#202420"/>
+            `;
+
+            if (mm % 10 === 0) {
+                html += `
+                    <text x="${x}" y="560"
+                          font-size="12"
+                          text-anchor="middle">
+                        ${mm/10}
+                    </text>
+                `;
+            }
+        }
+
+        html += `
+            <rect x="${X(state.x1)}"
+                  y="${Y(state.h)}"
+                  width="${m.trueLength*S}"
+                  height="${Math.max(state.h*S,1)}"
+                  fill="#A4C92A"
+                  stroke="#587A16"/>
+        `;
+
+        for (const [x,p] of [
+            [state.x1,m.apparent1],
+            [state.x2,m.apparent2]
+        ]) {
+
+            html += `
+                <line x1="${ex}" y1="${ey}"
+                      x2="${X(x)}" y2="${Y(state.h)}"
+                      stroke="#B86D25"
+                      stroke-width="2"/>
+
+                <line x1="${X(x)}" y1="${Y(state.h)}"
+                      x2="${X(p)}" y2="510"
+                      stroke="#B86D25"
+                      stroke-width="2"
+                      stroke-dasharray="5 4"/>
+
+                <line x1="${X(x)}"
+                      y1="${Y(state.h)-30}"
+                      x2="${X(x)}" y2="510"
+                      stroke="#687064"
+                      stroke-dasharray="3 4"/>
+            `;
+
+            if (p >= 0 && p <= 150) {
+                html += `
+                    <circle cx="${X(p)}"
+                            cy="510" r="4"
+                            fill="#B86D25"/>
+                `;
+            }
+        }
+
+        html += `
+            <g transform="translate(${ex},${ey})">
+                <path d="M-24 0 Q0 -20 24 0 Q0 20 -24 0Z"
+                      fill="white" stroke="#687064"/>
+                <circle r="8" fill="#8BA45A"/>
+                <circle r="3" fill="#202420"/>
+            </g>
+
+            <text x="25" y="30" font-size="16">
+                Side view
+            </text>
+
+            <text x="${X(150)}" y="580"
+                  font-size="13" text-anchor="end">
+                cm
+            </text>
+        `;
+
+        $("invScene").innerHTML = html;
+
+        $("invHLabel").textContent = state.H + " mm";
+        $("invhLabel").textContent = state.h + " mm";
+        $("invEyeLabel").textContent = state.eyeX + " mm";
+
+        $("invQuestion").textContent =
+            "True length: " + m.trueLength +
+            " mm. Calculate the apparent length, " +
+            "parallax error and worst-case rounding bound. " +
+            "Round answers to two decimal places.";
+
+        const valid =
+            m.apparent1 >= 0 &&
+            m.apparent2 <= 150;
+
+        $("invCheck").disabled = !valid;
+
+        if (!valid) {
+            $("invFeedback").textContent =
+                "Projected edge outside the scale. " +
+                "Adjust the viewing geometry.";
+        }
+    }
+
+    function resetAnswers() {
+        for (const id of [
+            "invLength", "invError", "invBound"
+        ]) {
+            $(id).value = "";
+            $(id).classList.remove(
+                "correct-input",
+                "incorrect-input"
+            );
+        }
+
+        $("invFeedback").textContent = "";
+        $("invHintBox").hidden = true;
+    }
+
+    $("invCheck").onclick = () => {
+        const m = calculate();
+
+        const answers = [
+            ["invLength",m.apparentLength],
+            ["invError",m.parallaxLengthError],
+            ["invBound",m.lengthUncertainty]
+        ];
+
+        if (answers.some(([id]) => $(id).value === "")) {
+            $("invFeedback").textContent =
+                "Complete all fields.";
+            return;
+        }
+
+        let correctCount = 0;
+
+        for (const [id,expected] of answers) {
+            const correct =
+                Math.abs(Number($(id).value)-expected)
+                < 0.005001;
+
+            $(id).classList.toggle(
+                "correct-input",correct
+            );
+
+            $(id).classList.toggle(
+                "incorrect-input",!correct
+            );
+
+            if (correct) correctCount++;
+        }
+
+        $("invFeedback").textContent =
+            correctCount === 3
+                ? "All answers are correct!"
+                : correctCount + " of 3 answers correct.";
+    };
+
+    $("invHint").onclick = () => {
+        const box = $("invHintBox");
+
+        box.hidden = false;
+
+        box.innerHTML = `
+            <b>Hint</b>
+            <p>Use similar triangles.</p>
+
+            <div class="hint-formula">
+                L'=\\frac{LH}{H-h}
+            </div>
+
+            <div class="hint-formula">
+                \\delta L=L'-L
+            </div>
+
+            <div class="hint-formula">
+                \\Delta L=\\frac{d}{2}+\\frac{d}{2}
+            </div>
+        `;
+
+        if (window.katex) {
+            box.querySelectorAll(".hint-formula")
+                .forEach(el => {
+                    katex.render(
+                        el.textContent.trim(),
+                        el,
+                        {
+                            displayMode: true,
+                            throwOnError: false
+                        }
+                    );
+                });
+        }
+    };
+
+    const controls = {
+        invH: "H",
+        invh: "h",
+        invEye: "eyeX",
+        invDivision: "division"
+    };
+
+    for (const [id,key] of Object.entries(controls)) {
+        $(id).addEventListener("input",event => {
+            state[key] = Number(event.target.value);
+            resetAnswers();
+            draw();
+        });
+    }
+
+    $("invNext").onclick = () => {
+        state.x1 = 40 + Math.floor(Math.random()*11);
+        state.x2 = state.x1 +
+            20 + Math.floor(Math.random()*41);
+
+        resetAnswers();
+        draw();
+    };
+
+    draw();
+})();
+
+ScienceHubBridge.init();
+</script>
+
+</body>
+</html>
