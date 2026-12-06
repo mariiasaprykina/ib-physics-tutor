@@ -71,7 +71,7 @@ def new_assessment():
 
 def render_header():
 
-    st.html("""
+    st.html(f"""
         <div style="
             background:#202420;
             color:white;
@@ -85,14 +85,14 @@ def render_header():
                 letter-spacing:2px;
                 font-weight:700;
             ">
-                SCIENCEHUB · INDEPENDENT ASSESSMENT
+                SCIENCEHUB · {skill_text("INDEPENDENT ASSESSMENT")}
             </div>
 
             <h2 style="
                 color:white;
                 margin:12px 0;
             ">
-                Length measurement
+                {skill_text("Length measurement")}
             </h2>
 
             <div style="color:#DCE1D5;">
@@ -128,7 +128,7 @@ def render_results(state):
 
             print("Assessment completion error:", error)
 
-            if st.button("Retry saving results"):
+            if st.button(skill_text('Retry saving results')):
                 st.rerun()
 
             return
@@ -156,35 +156,34 @@ def render_results(state):
     c1, c2 = st.columns(2)
 
     c1.metric(
-        "Overall score",
+        skill_text('Overall score'),
         f"{percentage:.1f}%"
     )
 
     c2.metric(
-        "Answer accuracy",
+        skill_text('Answer accuracy'),
         f"{100 * correct / answered:.1f}%"
         if answered else "—"
     )
 
     c1, c2, c3 = st.columns(3)
 
-    c1.metric("Correct", correct)
-    c2.metric("Incorrect", incorrect)
-    c3.metric("Unanswered", unanswered)
+    c1.metric(skill_text('Correct'), correct)
+    c2.metric(skill_text('Incorrect'), incorrect)
+    c3.metric(skill_text('Unanswered'), unanswered)
 
     st.progress(
         answered / total,
-        text=f"{answered} of {total} answered"
+        text=skill_text("{answered} of {total} answered", answered=answered, total=total)
     )
 
     st.caption(
-        "Your results have been saved "
-        "to Student Progress."
+        skill_text('Your results have been saved to Student Progress.')
     )
 
     st.divider()
 
-    st.subheader("Review your answers")
+    st.subheader(skill_text('Review your answers'))
 
     for question, answer in zip(
         questions, answers
@@ -195,33 +194,29 @@ def render_results(state):
         )
 
         with st.expander(
-            f"{icon} {question['question']}"
+            f"{icon} {skill_text(question['question'])}"
         ):
 
-            st.markdown("**Your answer**")
+            st.markdown(skill_text('**Your answer**'))
 
             st.markdown(
-                question["options"][
-                    answer["selected"]
-                ]
+                skill_text(question["options"][answer["selected"]])
             )
 
-            st.markdown("**Correct answer**")
+            st.markdown(skill_text('**Correct answer**'))
 
             st.markdown(
-                question["options"][
-                    question["correct"]
-                ]
+                skill_text(question["options"][question["correct"]])
             )
 
-            st.info(question["explanation"])
+            st.info(skill_text(question["explanation"]))
 
     c1, c2 = st.columns(2)
 
     with c1:
 
         if st.button(
-            "Try again",
+            skill_text('Try again'),
             key="length_assessment_retry",
             width="stretch"
         ):
@@ -232,7 +227,7 @@ def render_results(state):
     with c2:
 
         if st.button(
-            "View my progress",
+            skill_text('View my progress'),
             key="length_assessment_progress",
             type="primary",
             width="stretch"
@@ -264,20 +259,14 @@ def render_length_assessment():
 
         c1, c2, c3 = st.columns(3)
 
-        c1.metric("Questions", total)
-        c2.metric("Competencies", competencies)
-        c3.metric("Hints", "None")
+        c1.metric(skill_text('Questions'), total)
+        c2.metric(skill_text('Competencies'), competencies)
+        c3.metric(skill_text('Hints'), skill_text("None"))
 
-        st.markdown("""
-        Test your understanding of length measurement,
-        scale readings, uncertainty and parallax.
-
-        Feedback will be available after completing
-        the assessment.
-        """)
+        st.markdown(skill_text('Test your understanding of length measurement,\nscale readings, uncertainty and parallax.\n\nFeedback will be available after completing\nthe assessment.'))
 
         if st.button(
-            "Start assessment",
+            skill_text('Start assessment'),
             key="length_assessment_start",
             type="primary",
             width="stretch"
@@ -298,7 +287,7 @@ def render_length_assessment():
 
     st.progress(
         position / total,
-        text=f"{position} of {total} answered"
+        text=skill_text("{answered} of {total} answered", answered=position, total=total)
     )
 
     if (
@@ -318,16 +307,11 @@ def render_length_assessment():
         )
 
         st.write(
-            f"You have answered {position} "
-            f"out of {total} questions. "
-            f"The remaining {total - position} "
-            "questions will be marked as unanswered."
+            skill_text("You have answered {position} out of {total} questions. The remaining {remaining} questions will be marked as unanswered.", position=position, total=total, remaining=total-position)
         )
 
         st.caption(
-            "Only submitted answers will be saved. "
-            "You cannot continue this attempt "
-            "after finishing."
+            skill_text('Only submitted answers will be saved. You cannot continue this attempt after finishing.')
         )
 
         c1, c2 = st.columns(2)
@@ -335,7 +319,7 @@ def render_length_assessment():
         with c1:
 
             if st.button(
-                "Finish and view results",
+                skill_text('Finish and view results'),
                 type="primary",
                 key="confirm_early_finish",
                 width="stretch"
@@ -348,7 +332,7 @@ def render_length_assessment():
         with c2:
 
             if st.button(
-                "Continue assessment",
+                skill_text('Continue assessment'),
                 key="cancel_early_finish",
                 width="stretch"
             ):
@@ -362,21 +346,21 @@ def render_length_assessment():
     question = questions[position]
 
     st.caption(
-        f"QUESTION {position + 1} / {total}"
+        skill_text("QUESTION {number} / {total}", number=position + 1, total=total)
     )
 
     with st.container(border=True):
 
         st.markdown(
-            f"#### {question['question']}"
+            f"#### {skill_text(question['question'])}"
         )
 
         options = question["shuffled_options"]
 
         selected = st.radio(
-            "Select one answer",
+            skill_text('Select one answer'),
             options=[item[0] for item in options],
-            format_func=lambda i: question["options"][i],
+            format_func=lambda i: skill_text(question["options"][i]),
             index=None,
             key=(
                 f"length_answer_"
@@ -386,7 +370,7 @@ def render_length_assessment():
         )
 
         if st.button(
-            "Submit answer",
+            skill_text('Submit answer'),
             key="length_assessment_submit",
             type="primary",
             disabled=selected is None,
@@ -428,7 +412,7 @@ def render_length_assessment():
     st.divider()
 
     if st.button(
-        "Finish test early",
+        skill_text('Finish test early'),
         key="length_assessment_finish_early",
         width="stretch"
     ):
@@ -438,5 +422,5 @@ def render_length_assessment():
         st.rerun()
 
     st.caption(
-        "No hints · Feedback after completion"
+        skill_text('No hints · Feedback after completion')
     )

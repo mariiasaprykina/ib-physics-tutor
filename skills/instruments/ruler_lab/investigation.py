@@ -29,7 +29,7 @@ def render_investigation():
 
     active_key = f"active_investigation_{user_id}"
 
-    st.html("""
+    st.html(f"""
         <div style="
             background:#202420;
             color:white;
@@ -43,13 +43,13 @@ def render_investigation():
                 font-size:12px;
                 letter-spacing:2px;
             ">
-                SCIENCEHUB · GUIDED INVESTIGATION
+                {skill_text('SCIENCEHUB · GUIDED INVESTIGATION')}
             </div>
             <h2 style="color:white;margin:10px 0;">
-                Investigating parallax error
+                {skill_text('Investigating parallax error')}
             </h2>
             <p style="color:#DCE1D5;margin:0;">
-                Plan, investigate, analyse and evaluate.
+                {skill_text('Plan, investigate, analyse and evaluate.')}
             </p>
         </div>
     """)
@@ -63,7 +63,7 @@ def render_investigation():
         return
 
     if st.button(
-        "Start new investigation",
+        skill_text('Start new investigation'),
         key=f"new_investigation_{user_id}",
         type="primary"
     ):
@@ -106,12 +106,12 @@ def render_investigation():
 
         return (
             f"{date} · "
-            f"{row['status'].replace('_', ' ').title()} · "
+            f"{skill_text(row['status'].replace('_', ' ').title())} · "
             f"{item_id[:8]}"
         )
 
     selected_id = st.selectbox(
-        "Open investigation",
+        skill_text('Open investigation'),
         options=options,
         index=options.index(active_id),
         format_func=format_investigation,
@@ -135,18 +135,18 @@ def render_investigation():
 
     readonly = row["status"] == "completed"
 
-    st.markdown("### Stage 1 — Research planning")
+    st.markdown(skill_text('### Stage 1 — Research planning'))
 
-    st.markdown("**Research question**")
+    st.markdown(skill_text('**Research question**'))
 
-    st.info(row["research_question"])
+    st.info(skill_text(row["research_question"]))
 
     with st.form(f"{prefix}_planning"):
 
         hypothesis = st.text_area(
-            "Hypothesis",
+            skill_text('Hypothesis'),
             value=row.get("hypothesis") or "",
-            placeholder="I predict that... because...",
+            placeholder=skill_text('I predict that... because...'),
             height=130,
             disabled=readonly
         )
@@ -158,8 +158,9 @@ def render_investigation():
         dependent = row.get("dependent_variable")
 
         independent = st.selectbox(
-            "Independent variable",
+            skill_text('Independent variable'),
             choices,
+            format_func=skill_text,
             index=(
                 choices.index(independent)
                 if independent in choices else 0
@@ -168,8 +169,9 @@ def render_investigation():
         )
 
         dependent = st.selectbox(
-            "Dependent variable",
+            skill_text('Dependent variable'),
             choices,
+            format_func=skill_text,
             index=(
                 choices.index(dependent)
                 if dependent in choices else 0
@@ -178,8 +180,10 @@ def render_investigation():
         )
 
         controls = st.multiselect(
-            "Controlled variables",
+            skill_text('Controlled variables'),
             VARIABLES,
+            format_func=skill_text,
+            placeholder=skill_text("Choose options"),
             default=[
                 value
                 for value in (
@@ -191,18 +195,17 @@ def render_investigation():
         )
 
         procedure = st.text_area(
-            "Experimental procedure",
+            skill_text('Experimental procedure'),
             value=row.get("procedure") or "",
             placeholder=(
-                "Describe how you will collect "
-                "your experimental data."
+                skill_text('Describe how you will collect your experimental data.')
             ),
             height=180,
             disabled=readonly
         )
 
         submitted = st.form_submit_button(
-            "Save research plan",
+            skill_text('Save research plan'),
             type="primary",
             disabled=readonly
         )
@@ -251,7 +254,7 @@ def render_investigation():
 
     st.progress(
         completed / len(fields),
-        text=f"Research planning: {completed}/5 fields saved"
+        text=skill_text("Research planning: {completed}/5 fields saved", completed=completed)
     )
 
 

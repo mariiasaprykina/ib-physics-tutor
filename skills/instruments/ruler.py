@@ -152,7 +152,7 @@ def render_ruler():
 
     task = st.session_state[key]
 
-    st.html("""
+    st.html(f"""
         <div style="
             background:#202420;
             color:white;
@@ -166,23 +166,23 @@ def render_ruler():
                 letter-spacing:2px;
                 font-weight:700;
             ">
-                SCIENCEHUB · GUIDED PRACTICE
+                SCIENCEHUB · {skill_text("GUIDED PRACTICE")}
             </div>
 
             <h2 style="color:white;margin:12px 0;">
-                Length measurement
+                {skill_text("Length measurement")}
             </h2>
 
             <div style="color:#DCE1D5;">
-                Virtual laboratory · SL & HL
+                {skill_text("Virtual laboratory")} · SL & HL
             </div>
         </div>
     """)
 
     level = st.segmented_control(
-        "Difficulty level",
+        skill_text("Difficulty level"),
         options=[1, 2, 3, 4],
-        format_func=lambda n: f"Level {n}",
+        format_func=lambda n: skill_text("Level {number}", number=n),
         default=task["level"],
         key=f"ruler_level_{user_id}",
         disabled=task["pending"] is not None
@@ -200,18 +200,18 @@ def render_ruler():
 
     session_id = task["session_id"]
 
-    st.subheader(LEVEL_NAMES[level])
+    st.subheader(skill_text(LEVEL_NAMES[level]))
 
     if level < 4:
 
         st.caption(
-            f"Scale division: {task['division']} mm"
+            skill_text("Scale division: {division} mm", division=task["division"])
         )
 
     else:
 
         st.caption(
-            "Determine the scale division yourself."
+            skill_text('Determine the scale division yourself.')
         )
 
     if level >= 3:
@@ -237,8 +237,7 @@ def render_ruler():
     if level == 4:
 
         st.caption(
-            "Give the percentage rounding bound "
-            "to two decimal places."
+            skill_text('Give the percentage rounding bound to two decimal places.')
         )
 
     if not task["solved"]:
@@ -250,14 +249,14 @@ def render_ruler():
             for field, label, expected, competency in fields:
 
                 answers[field] = st.text_input(
-                    label,
-                    placeholder="Enter your answer",
+                    skill_text(label),
+                    placeholder=skill_text('Enter your answer'),
                     key=f"ruler_{session_id}_{field}",
                     disabled=task["pending"] is not None
                 )
 
             submitted = st.form_submit_button(
-                "Check measurements",
+                skill_text('Check measurements'),
                 type="primary",
                 width="stretch",
                 disabled=task["pending"] is not None
@@ -372,7 +371,7 @@ def render_ruler():
                 )
 
                 if st.button(
-                    "Retry saving",
+                    skill_text('Retry saving'),
                     key=f"retry_{session_id}"
                 ):
                     st.rerun()
@@ -393,7 +392,7 @@ def render_ruler():
             st.rerun()
 
         if st.button(
-            "Get a hint",
+            skill_text('Get a hint'),
             key=f"hint_{session_id}",
             width="stretch"
         ):
@@ -402,11 +401,11 @@ def render_ruler():
 
         if task["hint_used"]:
 
-            st.info(LEVEL_HINTS[level])
+            st.info(skill_text(LEVEL_HINTS[level]))
 
     if task["feedback"]:
 
-        st.markdown("#### Measurement results")
+        st.markdown(skill_text('#### Measurement results'))
 
         for field, label, expected, competency in fields:
 
@@ -415,20 +414,20 @@ def render_ruler():
             if result["correct"]:
 
                 st.success(
-                    f"{label}: {result['answer']:g} — Correct"
+                    f"{skill_text(label)}: {result['answer']:g} — {skill_text('Correct')}"
                 )
 
             else:
 
                 st.error(
-                    f"{label}: {result['answer']:g} — Try again"
+                    f"{skill_text(label)}: {result['answer']:g} — {skill_text('Try again')}"
                 )
 
     if task["solved"]:
 
         st.success(skill_text("Measurement completed!"))
 
-        st.markdown("#### Solution")
+        st.markdown(skill_text('#### Solution'))
 
         if level == 4:
 
@@ -475,18 +474,19 @@ def render_ruler():
             )
 
         st.caption(
-            "All lengths and absolute rounding "
-            "bounds are expressed in millimetres."
+            skill_text('All lengths and absolute rounding bounds are expressed in millimetres.')
         )
 
     st.caption(
-        f"Attempts: {task['attempts']} · "
-        f"Hint used: "
-        f"{'Yes' if task['hint_used'] else 'No'}"
+        skill_text(
+            "Attempts: {attempts} · Hint used: {hint}",
+            attempts=task["attempts"],
+            hint=skill_text("Yes" if task["hint_used"] else "No")
+        )
     )
 
     if st.button(
-        "New measurement",
+        skill_text('New measurement'),
         icon=":material/refresh:",
         key=f"new_{session_id}",
         width="stretch"
@@ -499,6 +499,5 @@ def render_ruler():
         st.rerun()
 
     st.caption(
-        "Simulated measurement · "
-        "Not real experimental data."
+        skill_text('Simulated measurement · Not real experimental data.')
     )

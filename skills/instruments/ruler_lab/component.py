@@ -1,3 +1,4 @@
+import json
 from skills.translations import skill_text
 import math
 from pathlib import Path
@@ -30,6 +31,7 @@ def build_frontend():
     ).read_text(encoding="utf-8")
 
     resources = {
+        "/* RULER_LOCALIZATION_JS */": ROOT / "localization.js",
         "/* PHYSICS_JS */": ROOT / "physics.js",
         "/* INSTRUMENT_JS */": ROOT / "instrument.js",
         "/* PRACTICE_JS */": ROOT / "practice.js",
@@ -148,7 +150,20 @@ def render_ruler_instrument(investigation_id=None):
 
     state = st.session_state[key]
 
+    language = st.session_state.get("ui_language", "en")
+
+    if language not in {"en", "sk", "uk", "ru"}:
+        language = "en"
+
+    locale_path = ROOT.parents[1] / "locales" / f"{language}.json"
+
+    translations = json.loads(
+        locale_path.read_text(encoding="utf-8")
+    )
+
     event = component(
+        translations=translations,
+        ui_language=st.session_state.get("ui_language", "en"),
         ack=state["ack"],
         key=f"{key}_component",
         default=None
@@ -257,8 +272,9 @@ def render_ruler_lab(guided_only=False):
         mode = "Guided investigation"
     else:
         mode = st.radio(
-            "Laboratory mode",
+            skill_text('Laboratory mode'),
             ["Free exploration", "Guided investigation"],
+            format_func=skill_text,
             horizontal=True,
             key=mode_key
         )
@@ -266,8 +282,7 @@ def render_ruler_lab(guided_only=False):
     if mode == "Free exploration":
 
         st.caption(
-            "Explore the instrument and change "
-            "its physical parameters freely."
+            skill_text('Explore the instrument and change its physical parameters freely.')
         )
 
         render_ruler_instrument()
@@ -282,7 +297,7 @@ def render_ruler_lab(guided_only=False):
 
     investigation_id = investigation["id"]
 
-    st.markdown("### Stage 2 — Data collection")
+    st.markdown(skill_text('### Stage 2 — Data collection'))
 
     if investigation["status"] == "in_progress":
 
@@ -297,7 +312,7 @@ def render_ruler_lab(guided_only=False):
 
     else:
 
-        st.caption("This investigation is read-only.")
+        st.caption(skill_text('This investigation is read-only.'))
 
     render_research_analysis(investigation)
 
