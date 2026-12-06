@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import math
 from pathlib import Path
 from uuid import uuid4
@@ -286,8 +287,8 @@ def render_ruler_lab(guided_only=False):
     if investigation["status"] == "in_progress":
 
         st.info(
-            "Select Parallax mode. Follow your "
-            "research plan and record observations."
+            skill_text("Select Parallax mode. Follow your "
+            "research plan and record observations.")
         )
 
         render_ruler_instrument(

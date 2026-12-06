@@ -884,6 +884,27 @@ with col2:
 # FEYNMAN PHOTO
 # ==========================================
 
+
+HOME_EXTRA = {
+    "en": ["Theoretical physicist", "Nobel Prize in Physics", "Photo", "Source", "Feynman's blackboard"],
+    "sk": ["Teoretický fyzik", "Nobelova cena za fyziku", "Fotografia", "Zdroj", "Feynmanova tabuľa"],
+    "uk": ["Фізик-теоретик", "Нобелівська премія з фізики", "Фото", "Джерело", "Дошка Фейнмана"],
+    "ru": ["Физик-теоретик", "Нобелевская премия по физике", "Фото", "Источник", "Доска Фейнмана"],
+    "cs": ["Teoretický fyzik", "Nobelova cena za fyziku", "Fotografie", "Zdroj", "Feynmanova tabule"],
+    "de": ["Theoretischer Physiker", "Nobelpreis für Physik", "Foto", "Quelle", "Feynmans Tafel"],
+    "fr": ["Physicien théoricien", "Prix Nobel de physique", "Photo", "Source", "Tableau de Feynman"],
+    "es": ["Físico teórico", "Premio Nobel de Física", "Foto", "Fuente", "Pizarra de Feynman"],
+    "it": ["Fisico teorico", "Premio Nobel per la fisica", "Foto", "Fonte", "Lavagna di Feynman"],
+    "pl": ["Fizyk teoretyczny", "Nagroda Nobla w dziedzinie fizyki", "Zdjęcie", "Źródło", "Tablica Feynmana"],
+    "hu": ["Elméleti fizikus", "Fizikai Nobel-díj", "Fotó", "Forrás", "Feynman táblája"],
+    "pt": ["Físico teórico", "Prémio Nobel da Física", "Fotografia", "Fonte", "Quadro de Feynman"],
+    "zh": ["理论物理学家", "诺贝尔物理学奖", "照片", "来源", "费曼的黑板"],
+    "ja": ["理論物理学者", "ノーベル物理学賞", "写真", "出典", "ファインマンの黒板"],
+    "ar": ["فيزيائي نظري", "جائزة نوبل في الفيزياء", "صورة", "المصدر", "سبورة فاينمان"],
+}
+
+E = HOME_EXTRA.get(language, HOME_EXTRA["en"])
+
 photo_path = (
     Path(__file__).resolve().parents[1]
     / "assets"
@@ -908,14 +929,14 @@ if photo_path.is_file():
 
         <div class="quote-credit">
 
-            Photo: Caltech, circa 1960.
+            {escape(E[2])}: Caltech, c. 1960.
 
             <a href="https://commons.wikimedia.org/wiki/File:Richard_Feynman_circa_1960.jpg"
                target="_blank"
                rel="noopener noreferrer"
                style="color: #C6F432;">
 
-                Source
+                {escape(E[3])}
 
             </a>
 
@@ -988,9 +1009,9 @@ st.html(f"""
 
             <div class="quote-bio">
 
-                Theoretical physicist · 1918–1988
+                {escape(E[0])} · 1918–1988
                 <br>
-                Nobel Prize in Physics, 1965
+                {escape(E[1])}, 1965
 
             </div>
 
@@ -1000,7 +1021,7 @@ st.html(f"""
                 margin-top: 16px;
             ">
 
-                Source: Feynman's blackboard, 1988.
+                {escape(E[3])}: {escape(E[4])}, 1988.
 
             </div>
 

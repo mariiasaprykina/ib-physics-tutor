@@ -73,7 +73,21 @@ def render_support_dashboard():
         .sort_index()
     )
 
-    st.bar_chart(distribution)
+    distribution_chart = (
+        distribution.rename_axis(
+            skill_text("Support level")
+        )
+        .reset_index(
+            name=skill_text("Number of requests")
+        )
+    )
+
+    st.bar_chart(
+        distribution_chart,
+        x=skill_text("Support level"),
+        y=skill_text("Number of requests"),
+        color="#A3D62E"
+    )
 
     selected_skill = st.selectbox(
         skill_text("Select skill"),
@@ -99,10 +113,18 @@ def render_support_dashboard():
         "### " + skill_text("Support trajectory")
     )
 
+    trajectory_chart = trajectory.rename(
+        columns={
+            "request_number": skill_text("Request number"),
+            "support_level": skill_text("Support level")
+        }
+    )
+
     st.line_chart(
-        trajectory,
-        x="request_number",
-        y="support_level"
+        trajectory_chart,
+        x=skill_text("Request number"),
+        y=skill_text("Support level"),
+        color="#A3D62E"
     )
 
     st.caption(

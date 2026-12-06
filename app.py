@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 
 import streamlit as st
 
@@ -116,7 +117,7 @@ try:
 
 except Exception as e:
 
-    st.error("Could not load student profile.")
+    st.error(skill_text("Could not load student profile."))
 
     print(
         f"PROFILE ERROR: {type(e).__name__}: {e}",
@@ -209,10 +210,10 @@ with st.sidebar:
 
     st.divider()
 
-    st.caption("Student account")
+    st.caption(skill_text("Student account"))
 
     st.radio(
-        "IB Physics level",
+        skill_text("IB Physics level"),
         ["SL", "HL"],
         key="physics_level",
         horizontal=True,
@@ -301,7 +302,8 @@ pages = [
     
 st.Page(
     "pages/question_bank.py",
-    title="Question Bank",
+    title=t("question_bank"),
+    url_path="question_bank",
     icon=":material/quiz:"
 ),
 ]
@@ -315,11 +317,29 @@ st.Page(
 pages.append(
     st.Page(
         "pages/skill.py",
-        title="Skill",
+        title=t("skill"),
         icon=":material/school:",
         url_path="skill",
     )
 )
 
-st.navigation(pages).run()
 
+pages.append(
+    st.Page(
+        "pages/pendulum_lab.py",
+        title=t("virtual_laboratories"),
+        icon=":material/science:",
+        url_path="laboratories",
+    )
+)
+
+pages.append(
+    st.Page(
+        "pages/graph_analysis.py",
+        title=t("graph_analysis"),
+        icon=":material/show_chart:",
+        url_path="graph-analysis",
+    )
+)
+
+st.navigation(pages).run()

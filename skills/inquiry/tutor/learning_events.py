@@ -16,7 +16,10 @@ def record_quick_check_result(
     hint_used=False
 ):
 
-    if not skill_id.startswith("I1."):
+    if not (
+        skill_id.startswith("I1.")
+        or skill_id == "T3.27"
+    ):
         return None
 
     if is_correct and hint_used:

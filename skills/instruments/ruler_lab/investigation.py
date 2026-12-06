@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import streamlit as st
 
 from skills.instruments.ruler_lab.investigation_repository import (
@@ -57,7 +58,7 @@ def render_investigation():
         investigations = get_investigations()
 
     except Exception as exc:
-        st.error("Could not load investigations.")
+        st.error(skill_text("Could not load investigations."))
         print("Investigation error:", exc)
         return
 
@@ -73,14 +74,14 @@ def render_investigation():
             st.rerun()
 
         except Exception as exc:
-            st.error("Could not create investigation.")
+            st.error(skill_text("Could not create investigation."))
             print("Investigation error:", exc)
 
     if not investigations:
 
         st.info(
-            "Start an investigation to practise "
-            "scientific inquiry skills."
+            skill_text("Start an investigation to practise "
+            "scientific inquiry skills.")
         )
 
         return
@@ -123,7 +124,7 @@ def render_investigation():
         row = get_investigation(selected_id)
 
     except Exception as exc:
-        st.error("Could not open investigation.")
+        st.error(skill_text("Could not open investigation."))
         print("Investigation error:", exc)
         return
 
@@ -231,11 +232,11 @@ def render_investigation():
                 values
             )
 
-            st.success("Research plan saved.")
+            st.success(skill_text("Research plan saved."))
 
         except Exception as exc:
 
-            st.error("Could not save research plan.")
+            st.error(skill_text("Could not save research plan."))
             print("Investigation error:", exc)
 
     fields = [

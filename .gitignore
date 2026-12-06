@@ -3,3 +3,55 @@
 __pycache__/
 *.pycknowledge/openstax/*.pdf
 knowledge/openstax/*.pdf
+
+# Local development backups
+*.backup
+*.backup_*
+*.bak
+*_backup.py
+*_backup.json
+*_backup/
+backups/
+localization_modules.txt
+
+# Python generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Temporary files
+*.tmp
+
+# Local credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Development backups
+*.backup
+*.backup_*
+*.bak
+*_backup.py
+*_backup.json
+backups/
+
+# Temporary files
+*.tmp
+*_review.json
+*_audit.txt
+
+# Local credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Development environments
+.venv/
+node_modules/

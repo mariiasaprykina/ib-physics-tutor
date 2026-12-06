@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import pandas as pd
 import streamlit as st
 import altair as alt
@@ -105,8 +106,8 @@ def render_notebook(skill_id="T1.01"):
         print("Notebook error:", str(exc))
 
         st.error(
-            "Experimental observations "
-            "could not be loaded."
+            skill_text("Experimental observations "
+            "could not be loaded.")
         )
 
         return
@@ -116,9 +117,9 @@ def render_notebook(skill_id="T1.01"):
     if df.empty:
 
         st.info(
-            "No observations yet. "
+            skill_text("No observations yet. "
             "Use Record observation in the "
-            "virtual laboratory above."
+            "virtual laboratory above.")
         )
 
         return
@@ -163,7 +164,7 @@ def render_notebook(skill_id="T1.01"):
 
     if not versions:
 
-        st.info("No observations in this mode.")
+        st.info(skill_text("No observations in this mode."))
 
         return
 
@@ -198,7 +199,7 @@ def render_notebook(skill_id="T1.01"):
 
     if filtered.empty:
 
-        st.info("No matching observations.")
+        st.info(skill_text("No matching observations."))
 
         return
 
@@ -278,7 +279,7 @@ def render_graph(df):
     if len(numeric_columns) < 2:
 
         st.info(
-            "Not enough numerical variables."
+            skill_text("Not enough numerical variables.")
         )
 
         return
@@ -312,7 +313,7 @@ def render_graph(df):
     if x == y:
 
         st.warning(
-            "Choose two different variables."
+            skill_text("Choose two different variables.")
         )
 
         return
@@ -333,7 +334,7 @@ def render_graph(df):
     if plot_data.empty:
 
         st.info(
-            "No valid numerical observations."
+            skill_text("No valid numerical observations.")
         )
 
         return
@@ -410,8 +411,8 @@ def render_graph(df):
     if plot_data[x].nunique() < 2:
 
         st.warning(
-            "Change the independent variable "
-            "and record more observations."
+            skill_text("Change the independent variable "
+            "and record more observations.")
         )
 
     controls = [
@@ -444,8 +445,8 @@ def render_graph(df):
     if plot_data["Mode"].nunique() > 1:
 
         st.warning(
-            "The graph combines different "
-            "experiment modes."
+            skill_text("The graph combines different "
+            "experiment modes.")
         )
 
     st.caption(

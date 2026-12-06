@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import streamlit as st
 
 from skills.instruments.ruler_lab.investigation_repository import (
@@ -16,7 +17,7 @@ def render_question_practice():
     user_id = st.session_state.get("user_id")
 
     if not user_id:
-        st.warning("Please sign in.")
+        st.warning(skill_text("Please sign in."))
         return
 
     prefix = f"rq_practice_{user_id}"
@@ -32,7 +33,7 @@ def render_question_practice():
         investigations = get_investigations()
 
     except Exception as exc:
-        st.error("Could not load investigations.")
+        st.error(skill_text("Could not load investigations."))
         print(type(exc).__name__)
         return
 
@@ -52,14 +53,14 @@ def render_question_practice():
             st.rerun()
 
         except Exception as exc:
-            st.error("Could not start practice.")
+            st.error(skill_text("Could not start practice."))
             print(type(exc).__name__)
 
     if not investigations:
 
         st.info(
-            "Start a new practice to formulate "
-            "your first research question."
+            skill_text("Start a new practice to formulate "
+            "your first research question.")
         )
 
         return
@@ -95,7 +96,7 @@ def render_question_practice():
 
     except Exception as exc:
 
-        st.error("Could not open practice.")
+        st.error(skill_text("Could not open practice."))
         print(type(exc).__name__)
         return
 

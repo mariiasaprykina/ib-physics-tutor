@@ -1,0 +1,1117 @@
+{
+  "Centripetal force": {
+    "sk": "Dostredivá sila",
+    "uk": "Доцентрова сила",
+    "ru": "Центростремительная сила"
+  },
+  "Centrifugal force": {
+    "sk": "Odstredivá sila",
+    "uk": "Відцентрова сила",
+    "ru": "Центробежная сила"
+  },
+  "Displacement": {
+    "sk": "Posunutie",
+    "uk": "Переміщення",
+    "ru": "Перемещение"
+  },
+  "Distance travelled": {
+    "sk": "Prejdená dráha",
+    "uk": "Пройдений шлях",
+    "ru": "Пройденный путь"
+  },
+  "Speed": {
+    "sk": "Veľkosť rýchlosti",
+    "uk": "Модуль швидкості",
+    "ru": "Модуль скорости"
+  },
+  "Velocity": {
+    "sk": "Rýchlosť",
+    "uk": "Швидкість",
+    "ru": "Скорость"
+  },
+  "Acceleration": {
+    "sk": "Zrýchlenie",
+    "uk": "Прискорення",
+    "ru": "Ускорение"
+  },
+  "Gravitational acceleration": {
+    "sk": "Tiažové zrýchlenie",
+    "uk": "Прискорення вільного падіння",
+    "ru": "Ускорение свободного падения"
+  },
+  "Momentum": {
+    "sk": "Hybnosť",
+    "uk": "Імпульс тіла",
+    "ru": "Импульс тела"
+  },
+  "Impulse": {
+    "sk": "Impulz sily",
+    "uk": "Імпульс сили",
+    "ru": "Импульс силы"
+  },
+  "Torque": {
+    "sk": "Moment sily",
+    "uk": "Момент сили",
+    "ru": "Момент силы"
+  },
+  "Moment of inertia": {
+    "sk": "Moment zotrvačnosti",
+    "uk": "Момент інерції",
+    "ru": "Момент инерции"
+  },
+  "Angular velocity": {
+    "sk": "Uhlová rýchlosť",
+    "uk": "Кутова швидкість",
+    "ru": "Угловая скорость"
+  },
+  "Angular acceleration": {
+    "sk": "Uhlové zrýchlenie",
+    "uk": "Кутове прискорення",
+    "ru": "Угловое ускорение"
+  },
+  "Resultant force": {
+    "sk": "Výslednica síl",
+    "uk": "Рівнодійна сил",
+    "ru": "Равнодействующая сил"
+  },
+  "Friction": {
+    "sk": "Trenie",
+    "uk": "Тертя",
+    "ru": "Трение"
+  },
+  "Frictional force": {
+    "sk": "Trecia sila",
+    "uk": "Сила тертя",
+    "ru": "Сила трения"
+  },
+  "Kinetic energy": {
+    "sk": "Kinetická energia",
+    "uk": "Кінетична енергія",
+    "ru": "Кинетическая энергия"
+  },
+  "Potential energy": {
+    "sk": "Potenciálna energia",
+    "uk": "Потенціальна енергія",
+    "ru": "Потенциальная энергия"
+  },
+  "Power": {
+    "sk": "Výkon",
+    "uk": "Потужність",
+    "ru": "Мощность"
+  },
+  "Efficiency": {
+    "sk": "Účinnosť",
+    "uk": "Коефіцієнт корисної дії",
+    "ru": "Коэффициент полезного действия"
+  },
+  "Independent variable": {
+    "sk": "Nezávislá premenná",
+    "uk": "Незалежна змінна",
+    "ru": "Независимая переменная"
+  },
+  "Dependent variable": {
+    "sk": "Závislá premenná",
+    "uk": "Залежна змінна",
+    "ru": "Зависимая переменная"
+  },
+  "Controlled variables": {
+    "sk": "Kontrolované premenné",
+    "uk": "Контрольовані змінні",
+    "ru": "Контролируемые переменные"
+  },
+  "Measurement uncertainty": {
+    "sk": "Neistota merania",
+    "uk": "Невизначеність вимірювання",
+    "ru": "Неопределённость измерения"
+  },
+  "Absolute uncertainty": {
+    "sk": "Absolútna neistota",
+    "uk": "Абсолютна невизначеність",
+    "ru": "Абсолютная неопределённость"
+  },
+  "Relative uncertainty": {
+    "sk": "Relatívna neistota",
+    "uk": "Відносна невизначеність",
+    "ru": "Относительная неопределённость"
+  },
+  "Systematic error": {
+    "sk": "Systematická chyba",
+    "uk": "Систематична похибка",
+    "ru": "Систематическая погрешность"
+  },
+  "Random error": {
+    "sk": "Náhodná chyba",
+    "uk": "Випадкова похибка",
+    "ru": "Случайная погрешность"
+  },
+  "Linearisation": {
+    "sk": "Linearizácia",
+    "uk": "Лінеаризація",
+    "ru": "Линеаризация"
+  },
+  "Gradient": {
+    "sk": "Smernica",
+    "uk": "Кутовий коефіцієнт",
+    "ru": "Угловой коэффициент"
+  },
+  "Intercept": {
+    "sk": "Absolútny člen",
+    "uk": "Вільний член",
+    "ru": "Свободный член"
+  },
+  "Linear regression": {
+    "sk": "Lineárna regresia",
+    "uk": "Лінійна регресія",
+    "ru": "Линейная регрессия"
+  },
+  "Significant figures": {
+    "sk": "Platné číslice",
+    "uk": "Значущі цифри",
+    "ru": "Значащие цифры"
+  },
+  "Dimensional analysis": {
+    "sk": "Rozmerová analýza",
+    "uk": "Аналіз розмірностей",
+    "ru": "Анализ размерностей"
+  },
+  "Resistivity": {
+    "sk": "Merný elektrický odpor",
+    "uk": "Питомий електричний опір",
+    "ru": "Удельное электрическое сопротивление"
+  },
+  "Capacitance": {
+    "sk": "Elektrická kapacita",
+    "uk": "Електроємність",
+    "ru": "Электроёмкость"
+  },
+  "Radioactive decay": {
+    "sk": "Rádioaktívny rozpad",
+    "uk": "Радіоактивний розпад",
+    "ru": "Радиоактивный распад"
+  },
+  "Half-life": {
+    "sk": "Polčas premeny",
+    "uk": "Період напіврозпаду",
+    "ru": "Период полураспада"
+  },
+  "Temperature": {
+    "sk": "Teplota",
+    "uk": "Температура",
+    "ru": "Температура"
+  },
+  "Heat": {
+    "sk": "Teplo",
+    "uk": "Кількість теплоти",
+    "ru": "Количество теплоты"
+  },
+  "Internal energy": {
+    "sk": "Vnútorná energia",
+    "uk": "Внутрішня енергія",
+    "ru": "Внутренняя энергия"
+  },
+  "Thermal equilibrium": {
+    "sk": "Tepelná rovnováha",
+    "uk": "Теплова рівновага",
+    "ru": "Тепловое равновесие"
+  },
+  "Specific heat capacity": {
+    "sk": "Merná tepelná kapacita",
+    "uk": "Питома теплоємність",
+    "ru": "Удельная теплоёмкость"
+  },
+  "Heat capacity": {
+    "sk": "Tepelná kapacita",
+    "uk": "Теплоємність",
+    "ru": "Теплоёмкость"
+  },
+  "Specific latent heat of fusion": {
+    "sk": "Merné skupenské teplo topenia",
+    "uk": "Питома теплота плавлення",
+    "ru": "Удельная теплота плавления"
+  },
+  "Specific latent heat of vaporisation": {
+    "sk": "Merné skupenské teplo vyparovania",
+    "uk": "Питома теплота пароутворення",
+    "ru": "Удельная теплота парообразования"
+  },
+  "Melting": {
+    "sk": "Topenie",
+    "uk": "Плавлення",
+    "ru": "Плавление"
+  },
+  "Freezing": {
+    "sk": "Tuhnutie",
+    "uk": "Кристалізація",
+    "ru": "Кристаллизация"
+  },
+  "Evaporation": {
+    "sk": "Vyparovanie",
+    "uk": "Випаровування",
+    "ru": "Испарение"
+  },
+  "Condensation": {
+    "sk": "Kondenzácia",
+    "uk": "Конденсація",
+    "ru": "Конденсация"
+  },
+  "Sublimation": {
+    "sk": "Sublimácia",
+    "uk": "Сублімація",
+    "ru": "Сублимация"
+  },
+  "Thermal conduction": {
+    "sk": "Vedenie tepla",
+    "uk": "Теплопровідність",
+    "ru": "Теплопроводность"
+  },
+  "Convection": {
+    "sk": "Prúdenie",
+    "uk": "Конвекція",
+    "ru": "Конвекция"
+  },
+  "Thermal radiation": {
+    "sk": "Tepelné žiarenie",
+    "uk": "Теплове випромінювання",
+    "ru": "Тепловое излучение"
+  },
+  "Ideal gas": {
+    "sk": "Ideálny plyn",
+    "uk": "Ідеальний газ",
+    "ru": "Идеальный газ"
+  },
+  "Pressure": {
+    "sk": "Tlak",
+    "uk": "Тиск",
+    "ru": "Давление"
+  },
+  "Amount of substance": {
+    "sk": "Látkové množstvo",
+    "uk": "Кількість речовини",
+    "ru": "Количество вещества"
+  },
+  "Molar mass": {
+    "sk": "Molárna hmotnosť",
+    "uk": "Молярна маса",
+    "ru": "Молярная масса"
+  },
+  "Avogadro constant": {
+    "sk": "Avogadrova konštanta",
+    "uk": "Стала Авогадро",
+    "ru": "Постоянная Авогадро"
+  },
+  "Boltzmann constant": {
+    "sk": "Boltzmannova konštanta",
+    "uk": "Стала Больцмана",
+    "ru": "Постоянная Больцмана"
+  },
+  "Ideal gas equation": {
+    "sk": "Stavová rovnica ideálneho plynu",
+    "uk": "Рівняння стану ідеального газу",
+    "ru": "Уравнение состояния идеального газа"
+  },
+  "Isothermal process": {
+    "sk": "Izotermický dej",
+    "uk": "Ізотермічний процес",
+    "ru": "Изотермический процесс"
+  },
+  "Isobaric process": {
+    "sk": "Izobarický dej",
+    "uk": "Ізобарний процес",
+    "ru": "Изобарный процесс"
+  },
+  "Isochoric process": {
+    "sk": "Izochorický dej",
+    "uk": "Ізохорний процес",
+    "ru": "Изохорный процесс"
+  },
+  "Adiabatic process": {
+    "sk": "Adiabatický dej",
+    "uk": "Адіабатний процес",
+    "ru": "Адиабатный процесс"
+  },
+  "Entropy": {
+    "sk": "Entropia",
+    "uk": "Ентропія",
+    "ru": "Энтропия"
+  },
+  "Heat engine": {
+    "sk": "Tepelný stroj",
+    "uk": "Тепловий двигун",
+    "ru": "Тепловой двигатель"
+  },
+  "Black body": {
+    "sk": "Absolútne čierne teleso",
+    "uk": "Абсолютно чорне тіло",
+    "ru": "Абсолютно чёрное тело"
+  },
+  "Emissivity": {
+    "sk": "Emisivita",
+    "uk": "Коефіцієнт випромінювання",
+    "ru": "Коэффициент излучения"
+  },
+  "Oscillation": {
+    "sk": "Kmitanie",
+    "uk": "Коливання",
+    "ru": "Колебание"
+  },
+  "Simple harmonic motion": {
+    "sk": "Harmonické kmitanie",
+    "uk": "Гармонічні коливання",
+    "ru": "Гармонические колебания"
+  },
+  "Amplitude": {
+    "sk": "Amplitúda",
+    "uk": "Амплітуда",
+    "ru": "Амплитуда"
+  },
+  "Period": {
+    "sk": "Perióda",
+    "uk": "Період",
+    "ru": "Период"
+  },
+  "Frequency": {
+    "sk": "Frekvencia",
+    "uk": "Частота",
+    "ru": "Частота"
+  },
+  "Angular frequency": {
+    "sk": "Uhlová frekvencia",
+    "uk": "Циклічна частота",
+    "ru": "Циклическая частота"
+  },
+  "Phase": {
+    "sk": "Fáza",
+    "uk": "Фаза",
+    "ru": "Фаза"
+  },
+  "Phase difference": {
+    "sk": "Fázový rozdiel",
+    "uk": "Різниця фаз",
+    "ru": "Разность фаз"
+  },
+  "Equilibrium position": {
+    "sk": "Rovnovážna poloha",
+    "uk": "Положення рівноваги",
+    "ru": "Положение равновесия"
+  },
+  "Restoring force": {
+    "sk": "Vratná sila",
+    "uk": "Повертальна сила",
+    "ru": "Возвращающая сила"
+  },
+  "Spring constant": {
+    "sk": "Tuhosť pružiny",
+    "uk": "Жорсткість пружини",
+    "ru": "Жёсткость пружины"
+  },
+  "Simple pendulum": {
+    "sk": "Matematické kyvadlo",
+    "uk": "Математичний маятник",
+    "ru": "Математический маятник"
+  },
+  "Damped oscillations": {
+    "sk": "Tlmené kmitanie",
+    "uk": "Затухаючі коливання",
+    "ru": "Затухающие колебания"
+  },
+  "Forced oscillations": {
+    "sk": "Nútené kmitanie",
+    "uk": "Вимушені коливання",
+    "ru": "Вынужденные колебания"
+  },
+  "Resonance": {
+    "sk": "Rezonancia",
+    "uk": "Резонанс",
+    "ru": "Резонанс"
+  },
+  "Natural frequency": {
+    "sk": "Vlastná frekvencia",
+    "uk": "Власна частота",
+    "ru": "Собственная частота"
+  },
+  "Mechanical wave": {
+    "sk": "Mechanické vlnenie",
+    "uk": "Механічна хвиля",
+    "ru": "Механическая волна"
+  },
+  "Transverse wave": {
+    "sk": "Priečne vlnenie",
+    "uk": "Поперечна хвиля",
+    "ru": "Поперечная волна"
+  },
+  "Longitudinal wave": {
+    "sk": "Pozdĺžne vlnenie",
+    "uk": "Поздовжня хвиля",
+    "ru": "Продольная волна"
+  },
+  "Wavelength": {
+    "sk": "Vlnová dĺžka",
+    "uk": "Довжина хвилі",
+    "ru": "Длина волны"
+  },
+  "Wave speed": {
+    "sk": "Rýchlosť šírenia vlnenia",
+    "uk": "Швидкість поширення хвилі",
+    "ru": "Скорость распространения волны"
+  },
+  "Wavefront": {
+    "sk": "Vlnoplocha",
+    "uk": "Хвильовий фронт",
+    "ru": "Волновой фронт"
+  },
+  "Superposition": {
+    "sk": "Superpozícia",
+    "uk": "Суперпозиція",
+    "ru": "Суперпозиция"
+  },
+  "Interference": {
+    "sk": "Interferencia",
+    "uk": "Інтерференція",
+    "ru": "Интерференция"
+  },
+  "Constructive interference": {
+    "sk": "Konštruktívna interferencia",
+    "uk": "Конструктивна інтерференція",
+    "ru": "Конструктивная интерференция"
+  },
+  "Destructive interference": {
+    "sk": "Deštruktívna interferencia",
+    "uk": "Деструктивна інтерференція",
+    "ru": "Деструктивная интерференция"
+  },
+  "Diffraction": {
+    "sk": "Ohyb vlnenia",
+    "uk": "Дифракція",
+    "ru": "Дифракция"
+  },
+  "Standing wave": {
+    "sk": "Stojaté vlnenie",
+    "uk": "Стояча хвиля",
+    "ru": "Стоячая волна"
+  },
+  "Node": {
+    "sk": "Uzol",
+    "uk": "Вузол",
+    "ru": "Узел"
+  },
+  "Antinode": {
+    "sk": "Kmitňa",
+    "uk": "Пучність",
+    "ru": "Пучность"
+  },
+  "Fundamental frequency": {
+    "sk": "Základná frekvencia",
+    "uk": "Основна частота",
+    "ru": "Основная частота"
+  },
+  "Doppler effect": {
+    "sk": "Dopplerov jav",
+    "uk": "Ефект Доплера",
+    "ru": "Эффект Доплера"
+  },
+  "Reflection": {
+    "sk": "Odraz",
+    "uk": "Відбивання",
+    "ru": "Отражение"
+  },
+  "Refraction": {
+    "sk": "Lom",
+    "uk": "Заломлення",
+    "ru": "Преломление"
+  },
+  "Refractive index": {
+    "sk": "Index lomu",
+    "uk": "Показник заломлення",
+    "ru": "Показатель преломления"
+  },
+  "Angle of incidence": {
+    "sk": "Uhol dopadu",
+    "uk": "Кут падіння",
+    "ru": "Угол падения"
+  },
+  "Angle of refraction": {
+    "sk": "Uhol lomu",
+    "uk": "Кут заломлення",
+    "ru": "Угол преломления"
+  },
+  "Critical angle": {
+    "sk": "Medzný uhol",
+    "uk": "Граничний кут",
+    "ru": "Предельный угол"
+  },
+  "Total internal reflection": {
+    "sk": "Úplný odraz",
+    "uk": "Повне внутрішнє відбивання",
+    "ru": "Полное внутреннее отражение"
+  },
+  "Polarisation": {
+    "sk": "Polarizácia",
+    "uk": "Поляризація",
+    "ru": "Поляризация"
+  },
+  "Coherent sources": {
+    "sk": "Koherentné zdroje",
+    "uk": "Когерентні джерела",
+    "ru": "Когерентные источники"
+  },
+  "Path difference": {
+    "sk": "Dráhový rozdiel",
+    "uk": "Різниця ходу",
+    "ru": "Разность хода"
+  },
+  "Diffraction grating": {
+    "sk": "Difrakčná mriežka",
+    "uk": "Дифракційна ґратка",
+    "ru": "Дифракционная решётка"
+  },
+  "Electromagnetic wave": {
+    "sk": "Elektromagnetická vlna",
+    "uk": "Електромагнітна хвиля",
+    "ru": "Электромагнитная волна"
+  },
+  "Electromagnetic spectrum": {
+    "sk": "Elektromagnetické spektrum",
+    "uk": "Електромагнітний спектр",
+    "ru": "Электромагнитный спектр"
+  },
+  "Gravitational field": {
+    "sk": "Gravitačné pole",
+    "uk": "Гравітаційне поле",
+    "ru": "Гравитационное поле"
+  },
+  "Gravitational field strength": {
+    "sk": "Intenzita gravitačného poľa",
+    "uk": "Напруженість гравітаційного поля",
+    "ru": "Напряжённость гравитационного поля"
+  },
+  "Gravitational potential": {
+    "sk": "Gravitačný potenciál",
+    "uk": "Гравітаційний потенціал",
+    "ru": "Гравитационный потенциал"
+  },
+  "Gravitational potential energy": {
+    "sk": "Gravitačná potenciálna energia",
+    "uk": "Потенціальна енергія гравітаційної взаємодії",
+    "ru": "Потенциальная энергия гравитационного взаимодействия"
+  },
+  "Gravitational constant": {
+    "sk": "Gravitačná konštanta",
+    "uk": "Гравітаційна стала",
+    "ru": "Гравитационная постоянная"
+  },
+  "Escape velocity": {
+    "sk": "Úniková rýchlosť",
+    "uk": "Друга космічна швидкість",
+    "ru": "Вторая космическая скорость"
+  },
+  "Orbital velocity": {
+    "sk": "Obežná rýchlosť",
+    "uk": "Орбітальна швидкість",
+    "ru": "Орбитальная скорость"
+  },
+  "Electric charge": {
+    "sk": "Elektrický náboj",
+    "uk": "Електричний заряд",
+    "ru": "Электрический заряд"
+  },
+  "Elementary charge": {
+    "sk": "Elementárny náboj",
+    "uk": "Елементарний заряд",
+    "ru": "Элементарный заряд"
+  },
+  "Electric field": {
+    "sk": "Elektrické pole",
+    "uk": "Електричне поле",
+    "ru": "Электрическое поле"
+  },
+  "Electric field strength": {
+    "sk": "Intenzita elektrického poľa",
+    "uk": "Напруженість електричного поля",
+    "ru": "Напряжённость электрического поля"
+  },
+  "Electric potential": {
+    "sk": "Elektrický potenciál",
+    "uk": "Електричний потенціал",
+    "ru": "Электрический потенциал"
+  },
+  "Potential difference": {
+    "sk": "Rozdiel potenciálov",
+    "uk": "Різниця потенціалів",
+    "ru": "Разность потенциалов"
+  },
+  "Equipotential surface": {
+    "sk": "Ekvipotenciálna plocha",
+    "uk": "Еквіпотенціальна поверхня",
+    "ru": "Эквипотенциальная поверхность"
+  },
+  "Electric field lines": {
+    "sk": "Siločiary elektrického poľa",
+    "uk": "Силові лінії електричного поля",
+    "ru": "Силовые линии электрического поля"
+  },
+  "Electrostatic force": {
+    "sk": "Elektrostatická sila",
+    "uk": "Електростатична сила",
+    "ru": "Электростатическая сила"
+  },
+  "Electric current": {
+    "sk": "Elektrický prúd",
+    "uk": "Електричний струм",
+    "ru": "Электрический ток"
+  },
+  "Current density": {
+    "sk": "Hustota elektrického prúdu",
+    "uk": "Густина електричного струму",
+    "ru": "Плотность электрического тока"
+  },
+  "Voltage": {
+    "sk": "Elektrické napätie",
+    "uk": "Електрична напруга",
+    "ru": "Электрическое напряжение"
+  },
+  "Electrical resistance": {
+    "sk": "Elektrický odpor",
+    "uk": "Електричний опір",
+    "ru": "Электрическое сопротивление"
+  },
+  "Electrical conductivity": {
+    "sk": "Elektrická vodivosť",
+    "uk": "Питома електропровідність",
+    "ru": "Удельная электропроводность"
+  },
+  "Electromotive force": {
+    "sk": "Elektromotorické napätie",
+    "uk": "Електрорушійна сила",
+    "ru": "Электродвижущая сила"
+  },
+  "Internal resistance": {
+    "sk": "Vnútorný odpor",
+    "uk": "Внутрішній опір",
+    "ru": "Внутреннее сопротивление"
+  },
+  "Terminal potential difference": {
+    "sk": "Svorkové napätie",
+    "uk": "Напруга на клемах",
+    "ru": "Напряжение на клеммах"
+  },
+  "Series connection": {
+    "sk": "Sériové zapojenie",
+    "uk": "Послідовне з'єднання",
+    "ru": "Последовательное соединение"
+  },
+  "Parallel connection": {
+    "sk": "Paralelné zapojenie",
+    "uk": "Паралельне з'єднання",
+    "ru": "Параллельное соединение"
+  },
+  "Direct current": {
+    "sk": "Jednosmerný prúd",
+    "uk": "Постійний струм",
+    "ru": "Постоянный ток"
+  },
+  "Alternating current": {
+    "sk": "Striedavý prúd",
+    "uk": "Змінний струм",
+    "ru": "Переменный ток"
+  },
+  "Electrical power": {
+    "sk": "Elektrický výkon",
+    "uk": "Електрична потужність",
+    "ru": "Электрическая мощность"
+  },
+  "Capacitor": {
+    "sk": "Kondenzátor",
+    "uk": "Конденсатор",
+    "ru": "Конденсатор"
+  },
+  "Dielectric": {
+    "sk": "Dielektrikum",
+    "uk": "Діелектрик",
+    "ru": "Диэлектрик"
+  },
+  "Time constant": {
+    "sk": "Časová konštanta",
+    "uk": "Стала часу",
+    "ru": "Постоянная времени"
+  },
+  "Magnetic field": {
+    "sk": "Magnetické pole",
+    "uk": "Магнітне поле",
+    "ru": "Магнитное поле"
+  },
+  "Magnetic flux density": {
+    "sk": "Magnetická indukcia",
+    "uk": "Магнітна індукція",
+    "ru": "Магнитная индукция"
+  },
+  "Magnetic field strength": {
+    "sk": "Intenzita magnetického poľa",
+    "uk": "Напруженість магнітного поля",
+    "ru": "Напряжённость магнитного поля"
+  },
+  "Magnetic flux": {
+    "sk": "Magnetický indukčný tok",
+    "uk": "Магнітний потік",
+    "ru": "Магнитный поток"
+  },
+  "Magnetic force": {
+    "sk": "Magnetická sila",
+    "uk": "Магнітна сила",
+    "ru": "Магнитная сила"
+  },
+  "Lorentz force": {
+    "sk": "Lorentzova sila",
+    "uk": "Сила Лоренца",
+    "ru": "Сила Лоренца"
+  },
+  "Electromagnetic induction": {
+    "sk": "Elektromagnetická indukcia",
+    "uk": "Електромагнітна індукція",
+    "ru": "Электромагнитная индукция"
+  },
+  "Induced electromotive force": {
+    "sk": "Indukované elektromotorické napätie",
+    "uk": "ЕРС індукції",
+    "ru": "ЭДС индукции"
+  },
+  "Induced current": {
+    "sk": "Indukovaný prúd",
+    "uk": "Індукційний струм",
+    "ru": "Индукционный ток"
+  },
+  "Solenoid": {
+    "sk": "Solenoid",
+    "uk": "Соленоїд",
+    "ru": "Соленоид"
+  },
+  "Transformer": {
+    "sk": "Transformátor",
+    "uk": "Трансформатор",
+    "ru": "Трансформатор"
+  },
+  "Root mean square value": {
+    "sk": "Efektívna hodnota",
+    "uk": "Діюче значення",
+    "ru": "Действующее значение"
+  },
+  "Permittivity": {
+    "sk": "Permitivita",
+    "uk": "Діелектрична проникність",
+    "ru": "Диэлектрическая проницаемость"
+  },
+  "Permeability": {
+    "sk": "Permeabilita",
+    "uk": "Магнітна проникність",
+    "ru": "Магнитная проницаемость"
+  },
+  "Ohm's law": {
+    "sk": "Ohmov zákon",
+    "uk": "Закон Ома",
+    "ru": "Закон Ома"
+  },
+  "Coulomb's law": {
+    "sk": "Coulombov zákon",
+    "uk": "Закон Кулона",
+    "ru": "Закон Кулона"
+  },
+  "Lenz's law": {
+    "sk": "Lenzov zákon",
+    "uk": "Правило Ленца",
+    "ru": "Правило Ленца"
+  },
+  "Faraday's law of induction": {
+    "sk": "Faradayov zákon elektromagnetickej indukcie",
+    "uk": "Закон електромагнітної індукції Фарадея",
+    "ru": "Закон электромагнитной индукции Фарадея"
+  },
+  "Atomic nucleus": {
+    "sk": "Atómové jadro",
+    "uk": "Атомне ядро",
+    "ru": "Атомное ядро"
+  },
+  "Atomic number": {
+    "sk": "Protónové číslo",
+    "uk": "Протонне число",
+    "ru": "Атомный номер"
+  },
+  "Mass number": {
+    "sk": "Nukleónové číslo",
+    "uk": "Масове число",
+    "ru": "Массовое число"
+  },
+  "Nucleon": {
+    "sk": "Nukleón",
+    "uk": "Нуклон",
+    "ru": "Нуклон"
+  },
+  "Isotope": {
+    "sk": "Izotop",
+    "uk": "Ізотоп",
+    "ru": "Изотоп"
+  },
+  "Nuclide": {
+    "sk": "Nuklid",
+    "uk": "Нуклід",
+    "ru": "Нуклид"
+  },
+  "Mass defect": {
+    "sk": "Hmotnostný úbytok",
+    "uk": "Дефект маси",
+    "ru": "Дефект массы"
+  },
+  "Binding energy": {
+    "sk": "Väzbová energia",
+    "uk": "Енергія зв'язку",
+    "ru": "Энергия связи"
+  },
+  "Binding energy per nucleon": {
+    "sk": "Väzbová energia na nukleón",
+    "uk": "Енергія зв'язку на нуклон",
+    "ru": "Энергия связи на нуклон"
+  },
+  "Nuclear force": {
+    "sk": "Jadrová sila",
+    "uk": "Ядерна сила",
+    "ru": "Ядерная сила"
+  },
+  "Nuclear fission": {
+    "sk": "Štiepenie jadier",
+    "uk": "Поділ ядер",
+    "ru": "Деление ядер"
+  },
+  "Nuclear fusion": {
+    "sk": "Jadrová syntéza",
+    "uk": "Ядерний синтез",
+    "ru": "Ядерный синтез"
+  },
+  "Chain reaction": {
+    "sk": "Reťazová reakcia",
+    "uk": "Ланцюгова реакція",
+    "ru": "Цепная реакция"
+  },
+  "Alpha decay": {
+    "sk": "Alfa premena",
+    "uk": "Альфа-розпад",
+    "ru": "Альфа-распад"
+  },
+  "Beta decay": {
+    "sk": "Beta premena",
+    "uk": "Бета-розпад",
+    "ru": "Бета-распад"
+  },
+  "Gamma radiation": {
+    "sk": "Gama žiarenie",
+    "uk": "Гамма-випромінювання",
+    "ru": "Гамма-излучение"
+  },
+  "Decay constant": {
+    "sk": "Premenová konštanta",
+    "uk": "Стала радіоактивного розпаду",
+    "ru": "Постоянная радиоактивного распада"
+  },
+  "Activity": {
+    "sk": "Aktivita rádionuklidu",
+    "uk": "Активність радіонукліда",
+    "ru": "Активность радионуклида"
+  },
+  "Background radiation": {
+    "sk": "Radiačné pozadie",
+    "uk": "Радіаційний фон",
+    "ru": "Радиационный фон"
+  },
+  "Ionising radiation": {
+    "sk": "Ionizujúce žiarenie",
+    "uk": "Іонізуюче випромінювання",
+    "ru": "Ионизирующее излучение"
+  },
+  "Absorbed dose": {
+    "sk": "Absorbovaná dávka",
+    "uk": "Поглинута доза",
+    "ru": "Поглощённая доза"
+  },
+  "Photon": {
+    "sk": "Fotón",
+    "uk": "Фотон",
+    "ru": "Фотон"
+  },
+  "Quantum": {
+    "sk": "Kvantum",
+    "uk": "Квант",
+    "ru": "Квант"
+  },
+  "Planck constant": {
+    "sk": "Planckova konštanta",
+    "uk": "Стала Планка",
+    "ru": "Постоянная Планка"
+  },
+  "Photoelectric effect": {
+    "sk": "Fotoelektrický jav",
+    "uk": "Фотоелектричний ефект",
+    "ru": "Фотоэлектрический эффект"
+  },
+  "Work function": {
+    "sk": "Výstupná práca",
+    "uk": "Робота виходу",
+    "ru": "Работа выхода"
+  },
+  "Threshold frequency": {
+    "sk": "Medzná frekvencia",
+    "uk": "Порогова частота",
+    "ru": "Пороговая частота"
+  },
+  "Stopping potential": {
+    "sk": "Brzdné napätie",
+    "uk": "Затримувальна напруга",
+    "ru": "Задерживающее напряжение"
+  },
+  "Wave-particle duality": {
+    "sk": "Korpuskulárno-vlnový dualizmus",
+    "uk": "Корпускулярно-хвильовий дуалізм",
+    "ru": "Корпускулярно-волновой дуализм"
+  },
+  "De Broglie wavelength": {
+    "sk": "De Broglieho vlnová dĺžka",
+    "uk": "Довжина хвилі де Бройля",
+    "ru": "Длина волны де Бройля"
+  },
+  "Energy level": {
+    "sk": "Energetická hladina",
+    "uk": "Енергетичний рівень",
+    "ru": "Энергетический уровень"
+  },
+  "Ground state": {
+    "sk": "Základný stav",
+    "uk": "Основний стан",
+    "ru": "Основное состояние"
+  },
+  "Excited state": {
+    "sk": "Excitovaný stav",
+    "uk": "Збуджений стан",
+    "ru": "Возбуждённое состояние"
+  },
+  "Emission spectrum": {
+    "sk": "Emisné spektrum",
+    "uk": "Спектр випромінювання",
+    "ru": "Спектр излучения"
+  },
+  "Absorption spectrum": {
+    "sk": "Absorpčné spektrum",
+    "uk": "Спектр поглинання",
+    "ru": "Спектр поглощения"
+  },
+  "Ionisation energy": {
+    "sk": "Ionizačná energia",
+    "uk": "Енергія іонізації",
+    "ru": "Энергия ионизации"
+  },
+  "Quantum tunnelling": {
+    "sk": "Kvantové tunelovanie",
+    "uk": "Квантове тунелювання",
+    "ru": "Квантовое туннелирование"
+  },
+  "Uncertainty principle": {
+    "sk": "Princíp neurčitosti",
+    "uk": "Принцип невизначеності",
+    "ru": "Принцип неопределённости"
+  },
+  "Luminosity": {
+    "sk": "Žiarivý výkon",
+    "uk": "Світність",
+    "ru": "Светимость"
+  },
+  "Apparent brightness": {
+    "sk": "Zdanlivá jasnosť",
+    "uk": "Видима яскравість",
+    "ru": "Видимая яркость"
+  },
+  "Main sequence": {
+    "sk": "Hlavná postupnosť",
+    "uk": "Головна послідовність",
+    "ru": "Главная последовательность"
+  },
+  "Inquiry": {
+    "sk": "Bádanie",
+    "uk": "Дослідження",
+    "ru": "Исследование"
+  },
+  "Scientific inquiry": {
+    "sk": "Vedecké bádanie",
+    "uk": "Наукове дослідження",
+    "ru": "Научное исследование"
+  },
+  "Guided inquiry": {
+    "sk": "Riadené bádanie",
+    "uk": "Кероване дослідження",
+    "ru": "Исследование под руководством"
+  },
+  "Independent inquiry": {
+    "sk": "Samostatné bádanie",
+    "uk": "Самостійне дослідження",
+    "ru": "Самостоятельное исследование"
+  },
+  "Guided investigation": {
+    "sk": "Riadené bádanie",
+    "uk": "Кероване дослідження",
+    "ru": "Исследование под руководством"
+  },
+  "Independent investigation": {
+    "sk": "Samostatné bádanie",
+    "uk": "Самостійне дослідження",
+    "ru": "Самостоятельное исследование"
+  },
+  "Experimental investigation": {
+    "sk": "Experimentálne skúmanie",
+    "uk": "Експериментальне дослідження",
+    "ru": "Экспериментальное исследование"
+  },
+  "Open inquiry": {
+    "sk": "Otvorené bádanie",
+    "uk": "Відкрите дослідження",
+    "ru": "Открытое исследование"
+  },
+  "Research question": {
+    "sk": "Výskumná otázka",
+    "uk": "Дослідницьке питання",
+    "ru": "Исследовательский вопрос"
+  },
+  "Hypothesis": {
+    "sk": "Hypotéza",
+    "uk": "Гіпотеза",
+    "ru": "Гипотеза"
+  },
+  "Experimental design": {
+    "sk": "Návrh experimentu",
+    "uk": "Планування експерименту",
+    "ru": "Планирование эксперимента"
+  },
+  "Experimental procedure": {
+    "sk": "Postup experimentu",
+    "uk": "Хід експерименту",
+    "ru": "Ход эксперимента"
+  },
+  "Data collection": {
+    "sk": "Zber údajov",
+    "uk": "Збір даних",
+    "ru": "Сбор данных"
+  },
+  "Data processing": {
+    "sk": "Spracovanie údajov",
+    "uk": "Опрацювання даних",
+    "ru": "Обработка данных"
+  },
+  "Scientific reasoning": {
+    "sk": "Vedecké uvažovanie",
+    "uk": "Наукове міркування",
+    "ru": "Научное рассуждение"
+  },
+  "Inquiry-based learning": {
+    "sk": "Bádateľsky orientované učenie",
+    "uk": "Навчання на основі дослідження",
+    "ru": "Исследовательское обучение"
+  },
+  "Inquiry-based teaching": {
+    "sk": "Bádateľsky orientované vyučovanie",
+    "uk": "Дослідницько-орієнтоване викладання",
+    "ru": "Исследовательски ориентированное преподавание"
+  }
+}

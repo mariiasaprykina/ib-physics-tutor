@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 from html import escape
 
 import pandas as pd
@@ -69,7 +70,7 @@ def render_assessment_dashboard(
     except Exception:
 
         st.error(
-            "Assessment history could not be loaded."
+            skill_text("Assessment history could not be loaded.")
         )
 
         return
@@ -140,8 +141,8 @@ def render_assessment_dashboard(
     if not history:
 
         st.info(
-            "Complete your first assessment "
-            "to unlock performance analytics."
+            skill_text("Complete your first assessment "
+            "to unlock performance analytics.")
         )
 
         return
@@ -393,8 +394,8 @@ def render_assessment_dashboard(
     else:
 
         st.success(
-            "All questions in the latest "
-            "assessment were answered correctly."
+            skill_text("All questions in the latest "
+            "assessment were answered correctly.")
         )
 
     st.caption(

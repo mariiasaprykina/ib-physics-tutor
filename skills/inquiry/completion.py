@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import streamlit as st
 
 from skills.inquiry.validation import (
@@ -22,7 +23,7 @@ def render_investigation_completion(investigation_id):
         )
 
         if not investigation:
-            st.error("Investigation not found.")
+            st.error(skill_text("Investigation not found."))
             return
 
         observations = get_investigation_observations(
@@ -36,7 +37,7 @@ def render_investigation_completion(investigation_id):
 
     except Exception as exc:
 
-        st.error("Could not load investigation progress.")
+        st.error(skill_text("Could not load investigation progress."))
         print("Investigation progress error:", exc)
         return
 
@@ -64,14 +65,14 @@ def render_investigation_completion(investigation_id):
 
     if investigation["status"] == "completed":
 
-        st.success("Investigation completed.")
+        st.success(skill_text("Investigation completed."))
         return
 
     if not result["ready"]:
 
         st.info(
-            "Complete and save all required sections "
-            "before finishing the investigation."
+            skill_text("Complete and save all required sections "
+            "before finishing the investigation.")
         )
 
         return
@@ -98,5 +99,5 @@ def render_investigation_completion(investigation_id):
 
         except Exception as exc:
 
-            st.error("Could not complete investigation.")
+            st.error(skill_text("Could not complete investigation."))
             print("Completion error:", exc)

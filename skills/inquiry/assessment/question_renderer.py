@@ -92,7 +92,7 @@ def render_research_question_assessment(investigation):
 
     except Exception as exc:
 
-        st.error("Could not load assessment history.")
+        st.error(skill_text("Could not load assessment history."))
         print("Research question history:", type(exc).__name__)
         return
 
@@ -103,7 +103,7 @@ def render_research_question_assessment(investigation):
     if pending and not readonly:
 
         st.warning(
-            "An assessment is waiting to be saved."
+            skill_text("An assessment is waiting to be saved.")
         )
 
         if st.button(
@@ -126,7 +126,7 @@ def render_research_question_assessment(investigation):
 
             except Exception as exc:
 
-                st.error("Could not save assessment.")
+                st.error(skill_text("Could not save assessment."))
                 print("Save error:", type(exc).__name__)
 
     elif not readonly:
@@ -159,7 +159,7 @@ def render_research_question_assessment(investigation):
             if not submission:
 
                 st.warning(
-                    "Please write a research question."
+                    skill_text("Please write a research question.")
                 )
 
             elif (
@@ -168,8 +168,8 @@ def render_research_question_assessment(investigation):
             ):
 
                 st.info(
-                    "This version has already been evaluated. "
-                    "Revise your question first."
+                    skill_text("This version has already been evaluated. "
+                    "Revise your question first.")
                 )
 
             else:
@@ -227,7 +227,7 @@ def render_research_question_assessment(investigation):
                 except Exception as exc:
 
                     st.error(
-                        "Assessment could not be completed."
+                        skill_text("Assessment could not be completed.")
                     )
 
                     print(

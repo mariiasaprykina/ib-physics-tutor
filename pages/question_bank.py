@@ -1,3 +1,6 @@
+from skills.translations import skill_text
+from skills.physics_topics import get_topic_name
+from skills.ui_localization import localized_option
 import random
 import streamlit as st
 
@@ -70,7 +73,7 @@ def reset_test():
 
 def show_results(attempt):
 
-    st.success("Test completed!")
+    st.success(skill_text("Test completed!"))
 
     try:
         if st.session_state.qb_results is None:
@@ -84,10 +87,10 @@ def show_results(attempt):
             results.get("percentage") or 0
         )
 
-        st.subheader("Your results")
+        st.subheader(skill_text("Your results"))
 
         st.metric(
-            "Score",
+            skill_text("Score"),
             f"{percentage:.1f}%"
         )
 
@@ -98,48 +101,49 @@ def show_results(attempt):
         c1, c2, c3 = st.columns(3)
 
         c1.metric(
-            "Questions",
+            skill_text("Questions"),
             results["total"]
         )
 
         c2.metric(
-            "Correct",
+            skill_text("Correct"),
             results["correct"]
         )
 
         c3.metric(
-            "Incorrect",
+            skill_text("Incorrect"),
             results["incorrect"]
         )
 
         if percentage == 100:
             st.success(
-                "Excellent! All answers are correct."
+                skill_text("Excellent! All answers are correct.")
             )
 
         elif percentage >= 70:
             st.info(
-                "Review your mistakes to strengthen "
-                "your understanding."
+                skill_text("Review your mistakes to strengthen "
+                "your understanding.")
             )
 
         else:
             st.info(
-                "Review the main concepts and practise "
-                "this topic again."
+                skill_text("Review the main concepts and practise "
+                "this topic again.")
             )
 
     except Exception as e:
         st.error(f"Could not load results: {e}")
 
-        if st.button("Retry loading results"):
+        if st.button(skill_text("Retry loading results"), key="qb_retry_results"):
             st.session_state.qb_results = None
             st.rerun()
 
         return
 
     if st.button(
-        "Start another test",
+        skill_text("Start another test"),
+        key="qb_restart_test",
         type="primary",
         use_container_width=True
     ):
@@ -156,8 +160,9 @@ def show_test_setup():
     st.caption(f"Physics level: {level}")
 
     language = st.selectbox(
-        "Question language",
-        list(LANGUAGES.keys())
+        skill_text("Question language"),
+        list(LANGUAGES.keys()),
+        key="qb_question_language"
     )
 
     language_code = LANGUAGES[language]
@@ -182,18 +187,19 @@ def show_test_setup():
 
     if not available_topics:
         st.info(
-            "No questions are available "
-            "for this level and language yet."
+            skill_text("No questions are available "
+            "for this level and language yet.")
         )
         return
 
     topic = st.selectbox(
-        "Select topic",
+        skill_text("Select topic"),
         sorted(available_topics.keys()),
+        key="qb_topic_selector",
         format_func=lambda code: (
             f"{code} "
-            f"{TOPICS.get(code, code)} "
-            f"({available_topics[code]} questions)"
+            f"{get_topic_name(code, fallback=TOPICS.get(code, code))} "
+            f"({skill_text('{count} questions', count=available_topics[code])})"
         )
     )
 
@@ -204,30 +210,32 @@ def show_test_setup():
     )
 
     mode = st.radio(
-        "Practice mode",
-        ["Learning mode", "Exam mode"]
+        skill_text("Practice mode"),
+        ["Learning mode", "Exam mode"],
+        format_func=localized_option,
+        key="qb_practice_mode"
     )
 
     if mode == "Learning mode":
         st.info(
-            "Receive feedback after each answer."
+            skill_text("Receive feedback after each answer.")
         )
 
     else:
         st.info(
-            "Results are shown only after "
-            "completing the test."
+            skill_text("Results are shown only after "
+            "completing the test.")
         )
 
     max_count = min(available_count, 50)
 
     if max_count == 1:
         count = 1
-        st.caption("Number of questions: 1")
+        st.caption(skill_text("Number of questions: 1"))
 
     else:
         count = st.slider(
-            "Number of questions",
+            skill_text("Number of questions"),
             min_value=1,
             max_value=max_count,
             value=min(10, max_count),
@@ -235,11 +243,12 @@ def show_test_setup():
         )
 
     st.caption(
-        "Answer options are shuffled automatically."
+        skill_text("Answer options are shuffled automatically.")
     )
 
     if st.button(
-        "Start test",
+        skill_text("Start test"),
+        key="qb_start_test",
         type="primary",
         use_container_width=True
     ):
@@ -275,30 +284,31 @@ def show_feedback(attempt, feedback):
     if attempt["mode"] == "learning":
 
         if feedback.get("is_correct"):
-            st.success("Correct answer!")
+            st.success(skill_text("Correct answer!"))
 
         else:
-            st.error("Not quite right.")
+            st.error(skill_text("Not quite right."))
 
-            st.markdown("### Learn with AI Tutor")
+            st.markdown(skill_text("### Learn with AI Tutor"))
 
             st.caption(
-                "Understand the concept before "
-                "trying another question."
+                skill_text("Understand the concept before "
+                "trying another question.")
             )
 
             st.button(
-                "Learn with AI Tutor",
+                skill_text("Learn with AI Tutor"),
+                key="qb_learn_with_tutor",
                 disabled=True,
                 use_container_width=True
             )
 
             st.caption(
-                "AI Tutor integration coming next."
+                skill_text("AI Tutor integration coming next.")
             )
 
     else:
-        st.success("Answer saved.")
+        st.success(skill_text("Answer saved."))
 
     completed = (
         feedback.get("completed")
@@ -312,7 +322,8 @@ def show_feedback(attempt, feedback):
         button_label = "Next question"
 
     if st.button(
-        button_label,
+        skill_text(button_label),
+        key="qb_continue_question",
         type="primary",
         use_container_width=True
     ):
@@ -368,7 +379,7 @@ def show_question(attempt):
         }
 
         selected = st.radio(
-            "Select your answer",
+            skill_text("Select your answer"),
             options=list(option_labels.keys()),
             format_func=lambda x: option_labels[x],
             index=None,
@@ -379,7 +390,8 @@ def show_question(attempt):
         )
 
         if st.button(
-            "Submit answer",
+            skill_text("Submit answer"),
+            key="qb_submit_answer",
             type="primary",
             disabled=selected is None,
             use_container_width=True
@@ -462,11 +474,11 @@ with learning_workspace(
     )
 ):
 
-    st.title("Question Bank")
+    st.title(skill_text("Question Bank"))
 
     st.markdown(
-        "Practice physics, identify knowledge gaps "
-        "and improve your understanding."
+        skill_text("Practice physics, identify knowledge gaps "
+        "and improve your understanding.")
     )
 
     if attempt is None:

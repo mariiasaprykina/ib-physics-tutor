@@ -1,0 +1,119 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+    background: transparent;
+}
+
+.laboratory {
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 14px;
+}
+
+.heading h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 6px 0 16px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 360px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.parameters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 12px;
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+button {
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #1e293b;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #e8eef5;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+#release,
+#record {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.stopwatch {
+    text-align: center;
+    margin-top: 20px;
+    padding: 18px;
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #64748b;
+}
+
+#timeDisplay {
+    font-family: monospace;
+    font-size: 42px;
+    margin: 14px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.measurement {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#status {
+    color: #475569;
+    font-size: 13px;
+    margin: 0;
+}

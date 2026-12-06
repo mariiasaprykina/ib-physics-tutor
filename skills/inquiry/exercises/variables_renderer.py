@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import random
 import time
 
@@ -77,7 +78,7 @@ def render_variables_practice(skill_id):
     user_id = st.session_state.get("user_id")
 
     if not user_id:
-        st.warning("Please sign in.")
+        st.warning(skill_text("Please sign in."))
         return
 
     tasks = load_variable_tasks()
@@ -279,7 +280,7 @@ def render_variables_practice(skill_id):
         except Exception as exc:
 
             st.error(
-                "Your attempt could not be saved."
+                skill_text("Your attempt could not be saved.")
             )
 
             print(
@@ -300,7 +301,7 @@ def render_variables_practice(skill_id):
 
         if feedback["is_correct"]:
 
-            st.success("Correct!")
+            st.success(skill_text("Correct!"))
 
             st.markdown("**Explanation**")
 
@@ -309,8 +310,8 @@ def render_variables_practice(skill_id):
         else:
 
             st.warning(
-                "Not quite. Review your selection "
-                "and try again."
+                skill_text("Not quite. Review your selection "
+                "and try again.")
             )
 
             if skill_id == "I1.07":

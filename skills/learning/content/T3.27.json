@@ -1,0 +1,960 @@
+{
+  "skill_id": "T3.27",
+  "version": "1.0",
+  "title": "Graph linearisation",
+  "review_status": "draft",
+  "objectives": [
+    "Explain why scientists linearise experimental graphs.",
+    "Identify independent, dependent and controlled variables.",
+    "Distinguish measured variables from transformed variables.",
+    "Transform physical equations into linear form.",
+    "Select appropriate horizontal and vertical axes.",
+    "Interpret the gradient and intercept physically.",
+    "Recognise limitations of linearised models."
+  ],
+  "sections": [
+    {
+      "title": "Why do we linearise graphs?",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Experimental relationships in physics are not always linear. The period of a pendulum, the pressure of a gas and the discharge of a capacitor are examples of relationships that may produce curved graphs."
+        },
+        {
+          "type": "definition",
+          "content": "**Linearisation** is a mathematical transformation of variables that converts a non-linear model into a linear relationship."
+        },
+        {
+          "type": "application",
+          "content": "Linearisation helps physicists test theoretical models, determine physical constants, interpret gradients and intercepts, and estimate uncertainties in model parameters."
+        },
+        {
+          "type": "question",
+          "content": "Why might a straight-line graph be easier to analyse than a curved graph?",
+          "answer": "A straight line has a constant gradient. Its gradient and intercept can be estimated and compared with the parameters predicted by a physical model."
+        },
+        {
+          "type": "limitation",
+          "content": "A straight-line graph does not prove that a theoretical model is correct. The relationship must also be physically meaningful and consistent with the experimental uncertainties."
+        },
+        {
+          "id": "T3.27-QC01",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C01",
+          "question_type": "choice",
+          "content": "Why do physicists linearise experimental graphs?",
+          "options": [
+            "To eliminate all measurement errors",
+            "To determine model parameters from a straight line",
+            "To make all physical relationships proportional",
+            "To avoid collecting experimental data"
+          ],
+          "correct": 1,
+          "hint": "Think about the gradient and intercept.",
+          "explanation": "A linearised graph allows physical parameters to be determined from its gradient and intercept.",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Identifying experimental variables",
+      "blocks": [
+        {
+          "type": "definition",
+          "content": "**Independent variable:** the variable deliberately changed by the researcher in a controlled experiment."
+        },
+        {
+          "type": "definition",
+          "content": "**Dependent variable:** the measured or calculated response to changes in the independent variable."
+        },
+        {
+          "type": "definition",
+          "content": "**Controlled variables:** quantities or conditions kept constant to isolate the relationship under investigation."
+        },
+        {
+          "type": "example",
+          "content": "**Research question:** How does the length of a simple pendulum affect its period?\n\n- Independent variable: pendulum length, L.\n- Dependent variable: period of oscillation, T.\n- Controlled variables: initial angle, bob mass and experimental conditions."
+        },
+        {
+          "type": "note",
+          "content": "The independent variable is normally represented on the horizontal axis and the dependent variable on the vertical axis. Their mathematical transformations may be used instead of the original quantities."
+        },
+        {
+          "type": "question",
+          "content": "A student changes the voltage across an ohmic resistor and measures the current. Which variables should be identified?",
+          "answer": "Voltage is the independent variable, current is the dependent variable, and the resistor and its temperature should be controlled."
+        },
+        {
+          "id": "T3.27-QC02",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C02",
+          "question_type": "choice",
+          "content": "A student changes pendulum length and measures its period. What is the independent variable?",
+          "options": [
+            "Period",
+            "Initial angle",
+            "Pendulum length",
+            "Bob mass"
+          ],
+          "correct": 2,
+          "hint": "Which quantity is deliberately changed?",
+          "explanation": "The researcher selects different pendulum lengths.",
+          "content_version": "1.0"
+        },
+        {
+          "id": "T3.27-QC03",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C03",
+          "question_type": "choice",
+          "content": "In the same pendulum investigation, what is the dependent variable?",
+          "options": [
+            "Period of oscillation",
+            "Pendulum length",
+            "Bob mass",
+            "Initial angle"
+          ],
+          "correct": 0,
+          "hint": "Which quantity responds to changes in length?",
+          "explanation": "The period is the measured response.",
+          "content_version": "1.0"
+        },
+        {
+          "id": "T3.27-QC04",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C04",
+          "question_type": "choice",
+          "content": "Which quantity should remain constant when investigating the effect of pendulum length?",
+          "options": [
+            "Pendulum length",
+            "Measured period",
+            "Squared period",
+            "Initial angular amplitude"
+          ],
+          "correct": 3,
+          "hint": "Consider the conditions of the small-angle model.",
+          "explanation": "The initial angular amplitude should be controlled.",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Measured and transformed variables",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A transformed variable is calculated from an original experimental variable. Transforming the data does not change the original experimental procedure."
+        },
+        {
+          "type": "example",
+          "content": "A student measures pendulum length and period. The student then calculates the square of each measured period.\n\n| Length L (m) | Period T (s) | T squared (s²) |\n|---|---|---|\n| 0.20 | 0.90 | 0.81 |\n| 0.40 | 1.27 | 1.61 |\n| 0.60 | 1.55 | 2.40 |\n| 0.80 | 1.79 | 3.20 |\n| 1.00 | 2.01 | 4.04 |\n\nThese illustrative data are provided for learning purposes."
+        },
+        {
+          "type": "note",
+          "content": "The original dependent variable is still the period T. Its transformed representation on the graph is T squared."
+        },
+        {
+          "type": "warning",
+          "content": "Do not forget to transform the units. If T is measured in seconds, T squared is expressed in seconds squared."
+        },
+        {
+          "id": "T3.27-QC05",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C05",
+          "question_type": "choice",
+          "content": "The period T is measured in seconds. What are the units of T squared?",
+          "options": [
+            "s",
+            "s²",
+            "s⁻¹",
+            "No units"
+          ],
+          "correct": 1,
+          "hint": "Apply the mathematical operation to the units.",
+          "explanation": "Squaring a quantity also squares its units.",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "The mathematical model of a straight line",
+      "blocks": [
+        {
+          "type": "formula",
+          "content": "Y=mX+c"
+        },
+        {
+          "type": "text",
+          "content": "- X: horizontal-axis variable.\n- Y: vertical-axis variable.\n- m: gradient of the straight line.\n- c: vertical intercept."
+        },
+        {
+          "type": "formula",
+          "content": "m=\\frac{\\Delta Y}{\\Delta X}"
+        },
+        {
+          "type": "note",
+          "content": "The objective is to rearrange the physical equation so that it has the mathematical structure of a straight line."
+        },
+        {
+          "type": "warning",
+          "content": "A linear relationship is not necessarily a directly proportional relationship. Direct proportionality requires a zero intercept."
+        },
+        {
+          "id": "T3.27-QC06",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C06",
+          "question_type": "choice",
+          "content": "A linear graph is described by Y = 4X + 2. What is its gradient?",
+          "options": [
+            "2",
+            "6",
+            "4",
+            "0"
+          ],
+          "correct": 2,
+          "hint": "Compare the equation with Y = mX + c.",
+          "explanation": "The coefficient multiplying X is the gradient.",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Choosing a transformation",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Choose transformations using the mathematical structure of the physical model rather than randomly testing different powers."
+        },
+        {
+          "type": "text",
+          "content": "| Original relationship | Horizontal axis | Vertical axis | Gradient |\n|---|---|---|---|\n| $y=kx$ | $x$ | $y$ | $k$ |\n| $y=kx^2$ | $x^2$ | $y$ | $k$ |\n| $y=k\\sqrt{x}$ | $x$ | $y^2$ | $k^2$ |\n| $y=\\dfrac{k}{x}$ | $\\dfrac{1}{x}$ | $y$ | $k$ |\n| $y=\\dfrac{k}{x^2}$ | $\\dfrac{1}{x^2}$ | $y$ | $k$ |\n| $y=Ae^{-kx}$ | $x$ | $\\ln\\left(\\dfrac{y}{y_{\\mathrm{ref}}}\\right)$ | $-k$ |"
+        },
+        {
+          "type": "note",
+          "content": "More than one valid linearisation may exist. Different transformations can produce different gradients, units and uncertainty behaviour."
+        },
+        {
+          "type": "limitation",
+          "content": "Check the mathematical domain before transforming data. Reciprocals require non-zero values, while real logarithms require positive dimensionless arguments."
+        },
+        {
+          "id": "T3.27-QC07",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C07",
+          "question_type": "choice",
+          "content": "A physical model predicts $y=\\dfrac{k}{x^2}$. Which graph should be linear?",
+          "options": [
+            "$y$ against $x$",
+            "$y$ against $x^2$",
+            "$y$ against $\\dfrac{1}{x^2}$",
+            "$y$ against $\\sqrt{x}$"
+          ],
+          "correct": 2,
+          "hint": "Identify the complete expression multiplied by $k$.",
+          "explanation": "Plotting $y$ against $\\dfrac{1}{x^2}$ gives a straight line with gradient $k$.",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Determining the units of a gradient",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "The units of a gradient depend on the quantities plotted on the axes."
+        },
+        {
+          "type": "formula",
+          "content": "m=\\frac{\\Delta Y}{\\Delta X}"
+        },
+        {
+          "type": "formula",
+          "content": "[m]=\\frac{[Y]}{[X]}"
+        },
+        {
+          "type": "text",
+          "content": "**Example 1 — Simple pendulum**"
+        },
+        {
+          "type": "formula",
+          "content": "T^2=\\frac{4\\pi^2}{g}L"
+        },
+        {
+          "type": "text",
+          "content": "The horizontal axis represents $L$ and the vertical axis represents $T^2$."
+        },
+        {
+          "type": "formula",
+          "content": "[m]=\\frac{\\mathrm{s^2}}{\\mathrm{m}}=\\mathrm{s^2\\,m^{-1}}"
+        },
+        {
+          "type": "text",
+          "content": "**Example 2 — Uniform acceleration from rest**"
+        },
+        {
+          "type": "formula",
+          "content": "s=\\frac{a}{2}t^2"
+        },
+        {
+          "type": "formula",
+          "content": "[m]=\\frac{\\mathrm{m}}{\\mathrm{s^2}}=\\mathrm{m\\,s^{-2}}"
+        },
+        {
+          "type": "text",
+          "content": "**Example 3 — Exponential decay**"
+        },
+        {
+          "type": "formula",
+          "content": "\\ln\\left(\\frac{A}{A_0}\\right)=-\\lambda t"
+        },
+        {
+          "type": "formula",
+          "content": "[m]=\\frac{1}{\\mathrm{s}}=\\mathrm{s^{-1}}"
+        },
+        {
+          "type": "note",
+          "content": "Always determine gradient units using the transformed variables, rather than automatically using the original quantities."
+        },
+        {
+          "id": "T3.27-QC13",
+          "content": "A graph of $T^2$ against $L$ is plotted. What are the units of its gradient?",
+          "options": [
+            "$\\mathrm{s\\,m^{-1}}$",
+            "$\\mathrm{s^2\\,m^{-1}}$",
+            "$\\mathrm{m\\,s^{-2}}$",
+            "$\\mathrm{s^2\\,m}$"
+          ],
+          "correct": 1,
+          "hint": "Divide the units of $T^2$ by the units of $L$.",
+          "explanation": "$[m]=\\frac{\\mathrm{s^2}}{\\mathrm{m}}=\\mathrm{s^2\\,m^{-1}}$.",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C13",
+          "question_type": "choice",
+          "content_version": "1.0"
+        },
+        {
+          "id": "T3.27-QC14",
+          "content": "A graph of displacement $s$ against $t^2$ is plotted. Determine the gradient units.",
+          "options": [
+            "$\\mathrm{m\\,s^{-1}}$",
+            "$\\mathrm{m^2\\,s^{-2}}$",
+            "$\\mathrm{m\\,s^{-2}}$",
+            "$\\mathrm{s^2\\,m^{-1}}$"
+          ],
+          "correct": 2,
+          "hint": "The horizontal axis represents $t^2$, not $t$.",
+          "explanation": "$[m]=\\frac{\\mathrm{m}}{\\mathrm{s^2}}=\\mathrm{m\\,s^{-2}}$.",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C14",
+          "question_type": "choice",
+          "content_version": "1.0"
+        },
+        {
+          "id": "T3.27-QC15",
+          "content": "A graph of $\\ln(A/A_0)$ against time is plotted. What are the gradient units?",
+          "options": [
+            "$\\mathrm{Bq\\,s^{-1}}$",
+            "$\\mathrm{Bq}$",
+            "Dimensionless",
+            "$\\mathrm{s^{-1}}$"
+          ],
+          "correct": 3,
+          "hint": "The logarithm of a dimensionless ratio is dimensionless.",
+          "explanation": "$[m]=\\frac{1}{\\mathrm{s}}=\\mathrm{s^{-1}}$.",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C15",
+          "question_type": "choice",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Interpreting the intercept",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "The intercept represents the value of the vertical variable when the horizontal variable is zero."
+        },
+        {
+          "type": "formula",
+          "content": "Y=mX+c"
+        },
+        {
+          "type": "formula",
+          "content": "Y(0)=c"
+        },
+        {
+          "type": "text",
+          "content": "The physical meaning of the intercept depends on the mathematical model and the selected transformation."
+        },
+        {
+          "type": "text",
+          "content": "| Physical model | Gradient | Intercept |\n|---|---|---|\n| $v=v_0+at$ | $a$ | $v_0$ |\n| $s=s_0+vt$ | $v$ | $s_0$ |\n| $F=kx$ | $k$ | $0$ |\n| $T^2=\\frac{4\\pi^2}{g}L$ | $\\frac{4\\pi^2}{g}$ | $0$ |\n| $\\ln(A/A_{\\mathrm{ref}})=-\\lambda t+c$ | $-\\lambda$ | $\\ln(A_0/A_{\\mathrm{ref}})$ |"
+        },
+        {
+          "type": "text",
+          "content": "**Example — Radioactive decay**"
+        },
+        {
+          "type": "formula",
+          "content": "A=A_0e^{-\\lambda t}"
+        },
+        {
+          "type": "formula",
+          "content": "\\ln\\left(\\frac{A}{A_{\\mathrm{ref}}}\\right)=-\\lambda t+\\ln\\left(\\frac{A_0}{A_{\\mathrm{ref}}}\\right)"
+        },
+        {
+          "type": "formula",
+          "content": "A_0=A_{\\mathrm{ref}}e^c"
+        },
+        {
+          "type": "text",
+          "content": "The initial activity can therefore be estimated from the experimental intercept."
+        },
+        {
+          "type": "text",
+          "content": "**Why might an experimental intercept differ from its theoretical value?**\n\n- Systematic measurement offsets\n- Background signals\n- Limitations of the physical model\n- Random measurement uncertainties"
+        },
+        {
+          "type": "note",
+          "content": "A non-zero experimental intercept does not automatically invalidate a model. Compare it with the expected intercept and its uncertainty."
+        },
+        {
+          "type": "limitation",
+          "content": "The intercept may involve extrapolation beyond the measured data. Its physical interpretation requires caution."
+        },
+        {
+          "content": "A velocity-time graph follows $v=v_0+at$. What does the vertical intercept represent?",
+          "options": [
+            "Acceleration",
+            "Initial velocity",
+            "Displacement",
+            "Final velocity"
+          ],
+          "correct": 1,
+          "hint": "Consider the value of $v$ when $t=0$.",
+          "explanation": "At $t=0$, the velocity is $v_0$.",
+          "id": "T3.27-QC16",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C16",
+          "question_type": "choice",
+          "content_version": "1.0"
+        },
+        {
+          "content": "The theoretical pendulum model is $T^2=\\frac{4\\pi^2}{g}L$. What is its predicted vertical intercept?",
+          "options": [
+            "$4\\pi^2$",
+            "$g$",
+            "$0$",
+            "$\\frac{4\\pi^2}{g}$"
+          ],
+          "correct": 2,
+          "hint": "Evaluate the model at $L=0$.",
+          "explanation": "The mathematical model predicts $T^2=0$ at $L=0$, although the physical model is not applicable to a zero-length pendulum.",
+          "id": "T3.27-QC17",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C17",
+          "question_type": "choice",
+          "content_version": "1.0"
+        },
+        {
+          "content": "A graph of $\\ln(A/A_{\\mathrm{ref}})$ against time has intercept $c=4.60$. If $A_{\\mathrm{ref}}=1\\,\\mathrm{Bq}$, estimate the initial activity.",
+          "options": [
+            "$4.60\\,\\mathrm{Bq}$",
+            "$9.95\\,\\mathrm{Bq}$",
+            "$21.2\\,\\mathrm{Bq}$",
+            "$99.5\\,\\mathrm{Bq}$"
+          ],
+          "correct": 3,
+          "hint": "Rearrange $c=\\ln(A_0/A_{\\mathrm{ref}})$.",
+          "explanation": "$A_0=A_{\\mathrm{ref}}e^{4.60}\\approx99.5\\,\\mathrm{Bq}$.",
+          "id": "T3.27-QC18",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C18",
+          "question_type": "choice",
+          "content_version": "1.0"
+        },
+        {
+          "content": "A model predicts a zero intercept. The experimental intercept is $c=(0.12\\pm0.18)\\,\\mathrm{N}$. Which conclusion is most appropriate?",
+          "options": [
+            "The model is definitely incorrect.",
+            "The intercept is consistent with zero within the stated uncertainty.",
+            "The gradient must be zero.",
+            "A systematic error has been proven."
+          ],
+          "correct": 1,
+          "hint": "Determine whether zero lies within the stated uncertainty interval.",
+          "explanation": "The interval extends from $-0.06\\,\\mathrm{N}$ to $0.30\\,\\mathrm{N}$ and includes zero.",
+          "id": "T3.27-QC19",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C19",
+          "question_type": "choice",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Uncertainty after linearisation",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Mathematical transformations change both the measured values and their uncertainties. The uncertainties must therefore be transformed before plotting error bars."
+        },
+        {
+          "type": "formula",
+          "content": "Y=f(x)"
+        },
+        {
+          "type": "formula",
+          "content": "\\Delta Y\\approx\\left|\\frac{df}{dx}\\right|\\Delta x"
+        },
+        {
+          "type": "text",
+          "content": "This first-order approximation is useful when measurement uncertainties are small and the transformation is sufficiently smooth."
+        },
+        {
+          "type": "text",
+          "content": "| Transformation | Absolute uncertainty |\n|---|---|\n| $Y=x^2$ | $\\Delta Y\\approx2\\lvert x\\rvert\\Delta x$ |\n| $Y=\\sqrt{x}$ | $\\Delta Y\\approx\\frac{\\Delta x}{2\\sqrt{x}}$ |\n| $Y=\\frac{1}{x}$ | $\\Delta Y\\approx\\frac{\\Delta x}{x^2}$ |\n| $Y=\\frac{1}{x^2}$ | $\\Delta Y\\approx\\frac{2\\Delta x}{\\lvert x\\rvert^3}$ |\n| $Y=\\ln(x/x_{\\mathrm{ref}})$ | $\\Delta Y\\approx\\frac{\\Delta x}{x}$ |"
+        },
+        {
+          "type": "text",
+          "content": "**Worked example — Simple pendulum**"
+        },
+        {
+          "type": "formula",
+          "content": "T=(1.50\\pm0.05)\\,\\mathrm{s}"
+        },
+        {
+          "type": "formula",
+          "content": "T^2=2.25\\,\\mathrm{s^2}"
+        },
+        {
+          "type": "formula",
+          "content": "\\Delta(T^2)\\approx2T\\Delta T=0.15\\,\\mathrm{s^2}"
+        },
+        {
+          "type": "formula",
+          "content": "T^2=(2.25\\pm0.15)\\,\\mathrm{s^2}"
+        },
+        {
+          "type": "linearisation_uncertainty",
+          "id": "T327-UNC-DEMO01",
+          "content": "Explore transformed uncertainties"
+        },
+        {
+          "id": "T327-UNC-DEMO02",
+          "type": "linearisation_error_bars",
+          "content": "How linearisation changes error bars"
+        },
+        {
+          "type": "note",
+          "content": "The uncertainty of a transformed quantity is generally different from the uncertainty of the original measurement."
+        },
+        {
+          "type": "limitation",
+          "content": "Nonlinear transformations may produce asymmetric uncertainty intervals. First-order propagation may not be sufficient for large uncertainties."
+        },
+        {
+          "content": "The measured period is $T=(2.00\\pm0.10)\\,\\mathrm{s}$. Estimate the absolute uncertainty of $T^2$.",
+          "options": [
+            "$0.01\\,\\mathrm{s^2}$",
+            "$0.10\\,\\mathrm{s^2}$",
+            "$0.40\\,\\mathrm{s^2}$",
+            "$4.00\\,\\mathrm{s^2}$"
+          ],
+          "correct": 2,
+          "hint": "Use $\\Delta(T^2)\\approx2T\\Delta T$.",
+          "explanation": "$\\Delta(T^2)\\approx2\\cdot2.00\\cdot0.10=0.40\\,\\mathrm{s^2}$.",
+          "id": "T3.27-QC20",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C20",
+          "question_type": "choice",
+          "content_version": "1.0"
+        },
+        {
+          "content": "The relative uncertainty of a measured quantity $x$ is $3\\%$. Estimate the relative uncertainty of $x^2$.",
+          "options": [
+            "$1.5\\%$",
+            "$3\\%$",
+            "$6\\%$",
+            "$9\\%$"
+          ],
+          "correct": 2,
+          "hint": "For a squared quantity, the first-order relative uncertainty is doubled.",
+          "explanation": "$\\frac{\\Delta(x^2)}{x^2}\\approx2\\frac{\\Delta x}{x}=6\\%$.",
+          "id": "T3.27-QC21",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C21",
+          "question_type": "choice",
+          "content_version": "1.0"
+        },
+        {
+          "content": "A student transforms $x$ into $1/x$. What happens to the relative uncertainty in the first-order approximation?",
+          "options": [
+            "It doubles.",
+            "It remains unchanged.",
+            "It becomes zero.",
+            "It is squared."
+          ],
+          "correct": 1,
+          "hint": "Compare $\\Delta(1/x)$ with the transformed value $1/x$.",
+          "explanation": "For non-zero $x$, $\\frac{\\Delta(1/x)}{|1/x|}\\approx\\frac{\\Delta x}{|x|}$.",
+          "id": "T3.27-QC22",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C22",
+          "question_type": "choice",
+          "content_version": "1.0"
+        },
+        {
+          "content": "Why should uncertainties be recalculated after graph linearisation?",
+          "options": [
+            "To make all error bars equal.",
+            "To guarantee a straight line.",
+            "To remove experimental errors.",
+            "To represent uncertainty in the transformed variables correctly."
+          ],
+          "correct": 3,
+          "hint": "Error bars must correspond to the quantities actually plotted.",
+          "explanation": "Transforming measured values also changes their absolute uncertainties.",
+          "id": "T3.27-QC23",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C23",
+          "question_type": "choice",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Simple pendulum",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "For small angular amplitudes, the period of a simple pendulum is described by the following model."
+        },
+        {
+          "type": "formula",
+          "content": "T=2\\pi\\sqrt{\\frac{L}{g}}"
+        },
+        {
+          "type": "text",
+          "content": "**Step 1:** Square both sides of the equation."
+        },
+        {
+          "type": "formula",
+          "content": "T^2=\\frac{4\\pi^2}{g}L"
+        },
+        {
+          "type": "text",
+          "content": "**Step 2:** Compare the equation with Y = mX + c.\n\n- Horizontal axis: L, measured in m.\n- Vertical axis: T squared, measured in s².\n- Gradient: 4π²/g.\n- Theoretical intercept: zero."
+        },
+        {
+          "type": "formula",
+          "content": "g=\\frac{4\\pi^2}{m}"
+        },
+        {
+          "type": "example",
+          "content": "An experimental gradient is 4.02 s²/m. The calculated gravitational acceleration is approximately 9.82 m/s²."
+        },
+        {
+          "type": "application",
+          "content": "The linearised graph allows gravitational acceleration to be determined from experimental measurements of length and period."
+        },
+        {
+          "id": "T327-DEMO01",
+          "type": "linearisation_demo",
+          "content": "Investigate the simple pendulum",
+          "dataset": "Simple pendulum",
+          "model": "T=2\\pi\\sqrt{\\frac{L}{g}}",
+          "accepted_pairs": [
+            [
+              "Original",
+              "Square"
+            ],
+            [
+              "Square root",
+              "Original"
+            ]
+          ],
+          "guiding_question": "How does the transformation affect the physical meaning and units of the gradient?",
+          "hint": "Try eliminating the square root or using the square root of length as the horizontal variable.",
+          "explanation": "Both T² against L and T against √L are valid linear representations, but their gradients have different physical meanings."
+        },
+        {
+          "id": "T3.27-QC08",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C08",
+          "question_type": "choice",
+          "content": "Which graph linearises the relationship between pendulum period and length?",
+          "options": [
+            "T against L²",
+            "T² against L",
+            "T against 1/L",
+            "T² against L²"
+          ],
+          "correct": 1,
+          "hint": "Consider how to eliminate the square root.",
+          "explanation": "Squaring the period gives T² = (4π²/g)L.",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Uniform acceleration",
+      "blocks": [
+        {
+          "type": "formula",
+          "content": "s=\\frac{1}{2}at^2"
+        },
+        {
+          "type": "text",
+          "content": "For motion from rest with constant acceleration, displacement is proportional to the square of time."
+        },
+        {
+          "type": "example",
+          "content": "Plot displacement s on the vertical axis and time squared on the horizontal axis. The gradient equals half the acceleration."
+        },
+        {
+          "type": "formula",
+          "content": "a=2m"
+        },
+        {
+          "type": "question",
+          "content": "What are the units of the gradient?",
+          "answer": "The vertical axis has units of metres and the horizontal axis has units of seconds squared. Therefore, the gradient has units of m/s²."
+        },
+        {
+          "id": "T327-DEMO02",
+          "type": "linearisation_demo",
+          "content": "Investigate uniformly accelerated motion",
+          "dataset": "Uniform acceleration",
+          "model": "s=\\frac{1}{2}at^2",
+          "accepted_pairs": [
+            [
+              "Square",
+              "Original"
+            ],
+            [
+              "Original",
+              "Square root"
+            ]
+          ],
+          "guiding_question": "Which representation allows acceleration to be calculated most directly?",
+          "hint": "Identify the quantity multiplied by a/2.",
+          "explanation": "For a graph of s against t², the gradient equals a/2. A graph of √s against t is also linear for positive constant acceleration from rest."
+        },
+        {
+          "id": "T3.27-QC09",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C09",
+          "question_type": "choice",
+          "content": "A displacement against time-squared graph has a gradient of 2.5 m/s². What is the constant acceleration for motion from rest?",
+          "options": [
+            "1.25 m/s²",
+            "2.5 m/s²",
+            "10 m/s²",
+            "5.0 m/s²"
+          ],
+          "correct": 3,
+          "hint": "Compare the gradient with the coefficient in the displacement equation.",
+          "explanation": "The gradient equals a/2, so the acceleration is 5.0 m/s².",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Boyle's law",
+      "blocks": [
+        {
+          "type": "formula",
+          "content": "pV=nRT"
+        },
+        {
+          "type": "text",
+          "content": "For a fixed amount of ideal gas at constant temperature, pressure is inversely proportional to volume."
+        },
+        {
+          "type": "formula",
+          "content": "p=nRT\\left(\\frac{1}{V}\\right)"
+        },
+        {
+          "type": "example",
+          "content": "Plot pressure against reciprocal volume. The gradient represents nRT. When pressure is expressed in Pa and volume in m³, the gradient has units of Pa m³, equivalent to joules."
+        },
+        {
+          "id": "T327-DEMO03",
+          "type": "linearisation_demo",
+          "content": "Investigate Boyle's law",
+          "dataset": "Boyle's law",
+          "model": "pV=nRT",
+          "accepted_pairs": [
+            [
+              "Reciprocal",
+              "Original"
+            ],
+            [
+              "Original",
+              "Reciprocal"
+            ]
+          ],
+          "guiding_question": "How can the gradient be related to the temperature and amount of gas?",
+          "hint": "Rearrange the equation to express pressure as a function of volume.",
+          "explanation": "Pressure against reciprocal volume has gradient nRT. Reciprocal pressure against volume has gradient 1/(nRT)."
+        },
+        {
+          "id": "T3.27-QC10",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C10",
+          "question_type": "choice",
+          "content": "For a fixed amount of ideal gas at constant temperature, which graph should be linear?",
+          "options": [
+            "Pressure against reciprocal volume",
+            "Pressure against volume squared",
+            "Pressure against volume",
+            "Pressure against square root of volume"
+          ],
+          "correct": 0,
+          "hint": "Rearrange the ideal gas equation for pressure.",
+          "explanation": "Pressure is proportional to reciprocal volume under these conditions.",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Capacitor discharge",
+      "blocks": [
+        {
+          "type": "formula",
+          "content": "U=U_0e^{-t/(RC)}"
+        },
+        {
+          "type": "text",
+          "content": "Divide by the initial voltage and take the natural logarithm."
+        },
+        {
+          "type": "formula",
+          "content": "\\ln\\left(\\frac{U}{U_0}\\right)=-\\frac{t}{RC}"
+        },
+        {
+          "type": "example",
+          "content": "Plot the natural logarithm of the voltage ratio against time. The gradient is negative and equals minus the reciprocal of the time constant."
+        },
+        {
+          "type": "formula",
+          "content": "\\tau=RC=-\\frac{1}{m}"
+        },
+        {
+          "type": "note",
+          "content": "The voltage ratio inside the logarithm is dimensionless. The gradient has units of inverse seconds."
+        },
+        {
+          "id": "T327-DEMO04",
+          "type": "linearisation_demo",
+          "content": "Investigate capacitor discharge",
+          "dataset": "Capacitor discharge",
+          "model": "U=U_0e^{-t/(RC)}",
+          "accepted_pairs": [
+            [
+              "Original",
+              "Natural logarithm"
+            ]
+          ],
+          "guiding_question": "Why is the gradient negative, and how can it be used to calculate the time constant?",
+          "hint": "Which mathematical operation reverses an exponential function?",
+          "explanation": "Taking the natural logarithm of voltage relative to a fixed reference voltage gives a linear relationship with gradient -1/(RC)."
+        },
+        {
+          "id": "T3.27-QC11",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C11",
+          "question_type": "choice",
+          "content": "A graph of ln(U/U0) against time has a gradient of -0.5 s⁻¹. What is the time constant?",
+          "options": [
+            "0.5 s",
+            "-2.0 s",
+            "2.0 s",
+            "4.0 s"
+          ],
+          "correct": 2,
+          "hint": "The gradient is the negative reciprocal of the time constant.",
+          "explanation": "The time constant is -1/(-0.5), which equals 2.0 s.",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Interpreting experimental results",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "After linearisation, determine whether the experimental data are consistent with the theoretical model. Interpret the gradient, intercept, units and experimental uncertainties."
+        },
+        {
+          "type": "question",
+          "content": "A theoretical model predicts a zero intercept, but the experimental best-fit line has a non-zero intercept. Does this automatically invalidate the model?",
+          "answer": "No. Consider the uncertainty of the intercept, possible systematic offsets, experimental limitations and model assumptions before drawing a conclusion."
+        },
+        {
+          "type": "warning",
+          "content": "Do not force a best-fit line through the origin simply because the theoretical equation predicts a zero intercept."
+        },
+        {
+          "type": "limitation",
+          "content": "Transformations also affect measurement uncertainties. The transformed uncertainty must be considered when analysing a linearised graph."
+        },
+        {
+          "id": "T3.27-QC12",
+          "type": "quick_check",
+          "competency": "T3.27",
+          "competency_id": "T3.27.C12",
+          "question_type": "choice",
+          "content": "A theoretical model predicts a zero intercept, but the experimental intercept is non-zero. What should the researcher do?",
+          "options": [
+            "Delete all points near the origin",
+            "Force the line through the origin",
+            "Immediately reject the theoretical model",
+            "Evaluate uncertainties and possible systematic offsets"
+          ],
+          "correct": 3,
+          "hint": "Consider whether the discrepancy is experimentally significant.",
+          "explanation": "The intercept should be interpreted using uncertainties, model assumptions and possible systematic errors.",
+          "content_version": "1.0"
+        }
+      ]
+    },
+    {
+      "title": "Summary and related skills",
+      "blocks": [
+        {
+          "type": "note",
+          "content": "**Linearisation workflow**\n\n1. Identify the research question.\n2. Identify the experimental variables.\n3. Select a physical model.\n4. Rearrange the model into linear form.\n5. Transform the experimental data and uncertainties.\n6. Label the axes with appropriate units.\n7. Construct a best-fit line.\n8. Interpret the gradient and intercept.\n9. Evaluate the model and its limitations."
+        },
+        {
+          "type": "text",
+          "content": "**Related skills in the Physics Skills Map:**\n\n- I1.05–I1.07: Experimental variables.\n- T3.08: Direct and inverse proportionality.\n- T3.16: Gradient.\n- T3.17: Intercepts.\n- T3.23: Graph scales and axes.\n- T3.25: Best-fit lines and curves.\n- T3.26: Error bars.\n- T3.28: Logarithmic scales.\n- T3.34: Gradient uncertainty."
+        }
+      ]
+    }
+  ],
+  "sources": []
+}

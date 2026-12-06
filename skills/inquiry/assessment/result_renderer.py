@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import streamlit as st
 
 from skills.inquiry.assessment.engine import (
@@ -21,8 +22,8 @@ def render_inquiry_result(row):
     if row.get("review_required") is True:
 
         st.warning(
-            "This assessment is provisional. "
-            "Some supporting evidence requires review."
+            skill_text("This assessment is provisional. "
+            "Some supporting evidence requires review.")
         )
 
     elif row.get("review_required") is None:
@@ -78,8 +79,8 @@ def render_inquiry_result(row):
     else:
 
         st.info(
-            "This assessment uses an earlier "
-            "rubric version."
+            skill_text("This assessment uses an earlier "
+            "rubric version.")
         )
 
         st.json(row["criterion_scores"])

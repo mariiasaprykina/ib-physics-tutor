@@ -6,6 +6,8 @@ import streamlit as st
 from openai import OpenAI
 
 from translations import get_language_instruction
+from skills.inquiry.localization.student_context import build_terminology_query
+from skills.inquiry.localization.ai_context import get_ai_terminology_context
 
 from skills.inquiry.tutor.prompts import (
     get_tutor_prompt
@@ -37,7 +39,15 @@ def get_tutor_response(
     )
 
 
-    if context.get("mode") == "learn":
+    if skill_id == "T3.27":
+
+        from skills.mathematics.tutor_prompts import (
+            MATHEMATICS_TUTOR_PROMPT
+        )
+
+        teaching_prompt = MATHEMATICS_TUTOR_PROMPT
+
+    elif context.get("mode") == "learn":
 
         from skills.inquiry.tutor.learning_prompt import (
             LEARNING_PROMPT
@@ -49,10 +59,16 @@ def get_tutor_response(
 
         teaching_prompt = get_tutor_prompt(skill_id)
 
+    terminology_query = build_terminology_query(
+        context, messages, draft
+    )
+
     instructions = (
         teaching_prompt
         + "\\n"
         + str(get_language_instruction())
+        + "\n\n"
+        + get_ai_terminology_context(**terminology_query)
     )
 
 

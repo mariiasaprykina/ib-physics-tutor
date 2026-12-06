@@ -1,0 +1,144 @@
+[
+  {
+    "id": "LIN-A01",
+    "level": "SL",
+    "title": "Centripetal force",
+    "description": "A student investigates how the centripetal force acting on an object depends on its speed. The mass and radius of the circular path remain constant.",
+    "x": {
+      "name": "Speed",
+      "symbol": "v",
+      "unit": "m/s"
+    },
+    "y": {
+      "name": "Centripetal force",
+      "symbol": "F",
+      "unit": "N"
+    },
+    "measurements": [
+      [1.0, 0.41],
+      [1.5, 0.89],
+      [2.0, 1.61],
+      [2.5, 2.48],
+      [3.0, 3.62]
+    ],
+    "variable_options": [
+      "Speed",
+      "Centripetal force",
+      "Mass",
+      "Radius"
+    ],
+    "independent": "Speed",
+    "dependent": "Centripetal force",
+    "controlled": ["Mass", "Radius"],
+    "model": "F=\\frac{mv^2}{r}",
+    "radius": 0.5,
+    "accepted_pairs": [
+      ["Square", "Original"],
+      ["Original", "Square root"]
+    ],
+    "preferred_pair": ["Square", "Original"],
+    "parameter": "Mass",
+    "parameter_unit": "kg",
+    "source_type": "author_created",
+    "data_type": "synthetic"
+  },
+  {
+    "id": "LIN-A02",
+    "level": "SL",
+    "title": "Electrical resistance of a wire",
+    "description": "A student investigates how the electrical resistance of a wire depends on its diameter. The length, material and temperature remain constant.",
+    "x": {
+      "name": "Diameter",
+      "symbol": "d",
+      "unit": "m"
+    },
+    "y": {
+      "name": "Resistance",
+      "symbol": "R",
+      "unit": "ohm"
+    },
+    "measurements": [
+      [0.0002, 0.541],
+      [0.0003, 0.240],
+      [0.0004, 0.135],
+      [0.0005, 0.087],
+      [0.0006, 0.060]
+    ],
+    "variable_options": [
+      "Diameter",
+      "Resistance",
+      "Length",
+      "Material",
+      "Temperature"
+    ],
+    "independent": "Diameter",
+    "dependent": "Resistance",
+    "controlled": [
+      "Length",
+      "Material",
+      "Temperature"
+    ],
+    "model": "R=\\frac{4\\rho L}{\\pi d^2}",
+    "length": 1.0,
+    "accepted_pairs": [
+      ["Inverse square", "Original"],
+      ["Square", "Reciprocal"]
+    ],
+    "preferred_pair": [
+      "Inverse square",
+      "Original"
+    ],
+    "parameter": "Resistivity",
+    "parameter_unit": "ohm m",
+    "source_type": "author_created",
+    "data_type": "synthetic"
+  },
+  {
+    "id": "LIN-A03",
+    "level": "HL",
+    "title": "Radioactive decay",
+    "description": "A student measures the background-corrected activity of a radioactive sample at different times.",
+    "x": {
+      "name": "Time",
+      "symbol": "t",
+      "unit": "s"
+    },
+    "y": {
+      "name": "Activity",
+      "symbol": "A",
+      "unit": "Bq"
+    },
+    "measurements": [
+      [0, 1000],
+      [20, 817],
+      [40, 671],
+      [60, 548],
+      [80, 450],
+      [100, 368]
+    ],
+    "variable_options": [
+      "Time",
+      "Activity",
+      "Isotope",
+      "Detector geometry"
+    ],
+    "independent": "Time",
+    "dependent": "Activity",
+    "controlled": [
+      "Isotope",
+      "Detector geometry"
+    ],
+    "model": "A=A_0e^{-\\lambda t}",
+    "accepted_pairs": [
+      ["Original", "Natural logarithm"]
+    ],
+    "preferred_pair": [
+      "Original",
+      "Natural logarithm"
+    ],
+    "parameter": "Half-life",
+    "parameter_unit": "s",
+    "source_type": "author_created",
+    "data_type": "synthetic"
+  }
+]

@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import streamlit as st
 from html import escape
 
@@ -15,7 +16,7 @@ skill_id = st.session_state.get(
 skill = get_skill(skill_id)
 
 if not skill:
-    st.warning("Please select a skill from the Skills Map.")
+    st.warning(skill_text("Please select a skill from the Skills Map."))
     st.page_link(
         "pages/exam.py",
         label=skill_text("Physics Skills Map"),
@@ -25,6 +26,8 @@ if not skill:
 
 
 lang = st.session_state.get("ui_language", "en")
+
+
 direction = "rtl" if lang == "ar" else "ltr"
 
 
@@ -66,7 +69,7 @@ st.html(f"""
         font-weight:700;
         letter-spacing:2px;
     ">
-        SCIENCEHUB / PHYSICS SKILLS
+        {tr("SCIENCEHUB / PHYSICS SKILLS")}
     </div>
 
     <p style="color:#DCE1D5;font-size:13px;">
@@ -111,6 +114,13 @@ with learn:
 with explore:
     if skill_id == "T1.01":
         render_ruler_lab()
+    elif skill_id == "T3.27":
+        from skills.mathematics.linearisation import (
+            render_linearisation_explore
+        )
+
+        render_linearisation_explore()
+
     elif skill_id.startswith("I1."):
         from skills.inquiry.renderer import (
             render_research_lab
@@ -125,6 +135,14 @@ with explore:
 with practice:
     if skill_id == "T1.01":
         render_ruler()
+
+    elif skill_id == "T3.27":
+
+        from skills.mathematics.practice_renderer import (
+            render_linearisation_practice
+        )
+
+        render_linearisation_practice()
 
     elif skill_id == "I1.01":
         from skills.inquiry.assessment.question_practice import (
@@ -151,7 +169,15 @@ with practice:
         ))
 
 with assessment:
-    if skill_id == "T1.01":
+    if skill_id == "T3.27":
+
+        from skills.mathematics.assessment.renderer import (
+            render_linearisation_assessment
+        )
+
+        render_linearisation_assessment()
+
+    elif skill_id == "T1.01":
         from skills.instruments.ruler_lab.assessment import (
             render_length_assessment
         )

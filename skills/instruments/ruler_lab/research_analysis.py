@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import pandas as pd
 import altair as alt
 import streamlit as st
@@ -25,7 +26,7 @@ def render_research_analysis(investigation):
 
     except Exception as exc:
 
-        st.error("Could not load research data.")
+        st.error(skill_text("Could not load research data."))
         print("Research analysis error:", exc)
         return
 
@@ -125,8 +126,8 @@ def render_research_analysis(investigation):
         if df["Thickness (mm)"].nunique() < 5:
 
             st.info(
-                "Try collecting measurements at "
-                "five or more distinct thickness values."
+                skill_text("Try collecting measurements at "
+                "five or more distinct thickness values.")
             )
 
         st.download_button(
@@ -140,8 +141,8 @@ def render_research_analysis(investigation):
     else:
 
         st.info(
-            "No observations have been recorded "
-            "for this investigation yet."
+            skill_text("No observations have been recorded "
+            "for this investigation yet.")
         )
 
     with st.form(f"{prefix}_form"):
@@ -205,9 +206,9 @@ def render_research_analysis(investigation):
                 }
             )
 
-            st.success("Research analysis saved.")
+            st.success(skill_text("Research analysis saved."))
 
         except Exception as exc:
 
-            st.error("Could not save research analysis.")
+            st.error(skill_text("Could not save research analysis."))
             print("Research save error:", exc)

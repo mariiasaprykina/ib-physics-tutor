@@ -1,0 +1,4 @@
+libreoffice-writer
+chromium
+fonts-dejavu-core
+fonts-liberation

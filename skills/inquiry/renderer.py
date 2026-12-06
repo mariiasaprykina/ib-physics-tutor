@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import streamlit as st
 
 from skills.inquiry.investigations.registry import (
@@ -61,17 +62,17 @@ def render_research_lab(skill_id):
         )
 
         if not experiment:
-            st.error("Investigation not found.")
+            st.error(skill_text("Investigation not found."))
             return
 
         if not experiment.get("available", False):
-            st.info("Coming soon")
+            st.info(skill_text("Coming soon"))
             return
 
         if skill_id not in experiment.get(
             "inquiry_skills", []
         ):
-            st.warning("Investigation not linked.")
+            st.warning(skill_text("Investigation not linked."))
             return
 
         st.caption(
@@ -85,7 +86,7 @@ def render_research_lab(skill_id):
 
         else:
 
-            st.info("Coming soon")
+            st.info(skill_text("Coming soon"))
 
         return
 

@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import random
 import streamlit as st
 
@@ -216,10 +217,10 @@ def render_ruler():
     if level >= 3:
 
         st.info(
-            "Assume that both endpoint readings "
+            skill_text("Assume that both endpoint readings "
             "are rounded to the nearest scale division. "
             "Calculate the worst-case rounding bound "
-            "for their difference."
+            "for their difference.")
         )
 
     st.image(
@@ -285,8 +286,8 @@ def render_ruler():
             except ValueError:
 
                 st.warning(
-                    "Enter a valid number from "
-                    "0 to 100 in every field."
+                    skill_text("Enter a valid number from "
+                    "0 to 100 in every field.")
                 )
 
                 return
@@ -361,8 +362,8 @@ def render_ruler():
             except Exception as error:
 
                 st.error(
-                    "Results could not be saved. "
-                    "Please retry."
+                    skill_text("Results could not be saved. "
+                    "Please retry.")
                 )
 
                 print(
@@ -425,7 +426,7 @@ def render_ruler():
 
     if task["solved"]:
 
-        st.success("Measurement completed!")
+        st.success(skill_text("Measurement completed!"))
 
         st.markdown("#### Solution")
 

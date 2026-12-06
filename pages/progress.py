@@ -1,3 +1,5 @@
+from skills.data_analysis.learning_dashboard import render_graph_learning_dashboard
+
 import streamlit as st
 
 from skills.progress.dashboard import render_progress
@@ -80,3 +82,26 @@ if st.session_state.get("user_id"):
     st.divider()
 
     render_support_dashboard()
+
+
+    st.divider()
+
+    render_graph_learning_dashboard()
+
+
+# Graph Linearisation — Individual Progress
+
+from skills.mathematics.assessment.progress_panel import (
+    render_linearisation_progress
+)
+
+if st.session_state.get("user_id"):
+
+    st.divider()
+
+    with st.expander(
+        skill_text("Graph Linearisation — Learning Progress"),
+        expanded=False
+    ):
+
+        render_linearisation_progress()

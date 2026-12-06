@@ -1,0 +1,103 @@
+
+{
+  "version": "1.0",
+  "topics": {
+    "A.1": [
+      {
+        "concept_id": "distance_travelled",
+        "ru": "путь",
+        "en": "distance travelled",
+        "sk": "prejdená dráha",
+        "uk": "пройдений шлях",
+        "sk_definition": "Dĺžka trajektórie hmotného bodu.",
+        "sk_avoid": ["cesta"]
+      },
+      {
+        "concept_id": "trajectory",
+        "ru": "траектория",
+        "en": "trajectory",
+        "sk": "trajektória",
+        "uk": "траєкторія",
+        "sk_avoid": ["dráha"]
+      },
+      {
+        "concept_id": "displacement",
+        "ru": "перемещение",
+        "en": "displacement",
+        "sk": "posunutie",
+        "uk": "переміщення",
+        "sk_definition": "Vektor smerujúci z počiatočnej polohy hmotného bodu do jeho konečnej polohy."
+      },
+      {
+        "concept_id": "position_vector",
+        "ru": "радиус-вектор",
+        "en": "position vector",
+        "sk": "polohový vektor",
+        "uk": "радіус-вектор"
+      },
+      {
+        "concept_id": "point_mass",
+        "ru": "материальная точка",
+        "en": "point mass",
+        "sk": "hmotný bod",
+        "uk": "матеріальна точка"
+      },
+      {
+        "concept_id": "velocity",
+        "ru": "вектор скорости",
+        "en": "velocity",
+        "sk": "vektor rýchlosti",
+        "uk": "вектор швидкості"
+      },
+      {
+        "concept_id": "speed",
+        "ru": "модуль скорости",
+        "en": "speed",
+        "sk": "veľkosť rýchlosti",
+        "uk": "модуль швидкості"
+      },
+      {
+        "concept_id": "acceleration",
+        "ru": "ускорение",
+        "en": "acceleration",
+        "sk": "zrýchlenie",
+        "uk": "прискорення"
+      },
+      {
+        "concept_id": "reference_frame",
+        "ru": "система отсчёта",
+        "en": "reference frame",
+        "sk": "vzťažná sústava",
+        "uk": "система відліку"
+      },
+      {
+        "concept_id": "coordinate_system",
+        "ru": "система координат",
+        "en": "coordinate system",
+        "sk": "súradnicová sústava",
+        "uk": "система координат"
+      },
+      {
+        "concept_id": "uniform_motion",
+        "ru": "равномерное движение",
+        "en": "uniform motion",
+        "sk": "rovnomerný pohyb",
+        "uk": "рівномірний рух"
+      },
+      {
+        "concept_id": "uniform_acceleration",
+        "ru": "равноускоренное движение",
+        "en": "uniformly accelerated motion",
+        "sk": "rovnomerne zrýchlený pohyb",
+        "uk": "рівноприскорений рух"
+      },
+      {
+        "concept_id": "free_fall",
+        "ru": "свободное падение",
+        "en": "free fall",
+        "sk": "voľný pád",
+        "uk": "вільне падіння"
+      }
+    ]
+  }
+}

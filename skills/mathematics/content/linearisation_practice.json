@@ -1,0 +1,205 @@
+[
+  {
+    "id": "LIN-P01",
+    "level": "SL",
+    "difficulty": 1,
+    "title": "Motion of a trolley",
+    "description": "A student releases a trolley from rest and measures its displacement at different times. The acceleration is assumed to be constant.",
+    "x": {
+      "name": "Time",
+      "symbol": "t",
+      "unit": "s"
+    },
+    "y": {
+      "name": "Displacement",
+      "symbol": "s",
+      "unit": "m"
+    },
+    "measurements": [
+      [0.5, 0.19],
+      [1.0, 0.76],
+      [1.5, 1.68],
+      [2.0, 3.02],
+      [2.5, 4.69]
+    ],
+    "variable_options": [
+      "Time",
+      "Displacement",
+      "Trolley mass",
+      "Track inclination"
+    ],
+    "independent": "Time",
+    "dependent": "Displacement",
+    "controlled": [
+      "Trolley mass",
+      "Track inclination"
+    ],
+    "model": "s=\\frac{1}{2}at^2",
+    "accepted_pairs": [
+      ["Square", "Original"],
+      ["Original", "Square root"]
+    ],
+    "interpretations": [
+      "Half the acceleration",
+      "Initial velocity",
+      "Acceleration squared",
+      "Trolley mass"
+    ],
+    "correct_interpretation": 0,
+    "preferred_pair": ["Square", "Original"],
+    "hint": "Consider the relationship between displacement and time for motion from rest."
+  },
+  {
+    "id": "LIN-P02",
+    "level": "SL",
+    "difficulty": 2,
+    "title": "Oscillations of a pendulum",
+    "description": "A student changes the length of a pendulum and measures its period while keeping the initial angular amplitude small.",
+    "x": {
+      "name": "Pendulum length",
+      "symbol": "L",
+      "unit": "m"
+    },
+    "y": {
+      "name": "Period",
+      "symbol": "T",
+      "unit": "s"
+    },
+    "measurements": [
+      [0.15, 0.78],
+      [0.30, 1.10],
+      [0.45, 1.35],
+      [0.60, 1.56],
+      [0.90, 1.90]
+    ],
+    "variable_options": [
+      "Period",
+      "Pendulum length",
+      "Bob mass",
+      "Initial angular amplitude"
+    ],
+    "independent": "Pendulum length",
+    "dependent": "Period",
+    "controlled": [
+      "Bob mass",
+      "Initial angular amplitude"
+    ],
+    "model": "T=2\\pi\\sqrt{\\frac{L}{g}}",
+    "accepted_pairs": [
+      ["Original", "Square"],
+      ["Square root", "Original"]
+    ],
+    "interpretations": [
+      "Gravitational acceleration",
+      "Pendulum mass",
+      "4π² divided by gravitational acceleration",
+      "Initial angular amplitude"
+    ],
+    "correct_interpretation": 2,
+    "preferred_pair": ["Original", "Square"],
+    "hint": "Consider the mathematical operation that eliminates a square root."
+  },
+  {
+    "id": "LIN-P03",
+    "level": "SL",
+    "difficulty": 2,
+    "title": "Compression of a gas",
+    "description": "A student changes the volume of a fixed amount of gas and measures its pressure at constant temperature.",
+    "x": {
+      "name": "Volume",
+      "symbol": "V",
+      "unit": "m³"
+    },
+    "y": {
+      "name": "Pressure",
+      "symbol": "p",
+      "unit": "Pa"
+    },
+    "measurements": [
+      [0.00002, 150500],
+      [0.00003, 100300],
+      [0.00004, 75100],
+      [0.00005, 60100],
+      [0.00006, 49900]
+    ],
+    "variable_options": [
+      "Pressure",
+      "Temperature",
+      "Volume",
+      "Amount of gas"
+    ],
+    "independent": "Volume",
+    "dependent": "Pressure",
+    "controlled": [
+      "Temperature",
+      "Amount of gas"
+    ],
+    "model": "pV=nRT",
+    "accepted_pairs": [
+      ["Reciprocal", "Original"],
+      ["Original", "Reciprocal"]
+    ],
+    "interpretations": [
+      "Gas pressure",
+      "nRT",
+      "Absolute temperature",
+      "Gas volume"
+    ],
+    "correct_interpretation": 1,
+    "preferred_pair": ["Reciprocal", "Original"],
+    "hint": "Rearrange the gas equation to express pressure as a function of volume."
+  },
+  {
+    "id": "LIN-P04",
+    "level": "HL",
+    "difficulty": 3,
+    "title": "Discharging a capacitor",
+    "description": "A charged capacitor discharges through a resistor. A student records the voltage across the capacitor at different times.",
+    "x": {
+      "name": "Time",
+      "symbol": "t",
+      "unit": "s"
+    },
+    "y": {
+      "name": "Voltage",
+      "symbol": "U",
+      "unit": "V"
+    },
+    "measurements": [
+      [0, 8.00],
+      [1, 5.72],
+      [2, 4.11],
+      [3, 2.95],
+      [4, 2.10],
+      [5, 1.51]
+    ],
+    "variable_options": [
+      "Voltage",
+      "Resistance",
+      "Time",
+      "Capacitance"
+    ],
+    "independent": "Time",
+    "dependent": "Voltage",
+    "controlled": [
+      "Resistance",
+      "Capacitance"
+    ],
+    "model": "U=U_0e^{-t/(RC)}",
+    "accepted_pairs": [
+      ["Original", "Natural logarithm"]
+    ],
+    "interpretations": [
+      "Initial voltage",
+      "Time constant",
+      "Resistance",
+      "Negative reciprocal of the time constant"
+    ],
+    "correct_interpretation": 3,
+    "preferred_pair": [
+      "Original",
+      "Natural logarithm"
+    ],
+    "hint": "Consider the inverse operation of an exponential function."
+  }
+]

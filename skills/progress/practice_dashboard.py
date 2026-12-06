@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import pandas as pd
 import streamlit as st
 
@@ -60,9 +61,9 @@ def render_practice_dashboard(skill_id, all_rows):
     if not history:
 
         st.info(
-            "Complete a practice measurement "
+            skill_text("Complete a practice measurement "
             "to start building your practical "
-            "skills profile."
+            "skills profile.")
         )
 
         return
@@ -230,8 +231,8 @@ def render_practice_dashboard(skill_id, all_rows):
     else:
 
         st.info(
-            "Continue practising to build "
-            "a more detailed skills profile."
+            skill_text("Continue practising to build "
+            "a more detailed skills profile.")
         )
 
     st.caption(

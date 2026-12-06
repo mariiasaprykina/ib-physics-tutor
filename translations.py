@@ -306,6 +306,115 @@ TRANSLATIONS = {
 }
 
 
+
+# Additional navigation translations
+
+NAVIGATION_KEYS = (
+    "question_bank",
+    "skill",
+    "virtual_laboratories",
+    "graph_analysis",
+)
+
+NAVIGATION_TEXTS = {
+    "en": (
+        "Question Bank",
+        "Skills",
+        "Virtual Laboratories",
+        "Graph Analysis",
+    ),
+    "sk": (
+        "Banka úloh",
+        "Zručnosti",
+        "Virtuálne laboratóriá",
+        "Analýza grafov",
+    ),
+    "uk": (
+        "Банк завдань",
+        "Навички",
+        "Віртуальні лабораторії",
+        "Аналіз графіків",
+    ),
+    "cs": (
+        "Banka úloh",
+        "Dovednosti",
+        "Virtuální laboratoře",
+        "Analýza grafů",
+    ),
+    "de": (
+        "Aufgabensammlung",
+        "Kompetenzen",
+        "Virtuelle Labore",
+        "Graphenanalyse",
+    ),
+    "es": (
+        "Banco de preguntas",
+        "Habilidades",
+        "Laboratorios virtuales",
+        "Análisis de gráficas",
+    ),
+    "fr": (
+        "Banque de questions",
+        "Compétences",
+        "Laboratoires virtuels",
+        "Analyse de graphiques",
+    ),
+    "pl": (
+        "Bank zadań",
+        "Umiejętności",
+        "Wirtualne laboratoria",
+        "Analiza wykresów",
+    ),
+    "hu": (
+        "Feladatbank",
+        "Készségek",
+        "Virtuális laboratóriumok",
+        "Grafikonelemzés",
+    ),
+    "it": (
+        "Banca di quesiti",
+        "Competenze",
+        "Laboratori virtuali",
+        "Analisi dei grafici",
+    ),
+    "ru": (
+        "Банк заданий",
+        "Навыки",
+        "Виртуальные лаборатории",
+        "Анализ графиков",
+    ),
+    "zh": (
+        "题库",
+        "技能",
+        "虚拟实验室",
+        "图表分析",
+    ),
+    "ja": (
+        "問題バンク",
+        "スキル",
+        "仮想実験室",
+        "グラフ分析",
+    ),
+    "pt": (
+        "Banco de questões",
+        "Competências",
+        "Laboratórios virtuais",
+        "Análise de gráficos",
+    ),
+    "ar": (
+        "بنك الأسئلة",
+        "المهارات",
+        "المختبرات الافتراضية",
+        "تحليل الرسوم البيانية",
+    ),
+}
+
+for language, values in NAVIGATION_TEXTS.items():
+    TRANSLATIONS[language].update(
+        dict(zip(NAVIGATION_KEYS, values))
+    )
+
+
 def init_languages():
     if "ui_language" not in st.session_state:
         st.session_state.ui_language = "en"
@@ -359,19 +468,51 @@ def get_language_instruction():
 
 
 
+
+def sync_language_setting(setting, widget, callback=None):
+
+    st.session_state[setting] = st.session_state[widget]
+
+    if callback is not None:
+        callback()
+
+
 def show_language_settings(on_change=None):
+
     init_languages()
+
+    settings = (
+        "ui_language",
+        "ai_language",
+        "keep_english_terms",
+    )
+
+    for setting in settings:
+
+        widget = "_" + setting + "_widget"
+
+        if widget not in st.session_state:
+
+            st.session_state[widget] = (
+                st.session_state[setting]
+            )
 
     with st.sidebar.expander(
         "🌐 " + t("settings"),
         expanded=False
     ):
+
         st.selectbox(
             t("interface_language"),
             options=list(LANGUAGES.keys()),
             format_func=lambda code: LANGUAGES[code],
-            key="ui_language",
-            on_change=on_change,
+            key="_ui_language_widget",
+            on_change=sync_language_setting,
+            args=(
+                "ui_language",
+                "_ui_language_widget",
+                on_change,
+            ),
         )
 
         st.selectbox(
@@ -382,12 +523,23 @@ def show_language_settings(on_change=None):
                 if code == "auto"
                 else LANGUAGES[code]
             ),
-            key="ai_language",
-            on_change=on_change,
+            key="_ai_language_widget",
+            on_change=sync_language_setting,
+            args=(
+                "ai_language",
+                "_ai_language_widget",
+                on_change,
+            ),
         )
 
         st.checkbox(
             t("english_terms"),
-            key="keep_english_terms",
-            on_change=on_change,
+            key="_keep_english_terms_widget",
+            on_change=sync_language_setting,
+            args=(
+                "keep_english_terms",
+                "_keep_english_terms_widget",
+                on_change,
+            ),
         )
+

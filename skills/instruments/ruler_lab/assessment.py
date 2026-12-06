@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import json
 import random
 from pathlib import Path
@@ -51,7 +52,7 @@ def new_assessment():
 
     except Exception as error:
 
-        st.error("Could not start assessment.")
+        st.error(skill_text("Could not start assessment."))
 
         print("Assessment start error:", error)
 
@@ -121,8 +122,8 @@ def render_results(state):
         except Exception as error:
 
             st.error(
-                "Your answers are saved, but the "
-                "assessment could not be finalised."
+                skill_text("Your answers are saved, but the "
+                "assessment could not be finalised.")
             )
 
             print("Assessment completion error:", error)
@@ -146,11 +147,11 @@ def render_results(state):
 
     if unanswered:
 
-        st.warning("Assessment finished early")
+        st.warning(skill_text("Assessment finished early"))
 
     else:
 
-        st.success("Assessment completed")
+        st.success(skill_text("Assessment completed"))
 
     c1, c2 = st.columns(2)
 
@@ -313,7 +314,7 @@ def render_length_assessment():
     if state.get("confirm_finish"):
 
         st.warning(
-            "Finish assessment early?"
+            skill_text("Finish assessment early?")
         )
 
         st.write(
@@ -405,8 +406,8 @@ def render_length_assessment():
             except Exception as error:
 
                 st.error(
-                    "Your answer could not be saved. "
-                    "Please try again."
+                    skill_text("Your answer could not be saved. "
+                    "Please try again.")
                 )
 
                 print("Assessment save error:", error)

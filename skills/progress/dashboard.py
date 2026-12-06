@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import json
 from html import escape
 from pathlib import Path
@@ -361,7 +362,7 @@ def render_progress():
     try:
         all_rows = get_skill_attempts()
     except Exception:
-        st.error("Progress could not be loaded.")
+        st.error(skill_text("Progress could not be loaded."))
         return
 
     versions = {
@@ -474,8 +475,8 @@ def render_progress():
     else:
 
         st.info(
-            "Complete a quick check to start "
-            "building your learning history."
+            skill_text("Complete a quick check to start "
+            "building your learning history.")
         )
 
     st.divider()
@@ -592,9 +593,9 @@ def render_progress():
         if not review and not unattempted and total:
 
             st.success(
-                "All quick checks have a recorded "
+                skill_text("All quick checks have a recorded "
                 "successful first attempt without hints. "
-                "Continue with Assessment."
+                "Continue with Assessment.")
             )
 
         if st.button(

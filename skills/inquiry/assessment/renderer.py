@@ -1,3 +1,4 @@
+from skills.translations import skill_text
 import os
 
 import pandas as pd
@@ -133,7 +134,7 @@ def render_hypothesis_assessment(investigation):
 
     except Exception as exc:
 
-        st.error("Could not load assessment history.")
+        st.error(skill_text("Could not load assessment history."))
         print("Hypothesis history error:", type(exc).__name__)
         return
 
@@ -149,8 +150,8 @@ def render_hypothesis_assessment(investigation):
     else:
 
         st.info(
-            "Write and save your hypothesis "
-            "in the research plan first."
+            skill_text("Write and save your hypothesis "
+            "in the research plan first.")
         )
 
     pending = st.session_state.get(pending_key)
@@ -158,7 +159,7 @@ def render_hypothesis_assessment(investigation):
     if pending and not readonly:
 
         st.warning(
-            "An assessment is waiting to be saved."
+            skill_text("An assessment is waiting to be saved.")
         )
 
         if st.button(
@@ -181,7 +182,7 @@ def render_hypothesis_assessment(investigation):
 
             except Exception as exc:
 
-                st.error("Could not save assessment.")
+                st.error(skill_text("Could not save assessment."))
                 print("Save error:", type(exc).__name__)
 
     elif hypothesis and not readonly:
@@ -261,8 +262,8 @@ def render_hypothesis_assessment(investigation):
             except Exception as exc:
 
                 st.error(
-                    "Assessment could not be completed. "
-                    "Please try again."
+                    skill_text("Assessment could not be completed. "
+                    "Please try again.")
                 )
 
                 print(
@@ -280,8 +281,8 @@ def render_hypothesis_assessment(investigation):
     if latest["submission"] != hypothesis:
 
         st.warning(
-            "This feedback refers to an earlier "
-            "version of your hypothesis."
+            skill_text("This feedback refers to an earlier "
+            "version of your hypothesis.")
         )
 
     render_assessment_result(latest)

@@ -19,14 +19,21 @@ def load_locale(language):
     )
 
 
-def skill_text(text):
+def skill_text(text, **values):
     language = st.session_state.get(
         "ui_language", "en"
     )
 
     dictionary = load_locale(language)
+    translated = dictionary.get(text, text)
 
-    return dictionary.get(text, text)
+    if not values:
+        return translated
+
+    try:
+        return translated.format(**values)
+    except (KeyError, ValueError, IndexError):
+        return text.format(**values)
 
 
 def show_english_terms():

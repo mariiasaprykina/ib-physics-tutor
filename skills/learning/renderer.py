@@ -93,7 +93,7 @@ def render_learning(skill_id):
     path = ROOT / "content" / f"{skill_id}.json"
 
     if not path.exists():
-        st.info("Learning materials · Coming soon")
+        st.info(skill_text("Learning materials · Coming soon"))
         return
 
     data = json.loads(
@@ -114,7 +114,7 @@ def render_learning(skill_id):
                 font-weight:700;
                 letter-spacing:2px;
             ">
-                SCIENCEHUB · LEARNING MODULE
+                {escape(skill_text("SCIENCEHUB · LEARNING MODULE"))}
             </div>
 
             <h2 style="color:white;margin:10px 0;">
@@ -152,7 +152,10 @@ def render_learning(skill_id):
     """)
 
 
-    if skill_id.startswith("I1."):
+    if (
+        skill_id.startswith("I1.")
+        or skill_id == "T3.27"
+    ):
 
         from skills.inquiry.tutor.learning_context import (
             build_learning_context
@@ -182,8 +185,8 @@ def render_learning(skill_id):
     except Exception as error:
 
         st.error(
-            "Your saved learning progress "
-            "could not be loaded."
+            skill_text("Your saved learning progress "
+            "could not be loaded.")
         )
 
         print(
@@ -284,12 +287,43 @@ def render_learning(skill_id):
                     saved_rows=saved_rows
                 )
 
+            elif kind == "linearisation_demo":
+
+                from skills.learning.components.linearisation import (
+                    render_linearisation_demo
+                )
+
+                render_linearisation_demo(
+                    block,
+                    skill_id
+                )
+
+            elif kind == "linearisation_uncertainty":
+
+                from skills.learning.components.linearisation_uncertainty import (
+                    render_linearisation_uncertainty
+                )
+
+                render_linearisation_uncertainty(
+                    block, skill_id
+                )
+
+            elif kind == "linearisation_error_bars":
+
+                from skills.learning.components.linearisation_error_bars import (
+                    render_linearisation_error_bars
+                )
+
+                render_linearisation_error_bars(
+                    block, skill_id
+                )
+
             elif kind == "svg":
                 with st.container(border=True):
                     st.image(value.strip(), width="stretch")
 
                     if block.get("caption"):
-                        st.caption(block["caption"])
+                        st.caption(skill_text(block["caption"]))
 
             elif kind == "image":
 
@@ -300,7 +334,7 @@ def render_learning(skill_id):
                 if image_path.is_file():
                     st.image(
                         str(image_path),
-                        caption=block.get("caption"),
+                        caption=skill_text(block["caption"]) if block.get("caption") else None,
                         width="stretch"
                     )
 
