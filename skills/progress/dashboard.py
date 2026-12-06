@@ -125,7 +125,7 @@ def render_hero(explored, total, completed,
                     font-weight:700;
                     letter-spacing:2px;
                 ">
-                    SCIENCEHUB / STUDENT DASHBOARD
+                    {escape(skill_text('SCIENCEHUB / STUDENT DASHBOARD'))}
                 </div>
 
                 <h1 style="
@@ -133,7 +133,7 @@ def render_hero(explored, total, completed,
                     margin:12px 0;
                     font-size:36px;
                 ">
-                    Your learning journey
+                    {escape(skill_text('Your learning journey'))}
                 </h1>
 
                 <p style="color:#DCE1D5;">
@@ -146,7 +146,7 @@ def render_hero(explored, total, completed,
                     font-size:12px;
                     margin-top:24px;
                 ">
-                    SKILLS EXPLORED
+                    {escape(skill_text('SKILLS EXPLORED'))}
                 </div>
 
                 <div style="
@@ -197,7 +197,7 @@ def render_hero(explored, total, completed,
 
 def render_skills_map(all_rows):
 
-    st.markdown("### Physics Skills Map")
+    st.markdown(skill_text('### Physics Skills Map'))
 
     explored = {
         row["skill_id"]
@@ -246,15 +246,14 @@ def render_skills_map(all_rows):
 
                     <div style="flex:1;">
                         <strong>
-                            {escape(category["title"])}
+                            {escape(skill_text(category["title"]))}
                         </strong>
 
                         <div style="
                             font-size:12px;
                             color:#687064;
                         ">
-                            {count} of {total}
-                            skills attempted
+                            {escape(skill_text("{count} of {total} skills attempted", count=count, total=total))}
                         </div>
                     </div>
 
@@ -331,14 +330,14 @@ def render_competencies(profile):
 
                 <div style="flex:1;">
                     <strong>
-                        {escape(item["competency"])}
+                        {escape(skill_text(item["competency"]))}
                     </strong>
 
                     <div style="
                         font-size:12px;
                         color:#687064;
                     ">
-                        {item["attempts"]} attempts
+                        {escape(skill_text("Attempts: {count}", count=item["attempts"]))}
                     </div>
                 </div>
 
@@ -347,7 +346,7 @@ def render_competencies(profile):
                     font-size:12px;
                     font-weight:700;
                 ">
-                    {escape(label)}
+                    {escape(skill_text(label))}
                 </div>
             </div>
         """)
@@ -401,7 +400,7 @@ def render_progress():
     )
 
     st.caption(
-        "Quick-check statistics · Length"
+        skill_text('Quick-check statistics · Length')
     )
 
     c1, c2 = st.columns(2)
@@ -409,22 +408,22 @@ def render_progress():
     with c1:
 
         metric_card(
-            "First-attempt accuracy",
+            skill_text('First-attempt accuracy'),
             format_metric(
                 metrics["first_attempt_accuracy"], "%"
             ),
-            "Correct first submissions",
+            skill_text('Correct first submissions'),
             "◎",
             COLORS["lime"],
             "#597B21"
         )
 
         metric_card(
-            "Solved without hints",
+            skill_text('Solved without hints'),
             format_metric(
                 metrics["without_hints"], "%"
             ),
-            "Among solved question sessions",
+            skill_text('Among solved question sessions'),
             "◇",
             COLORS["purple"],
             "#8253AC"
@@ -433,7 +432,7 @@ def render_progress():
     with c2:
 
         metric_card(
-            "Questions completed",
+            skill_text('Questions completed'),
             completed,
             f"Out of {total} available",
             "✓",
@@ -442,11 +441,11 @@ def render_progress():
         )
 
         metric_card(
-            "Average attempts",
+            skill_text('Average attempts'),
             format_metric(
                 metrics["average_attempts_to_solve"]
             ),
-            "Per solved question session",
+            skill_text('Per solved question session'),
             "↻",
             COLORS["orange"],
             "#A27627"
@@ -454,7 +453,7 @@ def render_progress():
 
     st.divider()
 
-    st.markdown("### Learning activity")
+    st.markdown(skill_text('### Learning activity'))
 
     activity = daily_activity(rows)
 
@@ -470,7 +469,7 @@ def render_progress():
             stack=False
         )
 
-        st.caption("Length quick checks · UTC dates")
+        st.caption(skill_text('Length quick checks · UTC dates'))
 
     else:
 
@@ -485,18 +484,18 @@ def render_progress():
 
     st.divider()
 
-    st.markdown("### Current learning module")
+    st.markdown(skill_text('### Current learning module'))
 
     with st.container(border=True):
 
-        st.caption("T1.01 · MEASUREMENT")
+        st.caption(skill_text('T1.01 · MEASUREMENT'))
 
-        st.subheader("Length")
+        st.subheader(skill_text('Length'))
 
         c1, c2, c3, c4 = st.columns(4)
 
-        c1.metric("Learn", f"{completed}/{total}")
-        c2.metric("Explore", "—")
+        c1.metric(skill_text('Learn'), f"{completed}/{total}")
+        c2.metric(skill_text('Explore'), "—")
         from skills.progress.practice_analytics import (
             practice_history,
             practice_metrics
@@ -507,20 +506,18 @@ def render_progress():
         )
 
         c3.metric(
-            "Practice",
+            skill_text('Practice'),
             practical["completed"]
         )
-        c4.metric("Assessment", "—")
+        c4.metric(skill_text('Assessment'), "—")
 
         st.caption(
-            "Practice shows completed measurements. "
-            "Assessment history is displayed below. "
-            "Explore tracking is not connected yet."
+            skill_text('Practice shows completed measurements. Assessment history is displayed below. Explore tracking is not connected yet.')
         )
 
         st.divider()
 
-        st.markdown("#### Competency profile")
+        st.markdown(skill_text('#### Competency profile'))
 
         profile = competency_profile(
             rows, questions
@@ -529,8 +526,7 @@ def render_progress():
         render_competencies(profile)
 
         st.caption(
-            "Statuses describe recorded quick-check "
-            "performance, not mastery of a competency."
+            skill_text('Statuses describe recorded quick-check performance, not mastery of a competency.')
         )
 
     st.divider()
@@ -556,7 +552,7 @@ def render_progress():
 
     st.divider()
 
-    st.markdown("### Your next steps")
+    st.markdown(skill_text('### Your next steps'))
 
     with st.container(border=True):
 
@@ -578,17 +574,17 @@ def render_progress():
 
         if review:
 
-            st.markdown("**Review these topics**")
+            st.markdown(skill_text('**Review these topics**'))
 
             for competency in review:
-                st.markdown(f"- {competency}")
+                st.markdown(f"- {skill_text(competency)}")
 
         if unattempted:
 
-            st.markdown("**Continue learning**")
+            st.markdown(skill_text('**Continue learning**'))
 
             for competency in unattempted:
-                st.markdown(f"- {competency}")
+                st.markdown(f"- {skill_text(competency)}")
 
         if not review and not unattempted and total:
 
@@ -599,7 +595,7 @@ def render_progress():
             )
 
         if st.button(
-            "Continue learning Length →",
+            skill_text('Continue learning Length →'),
             type="primary",
             width="stretch"
         ):
@@ -611,5 +607,5 @@ def render_progress():
             st.switch_page("pages/skill.py")
 
     st.caption(
-        "ScienceHub · Formative learning analytics"
+        skill_text('ScienceHub · Formative learning analytics')
     )

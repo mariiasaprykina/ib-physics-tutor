@@ -55,3 +55,18 @@ backups/
 # Development environments
 .venv/
 node_modules/
+
+# Local development artifacts
+ruler_source.zip
+localization_full_audit.zip
+ruler_localization_patch.py
+*.backup_*
+*.backup
+*.bak
+*_review.json
+*_audit.txt
+__pycache__/
+*.pyc
+.env
+.env.*
+.streamlit/secrets.toml

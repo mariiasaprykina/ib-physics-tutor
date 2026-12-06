@@ -15,7 +15,7 @@ from skills.instruments.shared.pdf_export import (
 
 def render_pdf_panel(report):
 
-    st.subheader("PDF documents")
+    st.subheader(skill_text('PDF documents'))
 
     if not pdf_export_available():
 
@@ -55,18 +55,18 @@ def render_pdf_panel(report):
 
         with column:
 
-            st.markdown(f"**{title}**")
+            st.markdown(f"**{skill_text(title)}**")
 
             if kind == "blank":
 
                 st.caption(
-                    "Instructions, questions and empty tables."
+                    skill_text('Instructions, questions and empty tables.')
                 )
 
             else:
 
                 st.caption(
-                    "Your measurements, graphs and conclusions."
+                    skill_text('Your measurements, graphs and conclusions.')
                 )
 
             import json
@@ -86,7 +86,10 @@ def render_pdf_panel(report):
 
             signature = hashlib.sha256(
                 json.dumps(
-                    source,
+                    {
+                        "language": st.session_state.get("ui_language", "en"),
+                        "source": source
+                    },
                     sort_keys=True,
                     ensure_ascii=False
                 ).encode("utf-8")
@@ -100,13 +103,13 @@ def render_pdf_panel(report):
                 cached = None
 
             if st.button(
-                "Generate PDF",
+                skill_text('Generate PDF'),
                 key=f"{storage_key}_generate"
             ):
 
                 try:
 
-                    with st.spinner("Preparing PDF..."):
+                    with st.spinner(skill_text("Preparing PDF...")):
 
                         document = (
                             build_blank_protocol()
@@ -135,7 +138,7 @@ def render_pdf_panel(report):
             if cached:
 
                 st.download_button(
-                    "Download PDF",
+                    skill_text('Download PDF'),
                     data=cached["data"],
                     file_name=filename,
                     mime="application/pdf",

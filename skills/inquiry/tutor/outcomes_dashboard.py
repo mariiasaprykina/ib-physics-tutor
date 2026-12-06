@@ -10,7 +10,7 @@ from skills.inquiry.tutor.learning_metrics import (
 def format_rate(value):
 
     if value is None:
-        return "N/A"
+        return skill_text("N/A")
 
     return f"{value:.1f}%"
 
@@ -78,16 +78,7 @@ def render_learning_outcomes(rows):
         skill_text("How are these indicators calculated?")
     ):
 
-        st.markdown("""
-- **Completion rate:** completed tasks / attempted tasks.
-- **Independent success rate:** first-attempt correct
-  solutions without recorded hints / completed tasks.
-- **Hint dependency:** tasks with recorded hints /
-  attempted tasks.
-- **Error recovery rate:** tasks solved after an error /
-  tasks with at least one error.
-- **N/A:** insufficient data to calculate the indicator.
-        """)
+        st.markdown(skill_text('- **Completion rate:** completed tasks / attempted tasks.\n- **Independent success rate:** first-attempt correct\n  solutions without recorded hints / completed tasks.\n- **Hint dependency:** tasks with recorded hints /\n  attempted tasks.\n- **Error recovery rate:** tasks solved after an error /\n  tasks with at least one error.\n- **N/A:** insufficient data to calculate the indicator.'))
 
     st.caption(
         skill_text(

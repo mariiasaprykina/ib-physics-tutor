@@ -31,7 +31,7 @@ def render_assessment_dashboard(
     all_rows
 ):
 
-    st.html("""
+    st.html(f"""
         <div style="
             background:#202420;
             color:white;
@@ -45,18 +45,18 @@ def render_assessment_dashboard(
                 font-weight:700;
                 letter-spacing:2px;
             ">
-                SCIENCEHUB · ASSESSMENT ANALYTICS
+                {escape(skill_text('SCIENCEHUB · ASSESSMENT ANALYTICS'))}
             </div>
 
             <h2 style="
                 color:white;
                 margin:12px 0;
             ">
-                Independent performance
+                {escape(skill_text('Independent performance'))}
             </h2>
 
             <div style="color:#DCE1D5;">
-                Track your assessment results over time.
+                {escape(skill_text('Track your assessment results over time.'))}
             </div>
         </div>
     """)
@@ -86,18 +86,18 @@ def render_assessment_dashboard(
     if early_history:
 
         st.markdown(
-            "### Early-finished assessments"
+            skill_text('### Early-finished assessments')
         )
 
         c1, c2 = st.columns(2)
 
         c1.metric(
-            "Finished early",
+            skill_text('Finished early'),
             len(early_history)
         )
 
         c2.metric(
-            "Latest completion",
+            skill_text('Latest completion'),
             f"{early_history[0]['completion']:g}%"
         )
 
@@ -128,8 +128,7 @@ def render_assessment_dashboard(
         )
 
         st.caption(
-            "Early-finished assessments are excluded "
-            "from completed-test performance trends."
+            skill_text('Early-finished assessments are excluded from completed-test performance trends.')
         )
 
         st.divider()
@@ -153,7 +152,7 @@ def render_assessment_dashboard(
     })
 
     version = st.selectbox(
-        "Assessment version",
+        skill_text('Assessment version'),
         options=versions,
         index=len(versions)-1,
         key=f"assessment_version_{skill_id}"
@@ -240,14 +239,13 @@ def render_assessment_dashboard(
             """)
 
     st.caption(
-        "Score change compares the first and "
-        "latest completed tests of the selected version."
+        skill_text('Score change compares the first and latest completed tests of the selected version.')
     )
 
     st.divider()
 
     st.markdown(
-        "### Assessment performance over time"
+        skill_text('### Assessment performance over time')
     )
 
     import altair as alt
@@ -270,11 +268,11 @@ def render_assessment_dashboard(
     ).encode(
         x=alt.X(
             "Test:O",
-            title="Assessment attempt"
+            title=skill_text('Assessment attempt')
         ),
         y=alt.Y(
             "Score:Q",
-            title="Score (%)",
+            title=skill_text('Score (%)'),
             scale=alt.Scale(domain=[0, 100])
         ),
         tooltip=[
@@ -294,7 +292,7 @@ def render_assessment_dashboard(
     st.divider()
 
     st.markdown(
-        "### Latest assessment · Competency breakdown"
+        skill_text('### Latest assessment · Competency breakdown')
     )
 
     profile = assessment_competencies(
@@ -358,13 +356,12 @@ def render_assessment_dashboard(
         """)
 
     st.caption(
-        "These results describe performance on "
-        "the latest test, not competency mastery."
+        skill_text('These results describe performance on the latest test, not competency mastery.')
     )
 
     st.divider()
 
-    st.markdown("### Assessment history")
+    st.markdown(skill_text('### Assessment history'))
 
     table = pd.DataFrame([
         {
@@ -384,7 +381,7 @@ def render_assessment_dashboard(
         width="stretch"
     )
 
-    st.markdown("### Recommended revision")
+    st.markdown(skill_text('### Recommended revision'))
 
     if review:
 
@@ -399,7 +396,5 @@ def render_assessment_dashboard(
         )
 
     st.caption(
-        "Repeated attempts use the same question bank. "
-        "Score changes may reflect familiarity "
-        "with the questions."
+        skill_text('Repeated attempts use the same question bank. Score changes may reflect familiarity with the questions.')
     )

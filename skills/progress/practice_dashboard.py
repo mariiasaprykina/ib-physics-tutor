@@ -1,3 +1,4 @@
+from html import escape
 from skills.translations import skill_text
 import pandas as pd
 import streamlit as st
@@ -31,7 +32,7 @@ def render_practice_dashboard(skill_id, all_rows):
         all_rows, skill_id
     )
 
-    st.html("""
+    st.html(f"""
         <div style="
             background:#202420;
             color:white;
@@ -45,15 +46,15 @@ def render_practice_dashboard(skill_id, all_rows):
                 letter-spacing:2px;
                 font-weight:700;
             ">
-                SCIENCEHUB · PRACTICE ANALYTICS
+                {escape(skill_text('SCIENCEHUB · PRACTICE ANALYTICS'))}
             </div>
 
             <h2 style="color:white;margin:12px 0;">
-                Practical performance
+                {escape(skill_text('Practical performance'))}
             </h2>
 
             <div style="color:#DCE1D5;">
-                Length measurement · Levels 1–4
+                {escape(skill_text('Length measurement · Levels 1–4'))}
             </div>
         </div>
     """)
@@ -73,53 +74,52 @@ def render_practice_dashboard(skill_id, all_rows):
     c1, c2 = st.columns(2)
 
     c1.metric(
-        "Completed measurements",
+        skill_text('Completed measurements'),
         metrics["completed"]
     )
 
     c2.metric(
-        "First-attempt accuracy",
+        skill_text('First-attempt accuracy'),
         display_value(
             metrics["first_accuracy"], "%"
         )
     )
 
     c1.metric(
-        "Solved without hints",
+        skill_text('Solved without hints'),
         display_value(
             metrics["without_hints"], "%"
         )
     )
 
     c2.metric(
-        "Average attempts",
+        skill_text('Average attempts'),
         display_value(
             metrics["average_attempts"]
         )
     )
 
     c1.metric(
-        "Median time to solve",
+        skill_text('Median time to solve'),
         display_value(
             metrics["median_time"], " s"
         )
     )
 
     c2.metric(
-        "Completion rate",
+        skill_text('Completion rate'),
         display_value(
             metrics["completion_rate"], "%"
         )
     )
 
     st.caption(
-        "One measurement is counted as one task. "
-        "Time includes pauses and repeated attempts."
+        skill_text('One measurement is counted as one task. Time includes pauses and repeated attempts.')
     )
 
     st.divider()
 
-    st.markdown("### Performance by level")
+    st.markdown(skill_text('### Performance by level'))
 
     table = []
 
@@ -135,7 +135,7 @@ def render_practice_dashboard(skill_id, all_rows):
         accuracy = result["first_accuracy"]
 
         st.markdown(
-            f"**Level {level} · {name}**"
+            f"**{skill_text('Level {level}', level=level)} · {skill_text(name)}**"
         )
 
         if accuracy is not None:
@@ -143,19 +143,16 @@ def render_practice_dashboard(skill_id, all_rows):
             st.progress(
                 accuracy / 100,
                 text=(
-                    f"First-attempt accuracy: "
-                    f"{accuracy:g}%"
+                    skill_text("First-attempt accuracy: {accuracy}%", accuracy=f"{accuracy:g}")
                 )
             )
 
         else:
 
-            st.caption("Not yet assessed")
+            st.caption(skill_text('Not yet assessed'))
 
         st.caption(
-            f"{result['completed']} completed "
-            f"out of {result['attempted']} "
-            "recorded measurements"
+            skill_text("{completed} completed out of {attempted} recorded measurements", completed=result["completed"], attempted=result["attempted"])
         )
 
         table.append({
@@ -170,29 +167,29 @@ def render_practice_dashboard(skill_id, all_rows):
             )
         })
 
-    with st.expander("Detailed level statistics"):
+    with st.expander(skill_text('Detailed level statistics')):
 
         st.dataframe(
-            pd.DataFrame(table),
+            pd.DataFrame(table).rename(columns=skill_text),
             hide_index=True,
             width="stretch"
         )
 
     st.divider()
 
-    st.markdown("### Individual practical skills")
+    st.markdown(skill_text('### Individual practical skills'))
 
     profile = field_performance(history)
 
     for item in profile:
 
-        st.markdown(f"**{item['label']}**")
+        st.markdown(f"**{skill_text(item['label'])}**")
 
         accuracy = item["accuracy"]
 
         if accuracy is None:
 
-            st.caption("Not yet assessed")
+            st.caption(skill_text('Not yet assessed'))
 
             continue
 
@@ -208,7 +205,7 @@ def render_practice_dashboard(skill_id, all_rows):
 
     st.divider()
 
-    st.markdown("### Recommended revision")
+    st.markdown(skill_text('### Recommended revision'))
 
     review = [
         item for item in profile
@@ -236,7 +233,5 @@ def render_practice_dashboard(skill_id, all_rows):
         )
 
     st.caption(
-        "Recommendations require at least three "
-        "first submissions per skill. "
-        "Recorded accuracy is not proof of mastery."
+        skill_text('Recommendations require at least three first submissions per skill. Recorded accuracy is not proof of mastery.')
     )

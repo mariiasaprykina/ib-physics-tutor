@@ -45,62 +45,66 @@ def render_graph_assessment():
             time.monotonic()
         )
 
-    st.title("Graph Analysis Assessment")
+    st.title(skill_text("Graph Analysis Assessment"))
 
     st.caption(
-        "Independent assessment | "
-        "Feedback after submission"
+        skill_text("Independent assessment | "
+        "Feedback after submission")
     )
 
-    st.info(task["research_question"])
+    st.info(skill_text(task["research_question"]))
 
-    st.caption("Synthetic educational dataset")
+    st.caption(skill_text("Synthetic educational dataset"))
 
     st.dataframe(
         dataset.to_records(),
         use_container_width=True
     )
 
-    st.subheader("1. Identify variables")
+    st.subheader(skill_text("1. Identify variables"))
 
     options = task["variables"]["options"]
 
     c1, c2 = st.columns(2)
 
     independent = c1.selectbox(
-        "Independent variable",
+        skill_text("Independent variable"),
         options,
+        format_func=skill_text,
+        placeholder=skill_text("Choose an option"),
         index=None,
         key=f"{key}_independent"
     )
 
     dependent = c2.selectbox(
-        "Dependent variable",
+        skill_text("Dependent variable"),
         options,
+        format_func=skill_text,
+        placeholder=skill_text("Choose an option"),
         index=None,
         key=f"{key}_dependent"
     )
 
-    st.subheader("2. Transform your data")
+    st.subheader(skill_text("2. Transform your data"))
 
     transformations = list(Transformation)
 
     c1, c2 = st.columns(2)
 
     x_transform = c1.selectbox(
-        "X-axis transformation",
+        skill_text("X-axis transformation"),
         transformations,
         format_func=lambda item: (
-            item.value.replace("_", " ").title()
+            skill_text(item.value.replace("_", " ").title())
         ),
         key=f"{key}_x"
     )
 
     y_transform = c2.selectbox(
-        "Y-axis transformation",
+        skill_text("Y-axis transformation"),
         transformations,
         format_func=lambda item: (
-            item.value.replace("_", " ").title()
+            skill_text(item.value.replace("_", " ").title())
         ),
         key=f"{key}_y"
     )
@@ -118,7 +122,7 @@ def render_graph_assessment():
         st.warning(str(exc))
         return
 
-    st.subheader("3. Construct your graph")
+    st.subheader(skill_text("3. Construct your graph"))
 
     lines, values = render_manual_workspace(
         data
@@ -136,26 +140,26 @@ def render_graph_assessment():
         use_container_width=True
     )
 
-    st.subheader("4. Perform calculations")
+    st.subheader(skill_text("4. Perform calculations"))
 
     c1, c2 = st.columns(2)
 
     gradient = c1.number_input(
-        "Calculated gradient",
+        skill_text("Calculated gradient"),
         value=None,
         format="%.8g",
         key=f"{key}_gradient"
     )
 
     intercept = c2.number_input(
-        "Calculated intercept",
+        skill_text("Calculated intercept"),
         value=None,
         format="%.8g",
         key=f"{key}_intercept"
     )
 
     uncertainty = st.number_input(
-        "Gradient uncertainty",
+        skill_text("Gradient uncertainty"),
         value=None,
         min_value=0.0,
         format="%.8g",
@@ -163,24 +167,24 @@ def render_graph_assessment():
     )
 
     units = st.text_input(
-        "Units of the gradient",
+        skill_text("Units of the gradient"),
         key=f"{key}_units"
     )
 
-    st.subheader("5. Interpret your results")
+    st.subheader(skill_text("5. Interpret your results"))
 
     interpretation = st.text_area(
-        task["interpretation_question"],
+        skill_text(task["interpretation_question"]),
         key=f"{key}_interpretation"
     )
 
     conclusion = st.text_area(
-        task["conclusion_question"],
+        skill_text(task["conclusion_question"]),
         key=f"{key}_conclusion"
     )
 
     if st.button(
-        "Submit assessment",
+        skill_text("Submit assessment"),
         type="primary",
         key=f"{key}_submit"
     ):
@@ -246,7 +250,7 @@ def render_graph_assessment():
         st.divider()
 
         st.caption(
-            "Results of the last submitted attempt."
+            skill_text("Results of the last submitted attempt.")
         )
 
         render_assessment_results(
@@ -256,7 +260,7 @@ def render_graph_assessment():
 
         st.divider()
 
-        st.subheader("Conceptual assessment")
+        st.subheader(skill_text("Conceptual assessment"))
 
         ai_key = (
             f"conceptual_assessment_{user_id}_"
@@ -264,7 +268,7 @@ def render_graph_assessment():
         )
 
         if st.button(
-            "Evaluate scientific reasoning",
+            skill_text("Evaluate scientific reasoning"),
             key=f"{ai_key}_button"
         ):
 
@@ -283,7 +287,7 @@ def render_graph_assessment():
                 )
 
                 with st.spinner(
-                    "Evaluating scientific reasoning..."
+                    skill_text("Evaluating scientific reasoning...")
                 ):
 
                     assessment = assess_conceptual_reasoning(

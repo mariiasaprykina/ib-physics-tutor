@@ -35,7 +35,7 @@ LINE_CONFIG = [
 
 def render_manual_workspace(dataset):
 
-    st.subheader("Construct your gradient lines")
+    st.subheader(skill_text("Construct your gradient lines"))
 
     user_id = st.session_state.get(
         "user_id", "local_demo"
@@ -71,14 +71,14 @@ def render_manual_workspace(dataset):
             f'<div style="background:{background};'
             'padding:16px;border-radius:16px;'
             'color:#171717;font-weight:bold;">'
-            f'{title}</div>',
+            f'{skill_text(title)}</div>',
             unsafe_allow_html=True
         )
 
         c1, c2 = st.columns(2)
 
         slope = c1.number_input(
-            "Gradient",
+            skill_text("Gradient"),
             value=0.0,
             step=gradient_step,
             format="%.8g",
@@ -86,7 +86,7 @@ def render_manual_workspace(dataset):
         )
 
         intercept = c2.number_input(
-            "Intercept",
+            skill_text("Intercept"),
             value=float(sum(y) / len(y)),
             step=intercept_step,
             format="%.8g",
@@ -94,7 +94,7 @@ def render_manual_workspace(dataset):
         )
 
         visible = st.checkbox(
-            f"Display {title.lower()}",
+            skill_text(f"Display {title.lower()}"),
             value=True,
             key=f"{key}_{line_id}_visible"
         )
@@ -134,14 +134,14 @@ def render_manual_feedback(dataset, values):
     )
 
     if not st.button(
-        "Check my gradient lines",
+        skill_text("Check my gradient lines"),
         key=key
     ):
         return
 
     for line_id, title, color, background in LINE_CONFIG:
 
-        st.markdown(f"**{title}**")
+        st.markdown(f"**{skill_text(title)}**")
 
         value = values[line_id]
 
@@ -159,7 +159,7 @@ def render_manual_feedback(dataset, values):
                 )
 
                 st.write(
-                    "Uncertainty rectangles intersected:",
+                    skill_text("Uncertainty rectangles intersected:"),
                     f"{result.intersected_points}/"
                     f"{result.total_points}"
                 )
@@ -219,7 +219,7 @@ def render_manual_feedback(dataset, values):
 
 def render_manual_uncertainty(dataset, values):
 
-    st.subheader("Calculate gradient uncertainty")
+    st.subheader(skill_text("Calculate gradient uncertainty"))
 
     best = values["best"]["gradient"]
     maximum = values["maximum"]["gradient"]
@@ -227,9 +227,9 @@ def render_manual_uncertainty(dataset, values):
 
     c1, c2, c3 = st.columns(3)
 
-    c1.metric("Best-fit gradient", f"{best:.5g}")
-    c2.metric("Maximum gradient", f"{maximum:.5g}")
-    c3.metric("Minimum gradient", f"{minimum:.5g}")
+    c1.metric(skill_text("Best-fit gradient"), f"{best:.5g}")
+    c2.metric(skill_text("Maximum gradient"), f"{maximum:.5g}")
+    c3.metric(skill_text("Minimum gradient"), f"{minimum:.5g}")
 
     if not minimum <= best <= maximum:
 
@@ -256,7 +256,7 @@ def render_manual_uncertainty(dataset, values):
     )
 
     answer = st.number_input(
-        "Your calculated gradient uncertainty",
+        skill_text("Your calculated gradient uncertainty"),
         min_value=0.0,
         value=None,
         format="%.8g",
@@ -264,7 +264,7 @@ def render_manual_uncertainty(dataset, values):
     )
 
     if st.button(
-        "Check calculation",
+        skill_text("Check calculation"),
         key=f"{key}_check"
     ):
 
@@ -292,7 +292,7 @@ def render_manual_uncertainty(dataset, values):
 
 def render_manual_uncertainty(dataset, values):
 
-    st.subheader("Calculate gradient uncertainty")
+    st.subheader(skill_text("Calculate gradient uncertainty"))
 
     best = values["best"]["gradient"]
     maximum = values["maximum"]["gradient"]
@@ -300,9 +300,9 @@ def render_manual_uncertainty(dataset, values):
 
     c1, c2, c3 = st.columns(3)
 
-    c1.metric("Best-fit gradient", f"{best:.5g}")
-    c2.metric("Maximum gradient", f"{maximum:.5g}")
-    c3.metric("Minimum gradient", f"{minimum:.5g}")
+    c1.metric(skill_text("Best-fit gradient"), f"{best:.5g}")
+    c2.metric(skill_text("Maximum gradient"), f"{maximum:.5g}")
+    c3.metric(skill_text("Minimum gradient"), f"{minimum:.5g}")
 
     if not minimum <= best <= maximum:
 
@@ -329,7 +329,7 @@ def render_manual_uncertainty(dataset, values):
     )
 
     answer = st.number_input(
-        "Your calculated gradient uncertainty",
+        skill_text("Your calculated gradient uncertainty"),
         min_value=0.0,
         value=None,
         format="%.8g",
@@ -337,7 +337,7 @@ def render_manual_uncertainty(dataset, values):
     )
 
     if st.button(
-        "Check calculation",
+        skill_text("Check calculation"),
         key=f"{key}_check"
     ):
 
